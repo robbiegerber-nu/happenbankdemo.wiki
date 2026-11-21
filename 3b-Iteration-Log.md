@@ -1,101 +1,128 @@
 # 3b — Iteration Log
 
-How the dashboards evolve, version by version, and why. The first dashboard I iterated on is the **[Data Product Health dashboard](https://robbiegerber-nu.github.io/happenbankdemo/)**. It's deliberately small, so the iteration process is the focus.
+How the **[Data Product Health dashboard](https://robbiegerber-nu.github.io/happenbankdemo/)** evolved, version by version, and why. I kept it deliberately small so the iteration process is the focus.
+
+## At a glance
+
+| Version | Theme | Headline changes |
+|---|---|---|
+| [v1](#v1-can-we-trust-this-data) | *Can we trust this data?* | Summary tiles, table × dimension scorecard, filterable check results |
+| [v2](#v2-is-it-getting-better) | *Is it getting better?* | Health trend across runs, "what changed" panel, click-to-drill scorecard |
+| [v2.1](#v21-show-me-an-earlier-run) | *Show me an earlier run* | Run picker defaulting to the latest run, shareable `?run=` links |
+| [v2.2](#v22-explain-it-on-the-page) | *Explain it on the page* | Plain-language tooltips everywhere a business user might get stuck; removed a redundant table |
 
 ## How I iterate
 
 ```
  ┌─► 1. Ship a small version that answers the core question
- │   2. Review it: against the business questions, the data, and on real screens (desktop, phone, dark mode)
+ │   2. Review it against the business questions, the data, and real screens (desktop, phone, dark mode)
  │   3. Write down what's missing, confusing or broken
  │   4. Change the smallest thing that fixes each item
- │   5. Re-verify: data reconciles, no console errors, layout holds at every size
- └── 6. Log it here with before/after screenshots
+ └── 5. Re-verify, log it here, and go round again
 ```
 
-Principles I hold each version to:
+**Principles every version is held to**
 - **Every number has context:** a target, a status, or a comparison.
 - **Status is never colour alone:** an icon and a label always go with the colour.
-- **Every chart has a table twin**, readable without the chart.
+- **Every chart's data is reachable without the chart:** through keyboard-accessible tooltips or an equivalent list.
 - **Summary first, detail on demand.**
+- **Explain it on the page:** if I'd need to explain something in a meeting, the dashboard should explain it instead *(added in v2.2)*.
 
 ---
 
-## v1: "Can we trust this data?" (published 21 Nov 2026)
+## v1: Can we trust this data?
 
-**Scope (deliberately small):**
-1. Summary tiles: overall health score, checks run, tables and rows monitored.
-2. Health scorecard: tables × six quality dimensions, with status icon + label + score and a hover tooltip.
-3. Check results: every rule with its description, measured value and thresholds, filterable by status, dimension, table and text.
+**Goal:** a small first version answering one question. **Data:** run 1 (96.8, 2 failures).
 
-**Data:** discovery run 1 (96.8 / 100, 2 failures).
+| Built | Why |
+|---|---|
+| Summary tiles: health score, checks run, tables and rows monitored | One-glance answer before any detail |
+| Scorecard: tables × six quality dimensions, status icon + label + score | Shows *where* problems are, not just how many |
+| Check results: every rule with description, measured value and limits, filterable | The evidence behind every score |
 
 ![Dashboard v1](images/dashboard-v1.png)
 
-**What worked**
-- The scorecard answered "where are the problems?" at a glance: two red cells stood out immediately.
-- Plain-English rule descriptions and "expected" notes meant a failure could be understood without reading SQL.
-
-**What review found**
-| # | Problem | Type |
-|---|---|---|
-| 1 | No history: after fixing issues there was no way to *show* the data got better | Missing capability |
-| 2 | No context for change: which checks changed since last time? | Missing capability |
-| 3 | The scorecard and the check list were disconnected: you had to re-create the filter by hand | Usability |
-| 4 | "Checks run" tile: the Fail count wrapped onto its own line | Layout bug |
-| 5 | Measured values read "1 rows", "1 days" | Copy bug |
-| 6 | The two failures were real data defects | Data (fixed, see [Data Discovery](2-Data-Discovery)) |
+**Review found:**
+- no history to show the data improving
+- no view of what changed between runs
+- the scorecard and the check list weren't connected
+- two small layout/copy bugs
+- two real data defects, fixed in [Data Discovery](2-Data-Discovery)
 
 ---
 
-## v2: "Is it getting better?" (21 Nov 2026)
+## v2: Is it getting better?
 
-**Data:** discovery runs 1–5 (latest 98.4 / 100).
+**Goal:** prove the fixes worked. **Data:** runs 1–5 (latest 98.4).
 
-| v1 problem | v2 change | Why |
-|---|---|---|
-| No history | **Health over time**: score trend by run, plus a runs table with what changed in each run | Shows the effect of fixes; the table twin makes it readable without the chart |
-| No context for change | **Hero tile shows the change vs. the previous run** (▲/▼ with value). New **"What changed since the previous run"** panel lists every rule that changed status (e.g. Fail → Pass), with before and after values | Reviewers want to know what moved, not re-read 99 rows |
-| Disconnected scorecard | **Drill-down**: click (or press Enter on) any scorecard cell to filter the check results to that table and dimension, plus a *Clear filters* button | Summary first, detail on demand |
-| — | Scorecard tooltips now show **each table's score in every run** | Spot tables that are improving or regressing |
-| — | Check results show **"was Fail" / "was 8 rows"** next to changed values, and **"new rule"** on rules added this run | Same context, at row level |
-| Tile wrapping | Pass / Warn / Fail counts laid out on one row | Layout bug fixed |
-| "1 rows" | Correct singular and plural units | Copy bug fixed |
+| Change | Why |
+|---|---|
+| **Health over time** trend chart | Shows the effect of each fix across runs |
+| **Change vs. previous run** on the score tile (▲ +3.1) and a **"What changed"** panel (e.g. Fail → Pass) | Reviewers want to know what moved, not re-read 99 rows |
+| **Click a scorecard cell** to filter the check results to it | Summary first, detail on demand |
+| Per-run scores in scorecard tooltips; "was Fail" / "new rule" on check rows | The same "what changed" context at every level |
+| Fixed tile wrapping and "1 rows" | Polish noticed in v1 review |
 
 ![Dashboard v2](images/dashboard-v2.png)
 
-**Found and fixed while building v2**
-- **Sideways scrolling on phones.** Hidden screen-reader labels in the scorecard's empty cells were positioned relative to the whole page instead of their scrolling container, making the page 654px wide on a 375px phone. Fixed by anchoring them to the container.
-- **Unreadable chart text on phones.** The trend chart scaled down as a whole, shrinking 11px labels to about 5px. It now redraws at the container's real width, so text stays full size at any screen size.
-- **New data, new edge cases.** The schema-wide rules added in run 4 created a scorecard row with no table behind it ("— rows ·"). It now reads "Checks that span every table". The new units read "1 columns"; singular/plural now covers every unit.
+<details><summary>Found and fixed while building v2</summary>
 
-**Verified:** desktop (1280px), phone (375px), light and dark mode, chart and scorecard tooltips, keyboard focus on scorecard cells, drill-down filtering, no console errors, and dashboard data reconciling with the database.
+- **Phone sideways scrolling:** hidden screen-reader labels widened the page to 654px on a 375px phone; anchored them to their container.
+- **Tiny chart text on phones:** the chart shrank as a whole (11px text became about 5px); it now redraws at its real width.
+- **New-data edge cases:** a scorecard row with no table behind it read "— rows ·", and units read "1 columns"; both fixed.
+</details>
 
 ---
 
-## v2.1: "Show me an earlier run" (21 Nov 2026)
+## v2.1: Show me an earlier run
 
-**Request:** default to the latest run, but let reviewers look back at any earlier run, e.g. to see exactly what run 1 flagged before the fixes.
+**Request:** open on the latest run, but let reviewers look back at any run, e.g. what run 1 flagged before the fixes.
 
-| Change | Detail |
+| Change | Why |
 |---|---|
-| **Run picker** in the header | Defaults to the latest run. Lists every run with its score, status and date |
-| **Everything follows the selected run** | Tiles, scorecard, check results and "what changed" (now always vs. *that* run's previous run) |
-| **"You're viewing an earlier run" banner** | With a *Back to latest* button, so an old run is never mistaken for the current state |
-| **Shareable links** | The address updates (`?run=3`), so a link opens that run; browser Back/Forward move between runs; unknown run numbers fall back to the latest |
-| **Pick a run from the chart or the table** | Click a trend point or a run number; the selected run is ringed on the chart and marked "Viewing" in the table |
-| **Per-run data** | `run_discovery.ps1` now exports each run to `docs/data/runs/<run>/` plus a runs index; `-AllRuns` back-filled runs 1–4 from the stored history. Each run keeps the rule descriptions and notes **as they were at that run** |
+| **"Viewing" run picker**, defaulting to the latest run | The current state comes first; history is one click away |
+| Every section follows the selected run | An old run should read exactly as it did at the time, including its own "what changed" |
+| **"You're viewing an earlier run"** banner with *Back to latest* | An old run can never be mistaken for today's state |
+| **Shareable `?run=3` links**; Back/Forward move between runs | Lets you point a colleague at a specific run |
+| Each run exported separately, with rule wording **as it was at that run** | History isn't rewritten when rules are refined later |
 
-**Engineering note:** v2 drew each section once. Switching runs meant every section had to redraw cleanly, so the script was restructured around a single "current run" state with event handlers wired once. A request counter ignores slow responses if you switch runs quickly.
+<details><summary>Engineering note and verification</summary>
 
-**Verified:** default load (no `?run`, latest run, no banner), dropdown, chart click, runs-table click, Back button, *Back to latest*, deep link `?run=3`, invalid `?run=99` (falls back to latest and tidies the address), phone width in dark mode, no console errors.
+Switching runs meant every section had to redraw cleanly, so the script was restructured around one "current run" state with event handlers wired once. A request counter ignores slow responses if you switch quickly. Verified: default load, dropdown, chart click, Back/Forward, deep links, invalid `?run=99` (falls back to latest), phone in dark mode.
+</details>
+
+---
+
+## v2.2: Explain it on the page
+
+**Goal:** a business user should understand every number without asking anyone. Reviewing v2.1 *as a non-technical viewer* showed the dashboard was correct but assumed too much knowledge: terms like "Validity" and "Warn / fail above", and a score whose maths wasn't visible.
+
+| Change | Why |
+|---|---|
+| **Removed the runs table** beside the trend chart; the chart now fills the full width | It repeated what the chart's hover already shows, and stretched the chart card, leaving empty space. Less to read, more room for the chart. *Trade-off:* it was the chart's table twin, so the principle was reworded. Run details remain reachable by keyboard tooltips and in the run picker. |
+| **"How is the score calculated?"** tooltip on the health score (ⓘ) | A score nobody can explain is a score nobody trusts. It shows the rules (pass = full credit, warning = half, failure = none; important checks count more) and **this run's actual maths**: 254 of 258 points = 98.4. |
+| **Warning and failure tooltips** on the Checks run tile listing which checks they are | The answer was already further down the page, but needed scrolling and filtering. Now it's one hover away, in plain words, e.g. "Unusual contact volume days · Customer contacts · 4 days flagged". |
+| **Plain-English tooltips on the scorecard column titles** | "Completeness" or "Consistency" is data-team jargon. Each now opens with the simple question it answers ("Is anything missing?", "Do the numbers agree?") plus everyday examples. |
+| **Worked example** in the Table score tooltip | Even with the rules explained, the numbers were hard to reproduce. The example lists a real table's checks with their points and adds them up to the exact number in the scorecard (e.g. 13.5 of 14 = 96). |
+| **Plain-language tooltips on the Check results column headers** | Headers like "Dimension", "Severity" and "Warn / fail above" weren't self-explanatory. Each now says what the column holds, e.g. "0 days / 10 days means even one flagged day is a warning; more than 10 is a failure." |
+
+![Dashboard v2.2](images/dashboard-v2.2.png)
+
+<details><summary>What I learned building v2.2</summary>
+
+- **Build examples from live data, not static text.** The score maths and the worked example are calculated from the run being viewed, so they always match the numbers on screen.
+- **Test explanations against every run, not just the latest.** Run 4 first produced a confusing worked example ("0 of 6"); the example now picks a table with a mix of passes and non-passes.
+- **Word findings as findings.** A rule named "No duplicate contact events" read like good news when it warned; tooltips now say "Duplicate contact events found".
+- **Keep tooltips short.** The worked example first ran to about 700px tall; putting each check on one line roughly halved it.
+- Verified with mouse and keyboard, on desktop and phone, in light and dark mode, across all five runs.
+</details>
 
 ---
 
 ## Backlog: ideas for v3
-- **Column profile explorer:** pick a table to see NULL %, distinct counts and top values per column (the data is already exported).
-- **Daily volume timeline** per table, with outlier days marked and annotated (the outage, holidays, hiring surge).
-- **Rule catalogue view:** all rules with their SQL and history of results.
+- **Column profile explorer:** NULL %, distinct values and top values per column (the data is already exported).
+- **Daily volume timeline** per table, with outlier days annotated (the outage, holidays, the hiring surge).
+- **Rule catalogue:** every rule with its history of results.
 - **Automated runs:** schedule discovery and alert when a rule moves to Fail.
 
 ---
