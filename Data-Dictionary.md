@@ -102,15 +102,15 @@ Adherence = minutes where the actual state matched the plan ÷ scheduled minutes
 
 | Table | Type | Rows | Grain |
 |---|---|---:|---|
-| [`contact`](Data-Dictionary-Fact-Tables#contact) | Fact | 5,907,856 | One contact (answered or abandoned) |
-| [`ivr_session`](Data-Dictionary-Fact-Tables#ivr_session) | Fact | 4,557,346 | One IVR call |
-| [`customer_product`](Data-Dictionary-Fact-Tables#customer_product) | Fact | 4,502,633 | Customer × product held |
+| [`contact`](Data-Dictionary-Fact-Tables#contact) | Fact | 5,901,809 | One contact (answered or abandoned) |
+| [`ivr_session`](Data-Dictionary-Fact-Tables#ivr_session) | Fact | 4,553,450 | One IVR call |
+| [`customer_product`](Data-Dictionary-Fact-Tables#customer_product) | Fact | 2,782,378 | Customer × product held |
 | [`agent_activity`](Data-Dictionary-Fact-Tables#agent_activity) | Fact | 1,252,996 | One actual agent state |
-| [`interval_volume`](Data-Dictionary-Fact-Tables#interval_volume) | Fact (summary) | 840,941 | 15-minute interval × queue |
+| [`interval_volume`](Data-Dictionary-Fact-Tables#interval_volume) | Fact (summary) | 834,427 | 15-minute interval × queue |
 | [`agent_schedule`](Data-Dictionary-Fact-Tables#agent_schedule) | Fact | 803,390 | One planned schedule block |
-| [`survey_response`](Data-Dictionary-Fact-Tables#survey_response) | Fact | 468,924 | One survey |
+| [`survey_response`](Data-Dictionary-Fact-Tables#survey_response) | Fact | 468,488 | One survey |
 | [`customer`](Data-Dictionary-Fact-Tables#customer) | Customer | 400,000 | One customer |
-| [`complaint`](Data-Dictionary-Fact-Tables#complaint) | Fact | 271,419 | One complaint |
+| [`complaint`](Data-Dictionary-Fact-Tables#complaint) | Fact | 271,190 | One complaint |
 | [`agent_daily`](Data-Dictionary-Fact-Tables#agent_daily) | Fact (summary) | 123,533 | Agent × scheduled workday |
 | [`dim_date`](Data-Dictionary-Lookup-Tables#dim_date) | Lookup | 1,035 | Day |
 | [`dim_agent`](Data-Dictionary-Lookup-Tables#dim_agent) | Lookup | 374 | Agent or supervisor |

@@ -10,7 +10,7 @@ Event and measurement tables (largest first). Every one has more than 100,000 ro
 
 One row per contact offered to the contact center (phone, chat, email, callback, secure message), answered or abandoned.
 
-**Rows:** 5,907,856
+**Rows:** 5,901,809
 
 | Column | Type | Key | Nulls | Description |
 |---|---|---|---|---|
@@ -53,7 +53,7 @@ One row per contact offered to the contact center (phone, chat, email, callback,
 
 IVR calls: contained self-service sessions and sessions that opted out to an agent (linked by contact_id).
 
-**Rows:** 4,557,346
+**Rows:** 4,553,450
 
 | Column | Type | Key | Nulls | Description |
 |---|---|---|---|---|
@@ -75,7 +75,7 @@ IVR calls: contained self-service sessions and sessions that opted out to an age
 
 Products each customer holds/held. opened_via_launch_id = opened within 90 days of that product's launch.
 
-**Rows:** 4,502,633
+**Rows:** 2,782,378
 
 | Column | Type | Key | Nulls | Description |
 |---|---|---|---|---|
@@ -111,7 +111,7 @@ ACTUAL agent states from the phone/chat platform (Available, Break, Lunch, Train
 
 15-minute x queue: forecast vs actual volume, handle time, staffing and service level. Aggregated from cc.contact and cc.agent_schedule.
 
-**Rows:** 840,941
+**Rows:** 834,427
 
 | Column | Type | Key | Nulls | Description |
 |---|---|---|---|---|
@@ -158,7 +158,7 @@ PLANNED schedule: one row per scheduled activity block (Open Shift, Break, Lunch
 
 Post-contact surveys (CSAT, NPS, CES).
 
-**Rows:** 468,924
+**Rows:** 468,488
 
 | Column | Type | Key | Nulls | Description |
 |---|---|---|---|---|
@@ -203,7 +203,7 @@ Customers with persona and demographics (~2% missing income/gender by design).
 
 Customer complaints (from contacts, surveys, and outside the contact center).
 
-**Rows:** 271,419
+**Rows:** 271,190
 
 | Column | Type | Key | Nulls | Description |
 |---|---|---|---|---|

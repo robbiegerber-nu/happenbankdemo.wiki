@@ -14,9 +14,9 @@ Contact center leaders need to see, in one place, whether customers are being se
 |---|---|---|---|
 | 0 | [Goals & Business Questions](0-Goals-and-Business-Questions) | Who the dashboard is for, the questions it must answer, KPIs and targets | ✅ Done |
 | 1 | [Building the Dataset](1-Building-the-Dataset) | Designing and generating the database, calibrating it, validating it | ✅ Done |
-| 2 | Data Discovery | Exploring the data in Postgres with summary scripts; findings | 🔄 In progress |
-| 3a | Dashboard Design & First Version | Design principles, exporting data for the web, GitHub Pages v1 | 🔜 Planned |
-| 3b | Iteration Log | How each version was refined, with before/after screenshots | 🔜 Planned |
+| 2 | [Data Discovery](2-Data-Discovery) | Profiling every column, 99 data quality rules, findings, root causes and fixes | ✅ Done |
+| 3a | Dashboard Design & First Version | Design principles, exporting data for the web, the contact center dashboard v1 | 🔜 Planned |
+| 3b | [Iteration Log](3b-Iteration-Log) | How each dashboard version was refined, with before/after screenshots | 🔄 Ongoing (Data Product Health v1 → v2) |
 | 3c | AI Chat in the Dashboard | Letting users ask questions in plain English, safely | 🔜 Planned |
 | 4 | AI-Assisted Development: How I Worked | How I prompted, reviewed and verified AI output | 🔜 Planned |
 | 5 | Lessons Learned & Next Steps | What I'd do differently and what comes next | 🔜 Planned |

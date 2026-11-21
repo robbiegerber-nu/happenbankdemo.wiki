@@ -3,9 +3,9 @@
 **Project phases**
 - [0 — Goals & Business Questions](0-Goals-and-Business-Questions)
 - [1 — Building the Dataset](1-Building-the-Dataset)
-- 2 — Data Discovery *(in progress)*
+- [2 — Data Discovery](2-Data-Discovery)
 - 3a — Dashboard Design & First Version *(planned)*
-- 3b — Iteration Log *(planned)*
+- [3b — Iteration Log](3b-Iteration-Log)
 - 3c — AI Chat in the Dashboard *(planned)*
 - 4 — AI-Assisted Development *(planned)*
 - 5 — Lessons Learned & Next Steps *(planned)*

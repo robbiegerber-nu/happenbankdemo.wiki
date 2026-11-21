@@ -28,17 +28,19 @@ I used Claude (an AI assistant) running on my own computer with access to my loc
 ## What's in the database
 - **5.9 million contacts** across phone, chat, email, callback and secure message, each with timestamps for offered → answered (or abandoned) → customer disconnect → wrap-up end.
 - **Workforce:** 374 fictional agents and supervisors in 12 teams at 3 sites (one outsourced); 803K planned schedule blocks; 1.25M actual activity states; 123K agent-day summaries.
-- **Customers:** 400K customers across 8 personas, with age, income, gender, region and segment; 4.5M product holdings.
-- **Experience:** 4.6M IVR sessions, 469K surveys (CSAT, NPS, effort), 271K complaints.
+- **Customers:** 400K customers across 8 personas, with age, income, gender, region and segment; 2.8M product holdings (about 7 per customer).
+- **Experience:** 4.6M IVR sessions, 468K surveys (CSAT, NPS, effort), 271K complaints.
 - **Business events:** 16 product launches and pricing changes, plus a two-day online banking outage.
 
 | Table | Rows | | Table | Rows |
 |---|---:|---|---|---:|
-| contact | 5,907,856 | | agent_activity | 1,252,996 |
-| ivr_session | 4,557,346 | | interval_volume | 840,941 |
-| customer_product | 4,502,633 | | agent_schedule | 803,390 |
-| survey_response | 468,924 | | complaint | 271,419 |
+| contact | 5,901,809 | | agent_activity | 1,252,996 |
+| ivr_session | 4,553,450 | | interval_volume | 834,427 |
+| customer_product | 2,782,378 | | agent_schedule | 803,390 |
+| survey_response | 468,488 | | complaint | 271,190 |
 | customer | 400,000 | | agent_daily | 123,533 |
+
+*Counts reflect the fixes made in [Phase 2 — Data Discovery](2-Data-Discovery): 6,047 out-of-hours contacts removed, product holdings regenerated.*
 
 Full schema, every column and KPI formulas: **[Data Dictionary](Data-Dictionary)**.
 
@@ -109,4 +111,4 @@ Requires PostgreSQL 18 on `localhost`. It takes about 75 minutes and drops and r
 - **Build a small sample first** (one month) to check the shape of the data in minutes before generating 34 months.
 
 ---
-← [0 — Goals & Business Questions](0-Goals-and-Business-Questions) · **Next:** 2 — Data Discovery (coming soon)
+← [0 — Goals & Business Questions](0-Goals-and-Business-Questions) · **Next:** [2 — Data Discovery](2-Data-Discovery) →
