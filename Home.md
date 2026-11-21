@@ -14,7 +14,7 @@ Contact center leaders need to see, in one place, whether customers are being se
 |---|---|---|---|
 | 0 | [Goals & Business Questions](0-Goals-and-Business-Questions) | Who the dashboard is for, the questions it must answer, KPIs and targets | ✅ Done |
 | 1 | [Building the Dataset](1-Building-the-Dataset) | Designing and generating the database, calibrating it, validating it | ✅ Done |
-| 2 | Data Discovery | Exploring the data in Postgres with summary scripts; findings | ⏳ Next |
+| 2 | Data Discovery | Exploring the data in Postgres with summary scripts; findings | 🔄 In progress |
 | 3a | Dashboard Design & First Version | Design principles, exporting data for the web, GitHub Pages v1 | 🔜 Planned |
 | 3b | Iteration Log | How each version was refined, with before/after screenshots | 🔜 Planned |
 | 3c | AI Chat in the Dashboard | Letting users ask questions in plain English, safely | 🔜 Planned |
@@ -23,8 +23,9 @@ Contact center leaders need to see, in one place, whether customers are being se
 
 ## Quick links
 
+- **Live dashboard:** [Data Product Health](https://robbiegerber-nu.github.io/happenbankdemo/), automated data quality checks on the dataset
 - **Repository:** [robbiegerber-nu/happenbankdemo](https://github.com/robbiegerber-nu/happenbankdemo)
-- **Dataset documentation** (schema, ER diagram, KPI formulas, views): [README](https://github.com/robbiegerber-nu/happenbankdemo#readme)
+- **[Data Dictionary](Data-Dictionary)**: data model, ER diagram, every table and column, KPI formulas, dashboard views
 - **Generation scripts:** [`sql/`](https://github.com/robbiegerber-nu/happenbankdemo/tree/main/sql)
 
 ## Tools

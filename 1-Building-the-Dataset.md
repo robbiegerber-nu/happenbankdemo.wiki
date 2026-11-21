@@ -40,7 +40,7 @@ I used Claude (an AI assistant) running on my own computer with access to my loc
 | survey_response | 468,924 | | complaint | 271,419 |
 | customer | 400,000 | | agent_daily | 123,533 |
 
-Full schema, data dictionary and KPI formulas: [README](https://github.com/robbiegerber-nu/happenbankdemo#readme).
+Full schema, every column and KPI formulas: **[Data Dictionary](Data-Dictionary)**.
 
 ```mermaid
 erDiagram
