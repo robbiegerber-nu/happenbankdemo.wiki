@@ -1,0 +1,1 @@
+*All data in this project is synthetic and generated for demonstration. It is not real Happen Bank data, and all people named are fictional. This is a personal demo project, not an official Happen Bank product.*
