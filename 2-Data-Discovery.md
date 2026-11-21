@@ -125,7 +125,7 @@ All 24 original validation checks in `sql/99_validate.sql` still pass.
 ```powershell
 powershell -File sql\discovery\run_discovery.ps1 -Notes "why this run"
 ```
-Every run is kept. The dashboard data in `docs/data/` is refreshed automatically. Re-export without re-running checks with `-ExportOnly`.
+Every run is kept. The dashboard data is refreshed automatically: the latest run in `docs/data/`, and every run in its own folder `docs/data/runs/<run>/`, which is what the dashboard's run picker reads. Re-export without re-running checks with `-ExportOnly`; add `-AllRuns` to rewrite every earlier run's folder too.
 
 ## Lessons learned
 - **Profile before you trust rules.** Rules only check what you thought of; profiling shows what you didn't.

@@ -73,6 +73,25 @@ Principles I hold each version to:
 
 ---
 
+## v2.1: "Show me an earlier run" (21 Nov 2026)
+
+**Request:** default to the latest run, but let reviewers look back at any earlier run, e.g. to see exactly what run 1 flagged before the fixes.
+
+| Change | Detail |
+|---|---|
+| **Run picker** in the header | Defaults to the latest run. Lists every run with its score, status and date |
+| **Everything follows the selected run** | Tiles, scorecard, check results and "what changed" (now always vs. *that* run's previous run) |
+| **"You're viewing an earlier run" banner** | With a *Back to latest* button, so an old run is never mistaken for the current state |
+| **Shareable links** | The address updates (`?run=3`), so a link opens that run; browser Back/Forward move between runs; unknown run numbers fall back to the latest |
+| **Pick a run from the chart or the table** | Click a trend point or a run number; the selected run is ringed on the chart and marked "Viewing" in the table |
+| **Per-run data** | `run_discovery.ps1` now exports each run to `docs/data/runs/<run>/` plus a runs index; `-AllRuns` back-filled runs 1–4 from the stored history. Each run keeps the rule descriptions and notes **as they were at that run** |
+
+**Engineering note:** v2 drew each section once. Switching runs meant every section had to redraw cleanly, so the script was restructured around a single "current run" state with event handlers wired once. A request counter ignores slow responses if you switch runs quickly.
+
+**Verified:** default load (no `?run`, latest run, no banner), dropdown, chart click, runs-table click, Back button, *Back to latest*, deep link `?run=3`, invalid `?run=99` (falls back to latest and tidies the address), phone width in dark mode, no console errors.
+
+---
+
 ## Backlog: ideas for v3
 - **Column profile explorer:** pick a table to see NULL %, distinct counts and top values per column (the data is already exported).
 - **Daily volume timeline** per table, with outlier days marked and annotated (the outage, holidays, hiring surge).
