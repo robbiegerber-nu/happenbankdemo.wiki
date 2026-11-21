@@ -1,6 +1,6 @@
 # 3b — Iteration Log
 
-How the **[Data Product Health dashboard](https://robbiegerber-nu.github.io/happenbankdemo/)** evolved, version by version, and why. I kept it deliberately small so the iteration process is the focus.
+How the **[Data Quality Dashboard](https://robbiegerber-nu.github.io/happenbankdemo/)** evolved, version by version, and why. I kept it deliberately small so the iteration process is the focus.
 
 ## At a glance
 
@@ -10,6 +10,7 @@ How the **[Data Product Health dashboard](https://robbiegerber-nu.github.io/happ
 | [v2](#v2-is-it-getting-better) | *Is it getting better?* | Health trend across runs, "what changed" panel, click-to-drill scorecard |
 | [v2.1](#v21-show-me-an-earlier-run) | *Show me an earlier run* | Run picker defaulting to the latest run, shareable `?run=` links |
 | [v2.2](#v22-explain-it-on-the-page) | *Explain it on the page* | Plain-language tooltips everywhere a business user might get stuck; removed a redundant table |
+| [v2.3](#v23-call-it-what-it-is) | *Call it what it is* | Renamed from "Data Product Health" to **Data Quality Dashboard** everywhere |
 
 ## How I iterate
 
@@ -116,6 +117,16 @@ Switching runs meant every section had to redraw cleanly, so the script was rest
 - **Keep tooltips short.** The worked example first ran to about 700px tall; putting each check on one line roughly halved it.
 - Verified with mouse and keyboard, on desktop and phone, in light and dark mode, across all five runs.
 </details>
+
+---
+
+## v2.3: Call it what it is
+
+| Change | Why |
+|---|---|
+| Renamed **"Data Product Health"** to **"Data Quality Dashboard"**: the page title, the browser tab, and every link in the wiki and README (the wiki link previously just said "Live dashboard") | "Live dashboard" didn't say what the dashboard is about, and "data product" is data-team jargon. The new name says it in plain words, and leaves room for a separate **Contact Center Dashboard** link alongside it later. |
+
+*Screenshots for v1–v2.2 show the old title.*
 
 ---
 

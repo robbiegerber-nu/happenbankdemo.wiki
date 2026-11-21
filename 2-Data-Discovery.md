@@ -2,7 +2,7 @@
 
 **Goal:** understand every table, and decide whether the data can be trusted, *before* building any business dashboard. A dashboard built on bad data is worse than no dashboard.
 
-> **Live result:** the [Data Product Health dashboard](https://robbiegerber-nu.github.io/happenbankdemo/) shows the outcome of every discovery run.
+> **Live result:** the [Data Quality Dashboard](https://robbiegerber-nu.github.io/happenbankdemo/) shows the outcome of every discovery run.
 
 ## Approach: wide to narrow, then automate
 

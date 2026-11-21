@@ -18,6 +18,6 @@
 - [Dashboard Views](Data-Dictionary-Views)
 
 **Reference**
-- [Live dashboard](https://robbiegerber-nu.github.io/happenbankdemo/)
+- [Data Quality Dashboard](https://robbiegerber-nu.github.io/happenbankdemo/)
 - [Repository](https://github.com/robbiegerber-nu/happenbankdemo)
 - [SQL scripts](https://github.com/robbiegerber-nu/happenbankdemo/tree/main/sql)
