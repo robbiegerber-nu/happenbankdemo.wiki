@@ -31,14 +31,14 @@ Every change is tagged with one bucket, based on its main reason:
 | **Methodology** | Changes how something is measured, calculated or recorded |
 | **Fixes & polish** | Corrects something broken or untidy |
 
-**Total: 20 changes**
+**Total: 22 changes**
 
 ```
-Clarity          ██████  6
-Usability        █████   5
-Fixes & polish   ████    4
-Insight          ███     3
-Methodology      ██      2
+Clarity          ███████  7
+Usability        █████    5
+Fixes & polish   ████     4
+Insight          ███      3
+Methodology      ███      3
 ```
 
 **Takeaway:** early versions added capability (Insight); later versions shifted to making the dashboard understandable (Clarity), the right arc for a dashboard aimed at business users.
@@ -162,7 +162,7 @@ Switching runs meant every section had to redraw cleanly, so the script was rest
 
 <a name="v2-3"></a>
 
-<details open>
+<details>
 <summary title="Click the arrow to open or close this version's details"><b>v2.3 &middot; Call it what it is</b><br>Renamed from &quot;Data Product Health&quot; to <b>Data Quality Dashboard</b> everywhere<br><i>Types of change: Clarity 1</i></summary>
 
 | Change | Why | Type |
@@ -175,6 +175,23 @@ Switching runs meant every section had to redraw cleanly, so the script was rest
 
 </details>
 
+<a name="v2-4"></a>
+
+<details open>
+<summary title="Click the arrow to open or close this version's details"><b>v2.4 &middot; Show what actually changed</b><br>Before-and-now detail for every changed check: what was found, how many records or days, and what happened in the run<br><i>Types of change: Clarity 1 &middot; Methodology 1</i></summary>
+
+**Goal:** "Fail → Pass, 1 column → 0 columns" told a business user *that* something changed, not *what*. Each change should explain itself.
+
+| Change | Why | Type |
+|---|---|---|
+| **Before / Now cards** in "What changed": a plain-language headline (*Fixed: a data field that was never filled in*), the specific items found in each run with the **records or days affected**, and one line on **what happened in the run** | Turns a status flip into a story a business user can follow, e.g. close date "empty on all 4,502,633 records" became "filled in on 217,168 of 2,782,378 records" | Clarity |
+| **Evidence captured with every check**, plus a plain-language summary for every run | The cards need the specific items behind each result (which fields, which days, which products). Rules now store this at check time, and runs 1–5 were back-filled from each run's stored results | Methodology |
+
+**Honest gap:** for two earlier findings the underlying records were later fixed or rebuilt, so their evidence is what the investigation found at the time, and the card says so. One of run 4's three flagged products was never recorded.
+
+<p align="right"><a href="#v2-4">&#9650; Back to v2.4 (click its arrow to collapse)</a></p>
+
+</details>
 <a name="next"></a>
 
 <details>
