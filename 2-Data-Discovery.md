@@ -135,4 +135,4 @@ Every run is kept. The dashboard data is refreshed automatically: the latest run
 - **Make scripts safe to re-run on their own**, and never clear a table before the work that rebuilds it can succeed.
 
 ---
-← [1 — Building the Dataset](1-Building-the-Dataset) · **Next:** [3b — Iteration Log](3b-Iteration-Log) →
+← [1 — Building the Dataset](1-Building-the-Dataset) · **Next:** [2b — Data Quality Pipeline](2b-Data-Quality-Pipeline) →

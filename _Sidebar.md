@@ -4,6 +4,7 @@
 - [0 — Goals & Business Questions](0-Goals-and-Business-Questions)
 - [1 — Building the Dataset](1-Building-the-Dataset)
 - [2 — Data Discovery](2-Data-Discovery)
+- [2b — Data Quality Pipeline](2b-Data-Quality-Pipeline)
 - 3a — Dashboard Design & First Version *(planned)*
 - [3b — Iteration Log](3b-Iteration-Log)
 - 3c — AI Chat in the Dashboard *(planned)*

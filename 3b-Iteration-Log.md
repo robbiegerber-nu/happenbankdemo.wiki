@@ -31,17 +31,17 @@ Every change is tagged with one bucket, based on its main reason:
 | **Methodology** | Changes how something is measured, calculated or recorded |
 | **Fixes & polish** | Corrects something broken or untidy |
 
-**Total: 22 changes**
+**Total: 30 changes**
 
 ```
-Clarity          ███████  7
-Usability        █████    5
-Fixes & polish   ████     4
-Insight          ███      3
-Methodology      ███      3
+Clarity          ████████  8
+Usability        ███████   7
+Insight          ██████    6
+Fixes & polish   █████     5
+Methodology      ████      4
 ```
 
-**Takeaway:** early versions added capability (Insight); later versions shifted to making the dashboard understandable (Clarity), the right arc for a dashboard aimed at business users.
+**Takeaway:** early versions added capability (Insight); v2.x shifted to making the dashboard understandable (Clarity). v3 added capability again, but only once the core page explained itself, and each new view reuses the same plain-language patterns.
 
 *Counting rule: only user-visible changes count (each row in a Change → Why table, plus each "found and fixed" item). Engineering notes and lessons learned are not counted. v1 is the initial build, shown as a baseline.*
 
@@ -177,7 +177,7 @@ Switching runs meant every section had to redraw cleanly, so the script was rest
 
 <a name="v2-4"></a>
 
-<details open>
+<details>
 <summary title="Click the arrow to open or close this version's details"><b>v2.4 &middot; Show what actually changed</b><br>Before-and-now detail for every changed check: what was found, how many records or days, and what happened in the run<br><i>Types of change: Clarity 1 &middot; Methodology 1</i></summary>
 
 **Goal:** "Fail → Pass, 1 column → 0 columns" told a business user *that* something changed, not *what*. Each change should explain itself.
@@ -192,19 +192,48 @@ Switching runs meant every section had to redraw cleanly, so the script was rest
 <p align="right"><a href="#v2-4">&#9650; Back to v2.4 (click its arrow to collapse)</a></p>
 
 </details>
+<a name="v3"></a>
+
+<details open>
+<summary title="Click the arrow to open or close this version's details"><b>v3 &middot; Look inside the data</b><br>Tabs for column profiles, a daily volume timeline with business events, and a rule catalogue with history<br><i>Types of change: Insight 3 &middot; Usability 2 &middot; Clarity 1 &middot; Methodology 1 &middot; Fixes &amp; polish 1</i></summary>
+
+**Goal:** the Overview answers "can we trust it?". v3 answers the follow-ups: *what's in each field, when did volume look odd and why, and what exactly does each check do?*
+
+| Change | Why | Type |
+|---|---|---|
+| **Tabs**: Overview, Columns, Daily volume, Rules, with shareable `?tab=` links that work alongside `?run=` | Three new views would have made one long page; tabs keep the Overview as the first answer | Usability |
+| **Columns tab**: every field's % filled in, number of different values, typical values and plain description, with fields that are *always empty* or *the same on every record* flagged | Shows the data's shape directly. Viewing run 1 shows the original defect at a glance: close date always empty, status the same on every record | Insight |
+| **Daily volume tab**: records per day against the normal range for that weekday, unusual days marked, and known events, product launches and holidays drawn on the timeline | A volume warning means nothing without context. The chart shows *when*, and whether something real happened that day | Insight |
+| **Unusual days table** with a **likely explanation** (e.g. "Day before Christmas Day", "Catch-up after Labor Day"), or "No known event: worth a look" | The chart's table twin, and it does the first step of the investigation for the reader | Clarity |
+| **Rules tab**: all 99 checks with plain wording, limits, a result dot for every run, "Added / Refined in run #N" tags, and the SQL under *For the data team* | One place to see what is checked and how each check has behaved over time, without reading code | Insight |
+| **Phones open the volume chart on the last 90 days** | 1,000+ daily points at phone width is a solid block; 90 days is readable | Usability |
+| **Business events stored as data** (`discovery.dq_event`), plus per-run column profile and volume exports | The timeline's annotations and each run's profile come from the database, not hand-written page text | Methodology |
+| Dark mode: the normal-range band was too faint; given its own strength | Found in the dark-mode review | Fixes & polish |
+
+![Dashboard v3: Daily volume tab](images/dashboard-v3.png)
+
+**What I learned building v3**
+- **Reuse the earlier lessons.** A Warning row titled "No duplicate contact events" reads as good news, so the Rules tab names non-passing checks as findings, as the tooltips already did.
+- **Explanations need a sensible window.** Matching holidays to the exact day missed Sep 4, 2024, two days after Labor Day; the catch-up window is now three days.
+- **Flags need a way out.** The one field flagged in the latest run (every site shares a timezone) is legitimate, so the flag's tooltip says when "same value everywhere" is fine.
+- Verified: every tab on runs 1–5, `?tab=` and `?run=` together, Back/Forward, arrow keys across tabs and along the chart, phone in dark mode, no console errors.
+
+<p align="right"><a href="#v3">&#9650; Back to v3 (click its arrow to collapse)</a></p>
+
+</details>
 <a name="next"></a>
 
 <details>
-<summary title="Click the arrow to open or close the ideas for v3"><b>Next: ideas for v3</b></summary>
+<summary title="Click the arrow to open or close the plan for v3.1"><b>Next: v3.1, automated runs and alerts</b></summary>
 
-- **Column profile explorer:** NULL %, distinct values and top values per column (the data is already exported).
-- **Daily volume timeline** per table, with outlier days annotated (the outage, holidays, the hiring surge).
-- **Rule catalogue:** every rule with its history of results.
-- **Automated runs:** schedule discovery and alert when a rule moves to Fail.
+- **Daily data feeds** for 1–15 Nov 2026, some with planted problems (duplicates, missing feeds, timezone errors) and later correction files.
+- **Load one day at a time**, run the checks, and **open a GitHub Issue** when a day goes bad; close it when the fix arrives.
+- Every problem recorded as an **incident** with its cause, impact, fix and fixing file; see [2b — Data Quality Pipeline](2b-Data-Quality-Pipeline).
+- Every run kept as history, so the dashboard shows each problem appearing and being fixed.
 
-<p align="right"><a href="#next">&#9650; Back to ideas for v3 (click its arrow to collapse)</a></p>
+<p align="right"><a href="#next">&#9650; Back to the v3.1 plan (click its arrow to collapse)</a></p>
 
 </details>
 
 ---
-← [2 — Data Discovery](2-Data-Discovery) · [Home](Home)
+← [2b — Data Quality Pipeline](2b-Data-Quality-Pipeline) · [Home](Home)
