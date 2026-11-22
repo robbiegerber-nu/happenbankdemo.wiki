@@ -51,22 +51,10 @@ Methodology      ██      2
 
 Automated data quality checks on the contact center dataset: **[open the live dashboard](https://robbiegerber-nu.github.io/happenbankdemo/)**.
 
-**At a glance**
-
-*Click a version to jump to its section, then click the arrow to open it.*
-
-| Version | Theme | Headline changes | Types of change |
-|---|---|---|---|
-| [v1](#v1) | *Can we trust this data?* | Summary tiles, table × dimension scorecard, filterable check results | Baseline (initial build) |
-| [v2](#v2) | *Is it getting better?* | Health trend across runs, "what changed" panel, click-to-drill scorecard | Insight 3 · Usability 1 · Fixes & polish 4 |
-| [v2.1](#v2-1) | *Show me an earlier run* | Run picker defaulting to the latest run, shareable `?run=` links | Usability 2 · Clarity 1 · Methodology 2 |
-| [v2.2](#v2-2) | *Explain it on the page* | Plain-language tooltips everywhere a business user might get stuck; removed a redundant table | Usability 2 · Clarity 4 |
-| [v2.3](#v2-3) | *Call it what it is* | Renamed from "Data Product Health" to **Data Quality Dashboard** everywhere | Clarity 1 |
-
-<a name="v1"></a>
+**Versions**: click the arrow on any version to see the details of that change.
 
 <details>
-<summary><b>v1 · Can we trust this data?</b> (summary tiles, scorecard, check results)</summary>
+<summary title="Click the arrow to see the details of this change"><b>v1 &middot; Can we trust this data?</b><br>Summary tiles, table &times; dimension scorecard, filterable check results<br><i>Types of change: Baseline (initial build)</i></summary>
 
 **Goal:** a small first version answering one question. **Data:** run 1 (96.8, 2 failures).
 
@@ -87,10 +75,8 @@ Automated data quality checks on the contact center dataset: **[open the live da
 
 </details>
 
-<a name="v2"></a>
-
 <details>
-<summary><b>v2 · Is it getting better?</b> (health trend, "what changed" panel, click-to-drill)</summary>
+<summary title="Click the arrow to see the details of this change"><b>v2 &middot; Is it getting better?</b><br>Health trend across runs, &quot;what changed&quot; panel, click-to-drill scorecard<br><i>Types of change: Insight 3 &middot; Usability 1 &middot; Fixes &amp; polish 4</i></summary>
 
 **Goal:** prove the fixes worked. **Data:** runs 1–5 (latest 98.4).
 
@@ -114,10 +100,8 @@ Automated data quality checks on the contact center dataset: **[open the live da
 
 </details>
 
-<a name="v2-1"></a>
-
 <details>
-<summary><b>v2.1 · Show me an earlier run</b> (run picker, shareable links)</summary>
+<summary title="Click the arrow to see the details of this change"><b>v2.1 &middot; Show me an earlier run</b><br>Run picker defaulting to the latest run, shareable <code>?run=</code> links<br><i>Types of change: Usability 2 &middot; Clarity 1 &middot; Methodology 2</i></summary>
 
 **Request:** open on the latest run, but let reviewers look back at any run, e.g. what run 1 flagged before the fixes.
 
@@ -135,10 +119,8 @@ Switching runs meant every section had to redraw cleanly, so the script was rest
 
 </details>
 
-<a name="v2-2"></a>
-
 <details>
-<summary><b>v2.2 · Explain it on the page</b> (plain-language tooltips; removed a redundant table)</summary>
+<summary title="Click the arrow to see the details of this change"><b>v2.2 &middot; Explain it on the page</b><br>Plain-language tooltips everywhere a business user might get stuck; removed a redundant table<br><i>Types of change: Usability 2 &middot; Clarity 4</i></summary>
 
 **Goal:** a business user should understand every number without asking anyone. Reviewing v2.1 *as a non-technical viewer* showed the dashboard was correct but assumed too much knowledge: terms like "Validity" and "Warn / fail above", and a score whose maths wasn't visible.
 
@@ -162,10 +144,8 @@ Switching runs meant every section had to redraw cleanly, so the script was rest
 
 </details>
 
-<a name="v2-3"></a>
-
 <details open>
-<summary><b>v2.3 · Call it what it is</b> (renamed to Data Quality Dashboard)</summary>
+<summary title="Click the arrow to see the details of this change"><b>v2.3 &middot; Call it what it is</b><br>Renamed from &quot;Data Product Health&quot; to <b>Data Quality Dashboard</b> everywhere<br><i>Types of change: Clarity 1</i></summary>
 
 | Change | Why | Type |
 |---|---|---|
@@ -176,7 +156,7 @@ Switching runs meant every section had to redraw cleanly, so the script was rest
 </details>
 
 <details>
-<summary><b>Next: ideas for v3</b></summary>
+<summary title="Click the arrow to see ideas for the next version"><b>Next: ideas for v3</b></summary>
 
 - **Column profile explorer:** NULL %, distinct values and top values per column (the data is already exported).
 - **Daily volume timeline** per table, with outlier days annotated (the outage, holidays, the hiring surge).
