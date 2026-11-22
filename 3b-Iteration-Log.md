@@ -51,10 +51,12 @@ Methodology      ██      2
 
 Automated data quality checks on the contact center dataset: **[open the live dashboard](https://robbiegerber-nu.github.io/happenbankdemo/)**.
 
-**Versions**: click the arrow on any version to see the details of that change.
+**Versions**: click the arrow on any version to open its details. To close it, click the arrow again, or use **&#9650; Back** at the bottom of the open section.
+
+<a name="v1"></a>
 
 <details>
-<summary title="Click the arrow to see the details of this change"><b>v1 &middot; Can we trust this data?</b><br>Summary tiles, table &times; dimension scorecard, filterable check results<br><i>Types of change: Baseline (initial build)</i></summary>
+<summary title="Click the arrow to open or close this version's details"><b>v1 &middot; Can we trust this data?</b><br>Summary tiles, table &times; dimension scorecard, filterable check results<br><i>Types of change: Baseline (initial build)</i></summary>
 
 **Goal:** a small first version answering one question. **Data:** run 1 (96.8, 2 failures).
 
@@ -73,10 +75,14 @@ Automated data quality checks on the contact center dataset: **[open the live da
 - Two small layout/copy bugs
 - Two real data defects, fixed in [Data Discovery](2-Data-Discovery)
 
+<p align="right"><a href="#v1">&#9650; Back to v1 (click its arrow to collapse)</a></p>
+
 </details>
 
+<a name="v2"></a>
+
 <details>
-<summary title="Click the arrow to see the details of this change"><b>v2 &middot; Is it getting better?</b><br>Health trend across runs, &quot;what changed&quot; panel, click-to-drill scorecard<br><i>Types of change: Insight 3 &middot; Usability 1 &middot; Fixes &amp; polish 4</i></summary>
+<summary title="Click the arrow to open or close this version's details"><b>v2 &middot; Is it getting better?</b><br>Health trend across runs, &quot;what changed&quot; panel, click-to-drill scorecard<br><i>Types of change: Insight 3 &middot; Usability 1 &middot; Fixes &amp; polish 4</i></summary>
 
 **Goal:** prove the fixes worked. **Data:** runs 1–5 (latest 98.4).
 
@@ -98,10 +104,14 @@ Automated data quality checks on the contact center dataset: **[open the live da
 | **Tiny chart text on phones:** the chart shrank as a whole (11px text became about 5px); it now redraws at its real width | Fixes & polish |
 | **New-data edge cases:** a scorecard row with no table behind it read "— rows ·", and units read "1 columns"; both fixed | Fixes & polish |
 
+<p align="right"><a href="#v2">&#9650; Back to v2 (click its arrow to collapse)</a></p>
+
 </details>
 
+<a name="v2-1"></a>
+
 <details>
-<summary title="Click the arrow to see the details of this change"><b>v2.1 &middot; Show me an earlier run</b><br>Run picker defaulting to the latest run, shareable <code>?run=</code> links<br><i>Types of change: Usability 2 &middot; Clarity 1 &middot; Methodology 2</i></summary>
+<summary title="Click the arrow to open or close this version's details"><b>v2.1 &middot; Show me an earlier run</b><br>Run picker defaulting to the latest run, shareable <code>?run=</code> links<br><i>Types of change: Usability 2 &middot; Clarity 1 &middot; Methodology 2</i></summary>
 
 **Request:** open on the latest run, but let reviewers look back at any run, e.g. what run 1 flagged before the fixes.
 
@@ -117,10 +127,14 @@ Automated data quality checks on the contact center dataset: **[open the live da
 
 Switching runs meant every section had to redraw cleanly, so the script was restructured around one "current run" state with event handlers wired once. A request counter ignores slow responses if you switch quickly. Verified: default load, dropdown, chart click, Back/Forward, deep links, invalid `?run=99` (falls back to latest), phone in dark mode.
 
+<p align="right"><a href="#v2-1">&#9650; Back to v2.1 (click its arrow to collapse)</a></p>
+
 </details>
 
+<a name="v2-2"></a>
+
 <details>
-<summary title="Click the arrow to see the details of this change"><b>v2.2 &middot; Explain it on the page</b><br>Plain-language tooltips everywhere a business user might get stuck; removed a redundant table<br><i>Types of change: Usability 2 &middot; Clarity 4</i></summary>
+<summary title="Click the arrow to open or close this version's details"><b>v2.2 &middot; Explain it on the page</b><br>Plain-language tooltips everywhere a business user might get stuck; removed a redundant table<br><i>Types of change: Usability 2 &middot; Clarity 4</i></summary>
 
 **Goal:** a business user should understand every number without asking anyone. Reviewing v2.1 *as a non-technical viewer* showed the dashboard was correct but assumed too much knowledge: terms like "Validity" and "Warn / fail above", and a score whose maths wasn't visible.
 
@@ -142,10 +156,14 @@ Switching runs meant every section had to redraw cleanly, so the script was rest
 - **Keep tooltips short.** The worked example first ran to about 700px tall; putting each check on one line roughly halved it.
 - Verified with mouse and keyboard, on desktop and phone, in light and dark mode, across all five runs.
 
+<p align="right"><a href="#v2-2">&#9650; Back to v2.2 (click its arrow to collapse)</a></p>
+
 </details>
 
+<a name="v2-3"></a>
+
 <details open>
-<summary title="Click the arrow to see the details of this change"><b>v2.3 &middot; Call it what it is</b><br>Renamed from &quot;Data Product Health&quot; to <b>Data Quality Dashboard</b> everywhere<br><i>Types of change: Clarity 1</i></summary>
+<summary title="Click the arrow to open or close this version's details"><b>v2.3 &middot; Call it what it is</b><br>Renamed from &quot;Data Product Health&quot; to <b>Data Quality Dashboard</b> everywhere<br><i>Types of change: Clarity 1</i></summary>
 
 | Change | Why | Type |
 |---|---|---|
@@ -153,15 +171,21 @@ Switching runs meant every section had to redraw cleanly, so the script was rest
 
 *Screenshots for v1–v2.2 show the old title.*
 
+<p align="right"><a href="#v2-3">&#9650; Back to v2.3 (click its arrow to collapse)</a></p>
+
 </details>
 
+<a name="next"></a>
+
 <details>
-<summary title="Click the arrow to see ideas for the next version"><b>Next: ideas for v3</b></summary>
+<summary title="Click the arrow to open or close the ideas for v3"><b>Next: ideas for v3</b></summary>
 
 - **Column profile explorer:** NULL %, distinct values and top values per column (the data is already exported).
 - **Daily volume timeline** per table, with outlier days annotated (the outage, holidays, the hiring surge).
 - **Rule catalogue:** every rule with its history of results.
 - **Automated runs:** schedule discovery and alert when a rule moves to Fail.
+
+<p align="right"><a href="#next">&#9650; Back to ideas for v3 (click its arrow to collapse)</a></p>
 
 </details>
 
