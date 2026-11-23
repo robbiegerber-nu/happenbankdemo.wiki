@@ -333,7 +333,7 @@ Switching runs meant every section had to redraw cleanly, so the script was rest
 
 ## Operational dashboards
 
-All five are at v1, so they are baselines and aren't in the counts above. They share one header, disclaimer, KPI list and status rules ([style guide](Dashboard-Style-Guide)), calculate every ratio from totals, and refresh after each daily load that has no failed check.
+All six are at v1, so they are baselines and aren't in the counts above. They share one header, disclaimer, KPI list and status rules ([style guide](Dashboard-Style-Guide)), calculate every ratio from totals, and refresh after each daily load that has no failed check.
 
 | Dashboard | Question it answers | What v1 has |
 |---|---|---|
@@ -342,6 +342,7 @@ All five are at v1, so they are baselines and aren't in the counts above. They s
 | **[Performance Driver Explorer](https://robbiegerber-nu.github.io/happenbankdemo/drivers.html)** | What changed, and what drove it? | 12 KPIs split exactly into mix and rate parts, drill-down, cross-filtering, 13-month trend |
 | **[Service & Access Operations](https://robbiegerber-nu.github.io/happenbankdemo/service.html)** | When and where do customers wait? | One channel at a time; heatmap by weekday and 15 minutes, worst time slots, queues against their own thresholds |
 | **[Workforce Management](https://robbiegerber-nu.github.io/happenbankdemo/workforce.html)** | Do we have the right people at the right time? | Adherence, conformance, shrinkage, occupancy, forecast; required, scheduled and available staff every 15 minutes |
+| **[Agent & Team Coaching](https://robbiegerber-nu.github.io/happenbankdemo/coaching.html)** | Who could use coaching, on what, and is it a real gap? | Six measures against what the same contacts took the group, gaps beyond chance, consistent gaps, strengths, agent detail; by name, never ranked |
 
 **Found and fixed along the way**
 
@@ -354,7 +355,7 @@ All five are at v1, so they are baselines and aren't in the counts above. They s
 | Closed days with callbacks showed an invalid number | Handled in the workforce calculations |
 | Scheduled staff counted in the wrong 15 minutes | Corrected at the source and in the data ([R02](2-Data-Discovery#user-content-r02)), then covered by CON-018 |
 
-**Still open:** a standard automated accessibility check and a screen-reader test on all six pages.
+**Still open:** a standard automated accessibility check and a screen-reader test on all seven pages.
 
 ---
 ← [2b — Data Quality Pipeline](2b-Data-Quality-Pipeline) · [Home](Home)

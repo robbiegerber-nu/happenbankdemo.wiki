@@ -117,7 +117,7 @@ Loads one day, runs the checks (about 7 minutes), tracks incidents and opens, co
 ```powershell
 powershell -File sql\dashboards\export_dashboards.ps1 -Only workforce
 ```
-Refreshes one dashboard's data on its own (`executive`, `stability`, `drivers`, `service` or `workforce`); leave out `-Only` for all of them.
+Refreshes one dashboard's data on its own (`executive`, `stability`, `drivers`, `service`, `workforce` or `coaching`); leave out `-Only` for all of them.
 
 ```powershell
 powershell -File sql\pipeline\reset_pipeline.ps1

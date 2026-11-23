@@ -292,7 +292,7 @@ Approved short forms (no others): **AHT** average handle time · **ASA** average
 | Performance Driver Explorer | Last full month **vs** the month before | "What changed?" compares the two periods |
 | Process Stability Monitor | Last 6 months, weekly | Baseline defaults to the 6 months before that window, so weekly limits have at least 20 points. Daily is available, but Sundays (email and secure message only, few contacts) widen the daily limits of several KPIs |
 | Workforce Management | Last 30 days, daily, one agent group at a time (Phone first) | Average day by 15 minutes; compared with the 30 days before |
-| Agent & Team Coaching | Last full month | 6-month trend per agent |
+| Agent & Team Coaching | Last full month | 6-month trend per agent; quality over 3 months |
 | Customer Experience | Last full month | 13-month trend |
 | Product Launch Impact | Most recent launch, 8 weeks before to 12 weeks after | |
 | Customer & Persona Insights | Last full quarter | 13-month trend |
@@ -458,6 +458,18 @@ Below the minimum, a value:
 - carries a note in its tooltip or cell: "n = 12, below 30";
 - is **excluded** from control-limit calculations and from "what changed?" rankings in the explorer;
 - is never used in a finding title or "so what" line.
+
+### Comparing people
+
+**Decision:** pages that show individual agents compare them fairly and never rank them.
+
+- Agents are compared **only within their own group** (phone, chat or email). Handle time, resolution, transfers and satisfaction are compared with what the **same queues and contact reasons** took the group that month. Adherence and quality use the whole group's average.
+- A gap is marked only at **3 standard errors** or more and at the minimum sample or above. Otherwise it reads "similar" or "too few".
+- A gap is **consistent** when it was also there in the 3 months before, and those months fall after the agent's first 90 days. Only consistent gaps are listed by default.
+- Agents in their first 90 days read "ramping up" and are not listed. Agents who have left are not listed.
+- People and teams are listed **by name**. A short handle time is never marked as good, and occupancy isn't shown because agents don't control it.
+- Agent-level quality covers 3 months, because about four evaluations a month are recorded per agent.
+- Gaps use purple diamonds, strengths use blue triangles, always with the word beside them. Status colors are not used for people.
 
 ## Accessibility
 

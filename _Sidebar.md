@@ -23,6 +23,7 @@
 - [Executive Scorecard](https://robbiegerber-nu.github.io/happenbankdemo/executive.html)
 - [Service & Access Operations](https://robbiegerber-nu.github.io/happenbankdemo/service.html)
 - [Workforce Management](https://robbiegerber-nu.github.io/happenbankdemo/workforce.html)
+- [Agent & Team Coaching](https://robbiegerber-nu.github.io/happenbankdemo/coaching.html)
 - [Performance Driver Explorer](https://robbiegerber-nu.github.io/happenbankdemo/drivers.html)
 - [Process Stability Monitor](https://robbiegerber-nu.github.io/happenbankdemo/stability.html)
 - [Data Quality Dashboard](https://robbiegerber-nu.github.io/happenbankdemo/)
