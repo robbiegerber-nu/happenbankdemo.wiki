@@ -2,7 +2,7 @@
 
 How a day of data arrives, gets checked, and how every problem is **explained, tracked and closed**, so anyone can answer *"what went wrong, which records, why, and how was it fixed?"* without asking the data team.
 
-> **Status:** the checking, scoring and dashboard parts are built (Data Quality Dashboard v1–v3). The daily loads, incident tracking and alerts are being added in **v3.1**. In the diagrams below, dashed boxes and tables marked *v3.1* are part of that build.
+> **Status:** built and run for 15 daily loads, 1–15 November 2026 (**v3.1**). Each day's feed had a chance to go wrong; the [results](#day-by-day-what-happened) show every problem being caught, alerted and fixed. Tables and columns marked *v3.1* were added for daily loads.
 
 ## The questions every run must be able to answer
 
@@ -10,30 +10,30 @@ The rule I hold the pipeline to: **if a business user can ask it, the answer is 
 
 | A user asks… | Where the answer is stored | Status |
 |---|---|---|
-| What data arrived today, and was any of it missing? | `dq_load`: one row per file, with rows received vs. the rows the sender said they sent | v3.1 |
-| Which checks passed, warned or failed? | `dq_check_result`: one row per check per run | Built |
-| What exactly was wrong, and which records? | `dq_check_result.evidence`: the specific items, counts and sample record IDs | Built for 10 checks; **all checks in v3.1** |
-| What does that mean, in plain words? | `dq_rule.problem_plain` | Built for 15 checks; **all checks in v3.1** |
-| What caused it? | `dq_incident.cause`, taken from the sender's correction notice | v3.1 |
+| What data arrived today, and was any of it missing? | `dq_load`: one row per file, with rows received vs. the rows the sender declared, and rows held or released | v3.1 |
+| Which checks passed, warned or failed? | `dq_check_result`: one row per check per run | v1 |
+| What exactly was wrong, and which records? | `dq_check_result.evidence`: the affected days, record counts and sample IDs, for **every** check | v3.1 (10 checks before) |
+| What does that mean, in plain words? | `dq_rule.problem_plain` | v3.1 (35 checks) |
+| What caused it? | `dq_incident.cause`, taken from the sender's correction or late-file notice | v3.1 |
 | How was it fixed, when, and by which file? | `dq_incident.fix`, `fix_load_id`, `resolved_run_id` | v3.1 |
-| Did the fix actually work? | The resolving run's check result (back to Pass) and the rows the correction replaced or removed (`dq_load`) | v3.1 |
-| How did it look day by day while it was open? | `dq_incident_update`: one row per incident per run | v3.1 |
+| Did the fix actually work? | The incident resolves only when no affected records remain for its day; `dq_load` shows the rows the fix replaced, removed or added | v3.1 |
+| How did it look day by day while it was open? | `dq_incident_update`: one row per incident per run, with the records still affected and a plain note | v3.1 |
 | Who was told? | `dq_incident.github_issue`: the alert raised for it | v3.1 |
-| What happened in this run overall? | `dq_run.summary`, written from that run's loads and incidents | Built (written by hand); **generated in v3.1** |
+| What happened in this run overall? | `dq_run.summary`, generated from the run's loads and incidents | v3.1 (written by hand before) |
 
 ## Workflow
 
 ```mermaid
 flowchart TD
     subgraph SRC["1 · Daily feed arrives"]
-        F["Folder per business day<br/>data/daily_loads/2026-11-DD/<br/>contact.csv · ivr_session.csv · agent_activity.csv · …<br/>+ manifest.json (file list and row counts)"]
-        CF["Correction folder (when needed)<br/>replacement or delete files<br/>+ manifest.json with the cause and the fix"]
+        F["Folder per business day<br/>data/daily_loads/2026-11-DD/<br/>8 CSV files: contacts, IVR calls, surveys, complaints,<br/>agent activity, schedules, agent-day and 15-minute summaries<br/>+ manifest.json (file list and row counts)"]
+        CF["late/ and corrections/ subfolders (when needed)<br/>files for an earlier day: insert, replace or delete<br/>+ manifest.json with the cause and the fix"]
     end
 
     subgraph LOAD["2 · Load (load_day.ps1)"]
         M{"Manifest check<br/>all files present?<br/>row counts match?"}
-        ST["Stage each file<br/>(stage schema)"]
-        MG["Merge into cc tables<br/>new rows inserted · corrections replace by ID"]
+        ST["Stage each file<br/>(pipeline schema)"]
+        MG["Merge into cc tables<br/>insert · replace by ID · delete<br/>rows whose contact hasn't arrived are held"]
         LG[("dq_load<br/>one row per file")]
     end
 
@@ -69,9 +69,6 @@ flowchart TD
     CMP --> UPD --> GI
     CMP --> RES --> GI
     GI --> EX --> RV --> PUB
-
-    classDef planned stroke-dasharray: 6 4
-    class F,CF,M,ST,MG,LG,CMP,NEW,UPD,RES,GI planned
 ```
 
 **Design choices**
@@ -79,6 +76,30 @@ flowchart TD
 - **Corrections are files, not hand edits.** Every fix arrives through the same loader, so it's logged like any other load, with the sender's own explanation.
 - **Runs one day at a time, on request.** There is no scheduler in the demo, and nothing is published automatically; a person reviews each run first.
 - **Nothing is overwritten.** Every run, load and incident update is kept, so the dashboard can show any day as it looked at the time.
+- **One incident per bad day.** A single root cause usually trips several checks (duplicate contacts also break the 15-minute totals). The checks' evidence is dated, so everything wrong with one day's data is grouped into one incident and one alert, and the headline is the check that describes the data itself (duplicate, missing, invalid) rather than a symptom.
+- **Explained isn't the same as fixed.** An unusual-volume warning on a holiday or known event is recorded as *Explained*, with no alert.
+- **Rows wait for what they refer to.** A survey or IVR call whose contact hasn't arrived is held, and loads automatically when the contact does.
+
+**Checks that look across days.** Two checks compare data that arrives on different days. Agent-day totals count contacts by the day they were *answered*, and an email can be answered the day after it arrives. Both checks (CON-003 and CON-009) compare only up to the latest day loaded, so a normal next-day reply isn't reported as a problem. Customer and product data is a monthly snapshot, not a daily feed, so its freshness is measured against the snapshot date.
+
+## How to run it
+
+```powershell
+powershell -File sql\pipeline\generate_feeds.ps1 -Rebuild
+```
+Builds the 15 daily folders (154 files, 33 MB) from `sql/pipeline/P01_generate_feeds.sql`, which also lists every planted problem and the file that fixes it. (The 12 November problem was originally going to be duplicate surveys, but the database's own constraints reject those before any check could see them, so it became surveys credited to the wrong agent.)
+
+```powershell
+powershell -File sql\pipeline\load_day.ps1 -Date 2026-11-02
+```
+Loads one day, runs the checks (about 7 minutes), tracks incidents and opens, comments on or closes GitHub Issues (`-NoAlerts` to test without them). Then review and publish by hand.
+
+```powershell
+powershell -File sql\pipeline\reset_pipeline.ps1
+```
+Puts the demo back to 31 October (data and runs 1–5). GitHub Issues already raised are left alone.
+
+**How the demo data is made.** Each November day replays the same weekday four weeks earlier (4–18 October) with new IDs, so weekly patterns stay realistic; Veterans Day keeps about 60% of a normal Wednesday. Two simplifications: each feed carries a record's final outcome (an email answered the next day arrives with its answer), and two agents who left in October stay on the roster four weeks longer, because their October work is replayed.
 
 ## Entity relationship diagram: the `discovery` schema
 
@@ -112,16 +133,23 @@ erDiagram
     dq_load {
         int load_id PK "v3.1"
         int run_id FK
-        date business_date
+        date arrived_on "folder it arrived in"
+        date business_date "day the data is for"
         text feed "contact, ivr_session, ..."
         text file_name
         text load_kind "Daily, Late or Correction"
-        int expected_rows "from the manifest"
+        text action "insert, upsert or delete"
+        text status "Loaded, Count mismatch, Missing"
+        int expected_rows "declared in the manifest"
         int rows_received
         int rows_inserted
         int rows_replaced
         int rows_deleted
-        text reason "sender's note, for late or correction files"
+        int rows_held "waiting for their contact"
+        int rows_released "held rows loaded later"
+        date fixes_date "day a late or correction file fixes"
+        text reason "sender's cause or delay note"
+        text fix "sender's description of the fix"
         timestamptz loaded_at
     }
     dq_rule {
@@ -151,7 +179,8 @@ erDiagram
     }
     dq_incident {
         int incident_id PK "v3.1"
-        text rule_id FK
+        text rule_id FK "headline check"
+        jsonb checks "every check affected, with records"
         date business_date "day the problem appeared"
         text title
         text status "Open, Resolved, Accepted"
@@ -169,9 +198,12 @@ erDiagram
         int incident_id PK "v3.1"
         int run_id PK
         text status
-        numeric measured_value
-        jsonb evidence
-        text note "e.g. late file arrived, 60% recovered"
+        jsonb checks "records still affected, per check"
+        text note "plain note, e.g. late file arrived"
+    }
+    dq_setting {
+        text key PK "v3.1: period_end"
+        text value "latest business day loaded"
     }
     dq_event {
         int event_id PK
@@ -241,33 +273,49 @@ erDiagram
     }
 ```
 
-## Example: one incident from start to finish
+<a name="day-by-day-what-happened"></a>
 
-How the planned 2 November duplicate-contacts problem will be recorded. *(Illustrative: the numbers come from the real run once v3.1 is built.)*
+## Day by day: what happened
 
-| Day | What happens | What gets stored |
-|---|---|---|
-| **2 Nov** | The contact file is sent twice inside one feed | `dq_load`: 1 contact file, rows received **double** the manifest count · `dq_check_result`: UNQ-012 **Fail**, evidence lists the duplicated contacts with sample IDs · `dq_incident` opened: *"Contacts for 2 Nov loaded twice"*, impact in records · GitHub Issue opened |
-| **3 Nov** | The sender's correction file removes the duplicates | `dq_load`: correction file, `rows_deleted`, and the sender's reason from its manifest · UNQ-012 back to **Pass** · `dq_incident` resolved: cause, fix, `fix_load_id`, `resolved_run_id` · `dq_incident_update` for each day it was open · Issue commented and closed |
-| **Dashboard** | "What changed" shows **Fixed**, with before and now; the volume timeline marks 2 Nov as a data incident | Everything above, exported with the run |
+15 daily loads (runs #6–#20), each about 7 minutes. **10 incidents: 9 alerted and fixed, 1 explained.** Every alert closed itself when a run confirmed the fix, and the last run scored **98.4, the same as before the daily loads began**, with every check back to its starting result.
+
+| Incident | Data for | What was wrong | Checks affected | Fixed by | Open for |
+|---|---|---|---|---|---|
+| #1 · [Issue #1](https://github.com/robbiegerber-nu/happenbankdemo/issues/1) | Mon 2 Nov | 8,317 contacts recorded twice: the contact file was sent twice | 7 (UNQ-012 + totals, overlaps, volume) | `contact_delete.csv`, removed 8,926 copies | 1 run |
+| #2 · [Issue #2](https://github.com/robbiegerber-nu/happenbankdemo/issues/2) | Tue 3 Nov | 773 answered contacts with no agent | CMP-002, CON-008, CON-009 | `contact_update.csv` | 1 run |
+| #3 · [Issue #3](https://github.com/robbiegerber-nu/happenbankdemo/issues/3) | Wed 4 Nov | Agent activity file never arrived; 162 agent-days with no time logged in | CMP-014, CON-009, VOL-013 | Two late files: the morning (partial), then the afternoon plus a rebuilt summary | **2 runs** (partial recovery in between) |
+| #4 · [Issue #4](https://github.com/robbiegerber-nu/happenbankdemo/issues/4) | Thu 5 Nov | 7,344 contacts with negative wait times: offered time written in UTC | 6 (VAL-001, VAL-002, VAL-004, VAL-005, CON-014, CON-015) | `contact_replace.csv` | 1 run |
+| #5 · [Issue #5](https://github.com/robbiegerber-nu/happenbankdemo/issues/5) | Sat 7 Nov | 86 complaints closed before they opened: dates read as day/month | VAL-014 | `complaint_replace.csv` | 1 run |
+| #6 · [Issue #6](https://github.com/robbiegerber-nu/happenbankdemo/issues/6) | Mon 9 Nov | Contact file never arrived; 4,012 IVR calls, surveys and complaints held | 7 (CMP-012 + totals, volume) | Late `contact.csv`; all 4,012 held rows released | 1 run |
+| #7 · [Issue #7](https://github.com/robbiegerber-nu/happenbankdemo/issues/7) | Tue 10 Nov | 850 emails, messages and callbacks with no customer | CMP-006, CON-005, CON-012 | `contact_update.csv` | 1 run |
+| #8 · *no alert* | Wed 11 Nov | Contact volume 40% below a normal Wednesday | VOL-011, VOL-012, VOL-014 | **Explained:** Veterans Day | — |
+| #9 · [Issue #8](https://github.com/robbiegerber-nu/happenbankdemo/issues/8) | Thu 12 Nov | 627 surveys credited to the wrong agent | CON-004 | `survey_replace.csv` | 1 run |
+| #10 · [Issue #9](https://github.com/robbiegerber-nu/happenbankdemo/issues/9) | Sat 14 Nov | 522 contacts assigned to agents who had left | VAL-017, CON-004, CON-008, CON-009 | `contact_update.csv` | 1 run |
+
+Incident and Issue numbers differ from #9 on, because the Veterans Day finding raised no Issue.
+
+**Health score by run:** 98.4 → **91.1** (duplicates) → 93.8 → 96.1 → **88.8** (two open) → 98.4 → 97.3 → 98.4 → **92.6** (missing contacts) → 95.3 → 98.4 → 97.3 → 98.4 → 93.0 → 98.4. Each dip is a bad file, and each recovery is its fix.
+
+**What this showed**
+- **One root cause trips many checks.** Duplicated contacts failed 7 checks; grouping them by day gave one incident and one alert instead of seven.
+- **Two layers catch problems.** The duplicated file was flagged at load time (17,852 rows received vs. 8,926 declared) and again by the checks.
+- **Partial fixes stay open.** Incident #3 stayed open when the late morning file arrived, and its alert got a comment (CON-009: 7,449 → 4,475 records) instead of closing early.
+- **A holiday isn't a defect.** Veterans Day was recorded and explained without waking anyone up.
 
 A correction folder's manifest carries the explanation in the sender's own words, so the cause is recorded when the fix arrives:
 
 ```json
 {
-  "business_date": "2026-11-02",
   "kind": "Correction",
-  "files": [{ "feed": "contact", "file": "contact_delete.csv", "action": "delete", "rows": 0 }],
-  "cause": "The 2 Nov contact extract was sent twice after a retry in the sender's job.",
-  "fix": "Delete file removes the second copy of each contact."
+  "arrived_on": "2026-11-03",
+  "business_date": "2026-11-02",
+  "cause": "The 2 Nov contact extract ran twice after a timeout, and both copies went out in one file. The second copy was given new contact IDs.",
+  "fix": "Delete file removes the second copy of each 2 Nov contact (contact IDs from 15,000,000).",
+  "files": [{ "feed": "contact", "file": "contact_delete.csv", "action": "delete", "rows": 8926 }]
 }
 ```
 
-**What an alert looks like** (the GitHub Issue opened on 2 November):
-
-> **[Data quality] Fail · 2 Nov 2026 · Duplicate contact events found (UNQ-012)**
-> Customer contacts: the same contact was recorded twice. *N* records affected; examples: contact IDs …
-> Opened by run #*N*. This issue closes automatically when a later run passes this check.
+**What an alert looks like:** [Issue #1](https://github.com/robbiegerber-nu/happenbankdemo/issues/1) opened with the affected checks and record counts, sample contact IDs and a link to the run, and closed with the cause, the fix and the fixing file.
 
 ---
 ← [2 — Data Discovery](2-Data-Discovery) · **Next:** [3b — Iteration Log](3b-Iteration-Log) →

@@ -31,17 +31,17 @@ Every change is tagged with one bucket, based on its main reason:
 | **Methodology** | Changes how something is measured, calculated or recorded |
 | **Fixes & polish** | Corrects something broken or untidy |
 
-**Total: 30 changes**
+**Total: 38 changes**
 
 ```
-Clarity          ████████  8
-Usability        ███████   7
-Insight          ██████    6
-Fixes & polish   █████     5
-Methodology      ████      4
+Clarity          █████████  9
+Insight          █████████  9
+Usability        ███████    7
+Fixes & polish   ███████    7
+Methodology      ██████     6
 ```
 
-**Takeaway:** early versions added capability (Insight); v2.x shifted to making the dashboard understandable (Clarity). v3 added capability again, but only once the core page explained itself, and each new view reuses the same plain-language patterns.
+**Takeaway:** early versions added capability (Insight); v2.x shifted to making the dashboard understandable (Clarity). v3 and v3.1 added capability again, but only once the core page explained itself, and each new view reuses the same plain-language patterns. v3.1's Methodology changes were what made its Insight possible: an alert is only as clear as the evidence stored behind it.
 
 *Counting rule: only user-visible changes count (each row in a Change → Why table, plus each "found and fixed" item). Engineering notes and lessons learned are not counted. v1 is the initial build, shown as a baseline.*
 
@@ -194,7 +194,7 @@ Switching runs meant every section had to redraw cleanly, so the script was rest
 </details>
 <a name="v3"></a>
 
-<details open>
+<details>
 <summary title="Click the arrow to open or close this version's details"><b>v3 &middot; Look inside the data</b><br>Tabs for column profiles, a daily volume timeline with business events, and a rule catalogue with history<br><i>Types of change: Insight 3 &middot; Usability 2 &middot; Clarity 1 &middot; Methodology 1 &middot; Fixes &amp; polish 1</i></summary>
 
 **Goal:** the Overview answers "can we trust it?". v3 answers the follow-ups: *what's in each field, when did volume look odd and why, and what exactly does each check do?*
@@ -221,17 +221,35 @@ Switching runs meant every section had to redraw cleanly, so the script was rest
 <p align="right"><a href="#v3">&#9650; Back to v3 (click its arrow to collapse)</a></p>
 
 </details>
-<a name="next"></a>
+<a name="v3-1"></a>
 
-<details>
-<summary title="Click the arrow to open or close the plan for v3.1"><b>Next: v3.1, automated runs and alerts</b></summary>
+<details open>
+<summary title="Click the arrow to open or close this version's details"><b>v3.1 &middot; Catch it, alert it, prove it's fixed</b><br>15 daily loads with planted problems: every problem caught, alerted as a GitHub Issue and closed when a run confirmed the fix<br><i>Types of change: Insight 3 &middot; Methodology 2 &middot; Clarity 1 &middot; Fixes &amp; polish 2</i></summary>
 
-- **Daily data feeds** for 1–15 Nov 2026, some with planted problems (duplicates, missing feeds, timezone errors) and later correction files.
-- **Load one day at a time**, run the checks, and **open a GitHub Issue** when a day goes bad; close it when the fix arrives.
-- Every problem recorded as an **incident** with its cause, impact, fix and fixing file; see [2b — Data Quality Pipeline](2b-Data-Quality-Pipeline).
-- Every run kept as history, so the dashboard shows each problem appearing and being fixed.
+**Goal:** show the checks working on live, daily data, and make sure every problem can be explained afterwards: *what went wrong, which records, why, and how it was fixed.* How it works, with diagrams: [2b — Data Quality Pipeline](2b-Data-Quality-Pipeline).
 
-<p align="right"><a href="#next">&#9650; Back to the v3.1 plan (click its arrow to collapse)</a></p>
+| Change | Why | Type |
+|---|---|---|
+| **Incidents tab**: each problem with what was wrong, checks affected with record counts, cause, fix, fixing file, a day-by-day timeline and its GitHub Issue | The question after "is it broken?" is "what happened and is it fixed?"; this answers it without asking the data team | Insight |
+| **Daily load card** on the Overview: every file received, missing or mismatched, rows held and released, incidents opened and resolved | Shows *what arrived* before *what's wrong*: a missing file is the first clue | Insight |
+| **GitHub Issue alerts**: opened for a bad day, commented after each run, closed with the cause and fix | Nobody has to watch the dashboard for problems to be noticed | Insight |
+| **Evidence for every check**, grouped by day with sample record IDs (was 10 checks) | An alert can name the day and the records; problems are grouped into one incident per bad day instead of one per check | Methodology |
+| **A moving end date** and day-aware cross-day checks | The period now ends at the latest day loaded; an email answered the next day isn't reported as a problem | Methodology |
+| **Run picker and trend chart show the day the data is for** (e.g. "data for Thu, Nov 5") | With daily loads, the date the check ran says nothing; the business day does | Clarity |
+| Trend chart labels thinned to fit 20 runs on a phone | Found in the phone review: 20 labels overlapped | Fixes & polish |
+| Run summaries count incidents open *as of that run* | Found in review: regenerated summaries said "no incidents open" on runs that had two | Fixes & polish |
+
+![Dashboard v3.1: Incidents tab on run #10](images/dashboard-v3.1.png)
+
+**Result:** 10 incidents over 15 days. 9 were alerted and fixed, each within one or two runs; 1 (Veterans Day) was explained without an alert. The final run scored 98.4 with every check back to its starting result.
+
+**What I learned building v3.1**
+- **Test the fix path, not just the failure.** A dry run of 1–3 November with alerts off caught three problems before any real Issue was raised: titles naming a symptom instead of the cause, volume counted as 17,852 "days", and a summary with a missing full stop.
+- **Constraints shape what checks can see.** Duplicate surveys couldn't be planted: the database's own unique and range constraints reject them first. That's good design, and it moved the demo problem to one the database allows.
+- **Profile performance matters at daily cadence.** Each run took 9 to 56 minutes until profiling got more sort memory for its session; then it took about 7.
+- **Group by cause, not by check.** One duplicated file failed 7 checks; dated evidence turns that into one incident and one alert.
+
+<p align="right"><a href="#v3-1">&#9650; Back to v3.1 (click its arrow to collapse)</a></p>
 
 </details>
 
