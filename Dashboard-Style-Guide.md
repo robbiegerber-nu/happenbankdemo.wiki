@@ -291,7 +291,7 @@ Approved short forms (no others): **AHT** average handle time · **ASA** average
 | Service & Access Operations | Last 30 days, daily, one channel at a time (Phone first), because service level targets differ by channel | Interval heatmap for the same 30 days; compared with the 30 days before |
 | Performance Driver Explorer | Last full month **vs** the month before | "What changed?" compares the two periods |
 | Process Stability Monitor | Last 6 months, weekly | Baseline defaults to the 6 months before that window, so weekly limits have at least 20 points. Daily is available, but Sundays (email and secure message only, few contacts) widen the daily limits of several KPIs |
-| Workforce Management | Last 30 days, daily | |
+| Workforce Management | Last 30 days, daily, one agent group at a time (Phone first) | Average day by 15 minutes; compared with the 30 days before |
 | Agent & Team Coaching | Last full month | 6-month trend per agent |
 | Customer Experience | Last full month | 13-month trend |
 | Product Launch Impact | Most recent launch, 8 weeks before to 12 weeks after | |
