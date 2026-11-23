@@ -336,7 +336,7 @@ Switching runs meant every section had to redraw cleanly, so the script was rest
 
 ## Operational dashboards
 
-All nine are at v1, so they are baselines and aren't in the counts above. They share one header, disclaimer, KPI list and status rules ([style guide](Dashboard-Style-Guide)), calculate every ratio from totals, and refresh after each daily load that has no failed check.
+All ten are at v1, so they are baselines and aren't in the counts above. They share one header, disclaimer, KPI list and status rules ([style guide](Dashboard-Style-Guide)), calculate every ratio from totals, and refresh after each daily load that has no failed check.
 
 | Dashboard | Question it answers | What v1 has |
 |---|---|---|
@@ -349,6 +349,7 @@ All nine are at v1, so they are baselines and aren't in the counts above. They s
 | **[Customer Experience](https://robbiegerber-nu.github.io/happenbankdemo/cx.html)** | How do customers feel, and what drives it? | Seven measures over 13 months, each group's pull on the overall result, what goes with higher scores, comment themes, complaints by category, cause and severity; changes within chance aren't marked better or worse |
 | **[Product Launch Impact](https://robbiegerber-nu.github.io/happenbankdemo/launch.html)** | What happens after a launch, and for how long? | 16 launches, weekly from 8 weeks before to week 12; volume against expected with seasons removed, handle time, resolution, satisfaction, repeats and service level; mix effects and overlapping launches shown; planned impact against what happened |
 | **[Customer & Persona Insights](https://robbiegerber-nu.github.io/happenbankdemo/personas.html)** | Who contacts us most, how, and who has the worst experience? | Eight measures by persona, segment, age band and digital enrollment, each group against the rest; gaps split into what they ask about and how it turned out; 13-month trends, channel mix, reasons and how often customers contact |
+| **[Self-Service & Channel Shift](https://robbiegerber-nu.github.io/happenbankdemo/selfservice.html)** | Are phone menus and digital channels absorbing demand? | Containment, requests that need no agent, channel share split into real moves and mix, menu tasks against calls for the same need, contacts before and after a menu session, phone reasons the menu doesn't cover |
 
 **Found and fixed along the way**
 
@@ -361,7 +362,7 @@ All nine are at v1, so they are baselines and aren't in the counts above. They s
 | Closed days with callbacks showed an invalid number | Handled in the workforce calculations |
 | Scheduled staff counted in the wrong 15 minutes | Corrected at the source and in the data ([R02](2-Data-Discovery#user-content-r02)), then covered by CON-018 |
 
-**Still open:** a standard automated accessibility check and a screen-reader test on all ten pages.
+**Still open:** a standard automated accessibility check and a screen-reader test on all eleven pages.
 
 ---
 ← [2b — Data Quality Pipeline](2b-Data-Quality-Pipeline) · [Home](Home)

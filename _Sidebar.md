@@ -29,6 +29,7 @@
 - [Customer Experience](https://robbiegerber-nu.github.io/happenbankdemo/cx.html)
 - [Product Launch Impact](https://robbiegerber-nu.github.io/happenbankdemo/launch.html)
 - [Customer & Persona Insights](https://robbiegerber-nu.github.io/happenbankdemo/personas.html)
+- [Self-Service & Channel Shift](https://robbiegerber-nu.github.io/happenbankdemo/selfservice.html)
 - [Data Quality Dashboard](https://robbiegerber-nu.github.io/happenbankdemo/)
 
 **Reference**
