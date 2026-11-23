@@ -296,7 +296,7 @@ Approved short forms (no others): **AHT** average handle time · **ASA** average
 | Agent & Team Coaching | Last full month | 6-month trend per agent; quality over 3 months |
 | Customer Experience | Last full month, compared with the month before | 13-month trend. Changes within chance (under 3 standard errors) are neutral, not better or worse |
 | Product Launch Impact | Most recent launch, 8 weeks before to week 12 after | Weeks are counted from launch day, not Sunday. Baseline is weeks −8 to −3, before the announcement. Data from November 2026 is left out, because its simulated days repeat October's |
-| Customer & Persona Insights | Last full quarter | 13-month trend |
+| Customer & Persona Insights | Last full quarter, compared with the quarter before | 13-month trend per group, all on one scale. Gender, income and language are left out on purpose |
 | Self-Service & Channel Shift | Last 13 months, monthly | |
 
 - "Last full month" means the most recent month with complete data. A partial current month is never the default, so a half-month is never compared with a full one.

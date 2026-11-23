@@ -17,7 +17,7 @@ Contact center leaders need to see, in one place, whether customers are being se
 | 2 | [Data Discovery](2-Data-Discovery) | Profiling every column, 101 data quality rules, findings, root causes and fixes | ✅ Done |
 | 2b | [Data Quality Pipeline](2b-Data-Quality-Pipeline) | How daily data is loaded and checked, how problems are tracked and alerted, workflow and ER diagrams, and 15 days of results | ✅ Done |
 | 3a | Dashboard Design & First Version | Design principles, exporting data for the web, the operational dashboards ([style guide](Dashboard-Style-Guide)) | 🔄 Dashboards live, write-up planned |
-| 3b | [Iteration Log](3b-Iteration-Log) | How each dashboard version was refined, with before/after screenshots | 🔄 Ongoing (Data Quality Dashboard v1 → v3.4, eight operational dashboards at v1) |
+| 3b | [Iteration Log](3b-Iteration-Log) | How each dashboard version was refined, with before/after screenshots | 🔄 Ongoing (Data Quality Dashboard v1 → v3.4, nine operational dashboards at v1) |
 | 3c | AI Chat in the Dashboard | Letting users ask questions in plain English, safely | 🔜 Planned |
 | 4 | AI-Assisted Development: How I Worked | How I prompted, reviewed and verified AI output | 🔜 Planned |
 | 5 | Lessons Learned & Next Steps | What I'd do differently and what comes next | 🔜 Planned |
@@ -32,6 +32,7 @@ Contact center leaders need to see, in one place, whether customers are being se
 - **[Process Stability Monitor](https://robbiegerber-nu.github.io/happenbankdemo/stability.html):** control charts for 17 KPIs
 - **[Customer Experience](https://robbiegerber-nu.github.io/happenbankdemo/cx.html):** satisfaction, effort, repeat contacts and complaints, and what drives them
 - **[Product Launch Impact](https://robbiegerber-nu.github.io/happenbankdemo/launch.html):** what happens after a launch, and for how long
+- **[Customer & Persona Insights](https://robbiegerber-nu.github.io/happenbankdemo/personas.html):** who contacts us most, how, and who has the worst experience
 - **[Data Quality Dashboard](https://robbiegerber-nu.github.io/happenbankdemo/):** automated data quality checks on the dataset
 - **Repository:** [robbiegerber-nu/happenbankdemo](https://github.com/robbiegerber-nu/happenbankdemo)
 - **[Data Dictionary](Data-Dictionary)**: data model, ER diagram, every table and column, KPI formulas, dashboard views
