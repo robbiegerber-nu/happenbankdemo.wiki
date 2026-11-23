@@ -112,7 +112,7 @@ Builds the 15 daily folders (154 files, 33 MB) from `sql/pipeline/P01_generate_f
 ```powershell
 powershell -File sql\pipeline\load_day.ps1 -Date 2026-11-02
 ```
-Loads one day, runs the checks (about 7 minutes), tracks incidents and opens, comments on or closes GitHub Issues (`-NoAlerts` to test without them). If no check failed, it also refreshes the operational dashboards. Then review and publish by hand.
+Loads one day, runs the checks (about 5 minutes), tracks incidents and opens, comments on or closes GitHub Issues (`-NoAlerts` to test without them). If no check failed, it also refreshes the operational dashboards (about 7 minutes more, so a clean day takes about 12). Then review and publish by hand.
 
 ```powershell
 powershell -File sql\dashboards\export_dashboards.ps1 -Only workforce
@@ -354,4 +354,4 @@ A correction folder's manifest carries the explanation in the sender's own words
 The data behind both runs is the same 15 November end date.
 
 ---
-← [2 — Data Discovery](2-Data-Discovery) · **Next:** [3b — Iteration Log](3b-Iteration-Log) →
+← [2 — Data Discovery](2-Data-Discovery) · **Next:** [3a — Dashboard Design](3a-Dashboard-Design) →

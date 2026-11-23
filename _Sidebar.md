@@ -5,7 +5,7 @@
 - [1 — Building the Dataset](1-Building-the-Dataset)
 - [2 — Data Discovery](2-Data-Discovery)
 - [2b — Data Quality Pipeline](2b-Data-Quality-Pipeline)
-- 3a — Dashboard Design & First Version *(dashboards live, write-up planned)*
+- [3a — Dashboard Design & First Version](3a-Dashboard-Design)
   - [Dashboard Style Guide](Dashboard-Style-Guide)
 - [3b — Iteration Log](3b-Iteration-Log)
 - 3c — AI Chat in the Dashboard *(planned)*

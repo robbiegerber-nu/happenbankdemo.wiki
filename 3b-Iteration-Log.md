@@ -365,4 +365,4 @@ All ten are at v1, so they are baselines and aren't in the counts above. They sh
 **Still open:** a standard automated accessibility check and a screen-reader test on all eleven pages.
 
 ---
-← [2b — Data Quality Pipeline](2b-Data-Quality-Pipeline) · [Home](Home)
+← [3a — Dashboard Design](3a-Dashboard-Design) · [Home](Home)
