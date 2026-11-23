@@ -1,0 +1,56 @@
+# 5 — Lessons Learned & Next Steps
+
+What worked, what I'd do differently, what the project can't do yet, and what could come next. Each lesson points to where it came from.
+
+## Where it ended up
+
+| | |
+|---|---|
+| **Data** | 34 months plus 15 daily loads: nearly 6 million contacts, with agents, schedules, surveys, complaints, customers and product launches, all simulated |
+| **Data quality** | 101 checks, 15 daily loads with planted problems, 9 alerts raised and closed ([pipeline](2b-Data-Quality-Pipeline)) |
+| **Dashboards** | 11 live: Data Quality plus 10 operational dashboards ([design](3a-Dashboard-Design)) |
+| **Documentation** | This wiki, written alongside the work rather than at the end |
+
+## What worked
+
+| Lesson | Where it came from |
+|---|---|
+| **Write the questions before the data.** Every dashboard traces back to one | [Goals & business questions](0-Goals-and-Business-Questions) |
+| **Agree the design rules once.** Later dashboards reused the header, formats, status rules and KPI list instead of deciding them again | [Style guide](Dashboard-Style-Guide) |
+| **Store totals, work out ratios last.** Any mix of filters gives the right answer | [Dashboard design](3a-Dashboard-Design) |
+| **Make a warning mean something new.** Five checks warned on every run until the rules were reviewed | [Iteration log, v3.2](3b-Iteration-Log#user-content-v3-2) |
+| **Rehearse on a copy.** Rule changes and daily loads were tested without touching live data or raising real alerts | [Pipeline](2b-Data-Quality-Pipeline) |
+| **Keep bad data off the dashboards.** After a failed load they keep their last good data and say so | [Pipeline](2b-Data-Quality-Pipeline) |
+| **Say what isn't known.** "Within chance", "too few" and "the data doesn't record this" are results too | [Dashboard design](3a-Dashboard-Design) |
+
+## What I'd do differently
+
+1. **Set realistic ranges before generating data.** Adherence, NPS and service level had to be recalibrated after the first build.
+2. **Build one month first.** A small sample shows the shape of the data in minutes, not hours.
+3. **Check summary tables against their source from the start.** The [scheduled staff error](2-Data-Discovery#user-content-r02) sat in a summary table while every check passed, because nothing compared it with the schedules.
+4. **Define shared events once.** The summer 2025 staffing gap was defined in two places, with two names and two sets of dates.
+5. **Write the style guide before the first dashboard.** Data Quality came first and had to be restyled.
+6. **Test accessibility with real tools early.** Keyboard, contrast and color-blindness checks were done; an automated checker and a screen reader were left until after the build.
+7. **Record history in the data.** Agents and customers carry only their current team, persona and enrollment, which limits looking back.
+
+## What it can't do yet
+
+- **Accessibility isn't fully tested.** An automated checker and a screen-reader test are still to be run on all 11 dashboards.
+- **Nothing runs on a schedule.** Daily loads are started by hand and published after review, on purpose for a demo.
+- **November 2026 is a replay** of October, so anything that should fade over time can't be read from it.
+- **Some detail isn't in the data:** where in the phone menu a customer gave up, and earlier teams, personas and enrollment.
+- **It's simulated.** The patterns were partly built in, so the findings show what the dashboards can detect, not how a real bank performs.
+
+## What could come next
+
+| Next step | Why |
+|---|---|
+| **Accessibility tests** | Finish the WCAG 2.2 AA work with an automated checker and a screen reader |
+| **AI chat in the dashboards** (3c) | Let users ask questions in plain language, limited to the data on the page, with the source of every number shown |
+| **Scheduled loads with automatic publishing** | Only after a clean run, with a person notified of every failure |
+| **Real-time views** | Supervisors need today by the hour; these dashboards refresh once a day |
+| **History for agents and customers** | Show teams, personas and enrollment as they were at the time |
+| **User testing** | Watch people in each audience try to answer their own question |
+
+---
+← [4 — AI-Assisted Development](4-AI-Assisted-Development) · [Home](Home)

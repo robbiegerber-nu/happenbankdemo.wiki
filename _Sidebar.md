@@ -10,7 +10,7 @@
 - [3b — Iteration Log](3b-Iteration-Log)
 - 3c — AI Chat in the Dashboard *(planned)*
 - [4 — AI-Assisted Development](4-AI-Assisted-Development)
-- 5 — Lessons Learned & Next Steps *(planned)*
+- [5 — Lessons Learned & Next Steps](5-Lessons-Learned)
 
 **Data Dictionary**
 - [Overview & data model](Data-Dictionary)

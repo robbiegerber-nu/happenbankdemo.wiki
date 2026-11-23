@@ -20,7 +20,7 @@ Contact center leaders need to see, in one place, whether customers are being se
 | 3b | [Iteration Log](3b-Iteration-Log) | How each dashboard version was refined, with before/after screenshots | 🔄 Ongoing (Data Quality Dashboard v1 → v3.4, ten operational dashboards at v1) |
 | 3c | AI Chat in the Dashboard | Letting users ask questions in plain English, safely | 🔜 Planned |
 | 4 | [AI-Assisted Development: How I Worked](4-AI-Assisted-Development) | How I prompted, reviewed and verified AI output, and what it got wrong | ✅ Done |
-| 5 | Lessons Learned & Next Steps | What I'd do differently and what comes next | 🔜 Planned |
+| 5 | [Lessons Learned & Next Steps](5-Lessons-Learned) | What worked, what I'd do differently and what comes next | ✅ Done |
 
 ## Quick links
 
