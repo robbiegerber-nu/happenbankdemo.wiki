@@ -93,7 +93,7 @@ These give the dashboard something real to find. Phase 2 will confirm them throu
 
 | Story | What the data shows |
 |---|---|
-| Summer 2025 staffing crunch | Phone service level falls from ~83% to **34% in August 2025**, then recovers as new hires ramp up |
+| Summer 2025 staffing gap | Phone service level falls from ~83% to **34% in August 2025**, then recovers as new hires ramp up |
 | Mobile App Re-platform (Feb 2026) | Related contacts reach **~4× baseline**; CSAT falls from 83.6% to 74.1% |
 | Fee Schedule Change (Mar 2025) | Fee complaints jump; CSAT falls from 85.5% to 80.9%; checking account closures rise |
 | High-Yield Savings launch (Jan 2025) | Volume rises but CSAT *improves* (79.6% → 84.7%), a positive contrast |

@@ -31,14 +31,14 @@ Every change is tagged with one bucket, based on its main reason:
 | **Methodology** | Changes how something is measured, calculated or recorded |
 | **Fixes & polish** | Corrects something broken or untidy |
 
-**Total: 59 changes**
+**Total: 62 changes**
 
 ```
-Usability        █████████████  13
-Methodology      ████████████   12
-Clarity          ████████████   12
-Fixes & polish   ████████████   12
-Insight          ██████████     10
+Usability        ███████████████  15
+Clarity          █████████████    13
+Methodology      ████████████     12
+Fixes & polish   ████████████     12
+Insight          ██████████       10
 ```
 
 **Takeaway:** early versions added capability (Insight); v2.x shifted to making the dashboard understandable (Clarity). v3 and v3.1 added capability again, but only once the core page explained itself, and each new view reuses the same plain-language patterns. v3.1's Methodology changes were what made its Insight possible: an alert is only as clear as the evidence stored behind it. v3.2 was almost all Methodology: once the checks ran daily, *what* they measured mattered more than how the page looked. v3.3 was mostly Usability, bringing the page up to the same standard as the new dashboards; v3.4 closed a gap one of them exposed.
@@ -314,13 +314,16 @@ Switching runs meant every section had to redraw cleanly, so the script was rest
 <a name="v3-4"></a>
 
 <details open>
-<summary title="Click the arrow to open or close this version's details"><b>v3.4 &middot; A check for what the checks missed</b><br>New check CON-018 and run #22: 101 of 101 checks pass, score 100<br><i>Types of change: Methodology 1</i></summary>
+<summary title="Click the arrow to open or close this version's details"><b>v3.4 &middot; A check for what the checks missed</b><br>New check CON-018 and run #22: 101 of 101 checks pass, score 100<br><i>Types of change: Usability 2 &middot; Methodology 1 &middot; Clarity 1</i></summary>
 
-**Goal:** make sure the error found by the Workforce Management dashboard can't return unnoticed. The page layout is unchanged, so its footer still says v3.3.
+**Goal:** make sure the error found by the Workforce Management dashboard can't return unnoticed. Also fix what was left over from the restyle.
 
 | Change | Why | Type |
 |---|---|---|
 | **New check CON-018:** scheduled staff in the 15-minute summary must match agent schedules within 0.1 FTE | Scheduled staff were counted in the wrong 15 minutes and no check compared the two ([what happened](2-Data-Discovery#user-content-r02)) | Methodology |
+| **Tooltips stay open** while the pointer is over them, and hold still on the same item | They vanished before they could be read or copied; WCAG 2.2 AA requires this | Usability |
+| **"Filters (n)" button on phones** (also on the Executive Scorecard) | Matches the other dashboards and leaves more room for the data | Usability |
+| **One name and date range for the summer 2025 staffing gap** (Jun 8 – Sep 20) | The timeline called it "Summer staffing crunch", Jun 1 – Aug 31, so it looked like two events | Clarity |
 
 **What I learned building v3.4**
 - **Using the data is a check too.** All 100 checks passed while single slots were off by up to 16.3 FTE, because the daily totals were right.
