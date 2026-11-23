@@ -288,7 +288,7 @@ Approved short forms (no others): **AHT** average handle time · **ASA** average
 | Dashboard | Opens on | Trend context |
 |---|---|---|
 | Executive Scorecard | Last full calendar month | 13-month sparkline per KPI; vs prior month and same month last year |
-| Service & Access Operations | Last 30 days, daily | Interval heatmap for the same 30 days |
+| Service & Access Operations | Last 30 days, daily, one channel at a time (Phone first), because service level targets differ by channel | Interval heatmap for the same 30 days; compared with the 30 days before |
 | Performance Driver Explorer | Last full month **vs** the month before | "What changed?" compares the two periods |
 | Process Stability Monitor | Last 6 months, weekly | Baseline defaults to the 6 months before that window, so weekly limits have at least 20 points. Daily is available, but Sundays (email and secure message only, few contacts) widen the daily limits of several KPIs |
 | Workforce Management | Last 30 days, daily | |
@@ -396,7 +396,7 @@ Approved chart types:
 | Horizontal bar, sorted | Comparing categories (queues, teams, reasons) |
 | Stacked / 100% stacked bar | Mix and composition |
 | Bullet chart | A value against its target and watch band |
-| Heatmap | Day × interval patterns |
+| Heatmap | Day × interval patterns. One hue (brand blue), stronger color is always worse (or busier, for volume); status colors are not used. The scale tops out at the 98th percentile |
 | Scatter / quadrant | Two KPIs per agent or team (e.g. AHT vs FCR) |
 | Control chart (p′ or XmR) | Process stability |
 | Waterfall | Explaining a change (mix vs rate) in the explorer |
