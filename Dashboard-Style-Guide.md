@@ -227,6 +227,7 @@ Approved short forms (no others): **AHT** average handle time · **ASA** average
 - Changes: "+1.2 pts", "−0.8 pts", using a true minus sign (−), with "pt" for exactly 1.0 ("+1.0 pt").
 - A relative change, when one is needed, is labelled as such: "volume +12.5% vs Oct".
 - Status is decided on the **displayed (rounded) value**, rounded half up to one decimal, so a tile never shows a number that contradicts its color. For example, 79.96% displays as "80.0%" and counts as on target.
+- The customer effort score (1–7) shows two decimals, because real changes are often under 0.1.
 - Data quality failure rates and limits under 1% show three decimals ("0.010%"), because one decimal would show them as 0.0%.
 - Driver contributions (mix, rate and total) show two decimals for rates and one for seconds, because many real drivers are under 0.1. Volume contributions are whole numbers.
 - Axis ticks may drop the decimal ("80%") when every tick is a whole number.
@@ -293,7 +294,7 @@ Approved short forms (no others): **AHT** average handle time · **ASA** average
 | Process Stability Monitor | Last 6 months, weekly | Baseline defaults to the 6 months before that window, so weekly limits have at least 20 points. Daily is available, but Sundays (email and secure message only, few contacts) widen the daily limits of several KPIs |
 | Workforce Management | Last 30 days, daily, one agent group at a time (Phone first) | Average day by 15 minutes; compared with the 30 days before |
 | Agent & Team Coaching | Last full month | 6-month trend per agent; quality over 3 months |
-| Customer Experience | Last full month | 13-month trend |
+| Customer Experience | Last full month, compared with the month before | 13-month trend. Changes within chance (under 3 standard errors) are neutral, not better or worse |
 | Product Launch Impact | Most recent launch, 8 weeks before to 12 weeks after | |
 | Customer & Persona Insights | Last full quarter | 13-month trend |
 | Self-Service & Channel Shift | Last 13 months, monthly | |
