@@ -123,7 +123,9 @@ Data series use brand blue, purple, blue tints and greys. Each channel has the s
 | Point flagged by a run rule | Brand-blue point with an amber ink `#7A5200` ring |
 | Low-sample point (below minimum n) | Hollow grey point, excluded from the limits |
 
-**Decision:** control charts use the two status colors to separate the two kinds of signal. Red-orange is a sharp break outside the limits. Amber is a pattern building up inside them (8 in a row on one side of the centre line, 6 in a row trending, 2 of 3 beyond 2σ). Here status colors compare against the control limits rather than a target. Hovering a flagged point names the rule that caught it.
+**Decision:** control charts use the two status colors to separate the two kinds of signal. Red-orange is a sharp break outside the limits. Amber is a pattern building up inside them (8 in a row on one side of the centre line, 6 in a row trending, 2 of 3 beyond 2σ). Here status colors compare against the control limits rather than a target. A run rule flags the point that completes the pattern and any that continue it. Hovering a flagged point names the rule that caught it.
+
+**By-category view:** categories sit on the x-axis, and each one's limits come from its own day-to-day variation around the whole-center result. It is turned off for volume and complaint categories, which are sizes or parts of one total.
 
 ### Dark mode
 
@@ -168,7 +170,7 @@ Dark tokens (checked for WCAG AA contrast, Nov 2026). In dark mode the status co
 | Executive Scorecard | **States the finding** | "Phone missed service level 3 months running" |
 | Performance Driver Explorer | **States the finding** for the current selection | "Fraud volume drove 70% of the AHT increase" |
 | Operational dashboards (Service & Access, WFM, Coaching, CX, Launch, Persona, Self-service) | **Names what the chart shows** | "Service level by queue, last 30 days" |
-| Process Stability Monitor (control charts) | **Names what the chart shows** | "Abandon rate, daily, 3σ limits" |
+| Process Stability Monitor (control charts) | **Names what the chart shows** | "Abandon rate, weekly, 3σ limits" |
 
 - Finding titles are generated from the data for the current filters. When no clear finding exists, the title falls back to naming the chart, never to a vague statement.
 - Finding titles always include the number and the period, so they can be checked against the chart.
@@ -287,7 +289,7 @@ Approved short forms (no others): **AHT** average handle time · **ASA** average
 | Executive Scorecard | Last full calendar month | 13-month sparkline per KPI; vs prior month and same month last year |
 | Service & Access Operations | Last 30 days, daily | Interval heatmap for the same 30 days |
 | Performance Driver Explorer | Last full month **vs** the month before | "What changed?" compares the two periods |
-| Process Stability Monitor | Last 6 months, daily | Baseline defaults to the 3 months before that window |
+| Process Stability Monitor | Last 6 months, weekly | Baseline defaults to the 6 months before that window, so weekly limits have at least 20 points. Daily is available, but Sundays (email and secure message only, few contacts) widen the daily limits of several KPIs |
 | Workforce Management | Last 30 days, daily | |
 | Agent & Team Coaching | Last full month | 6-month trend per agent |
 | Customer Experience | Last full month | 13-month trend |
@@ -413,6 +415,7 @@ Approved chart types:
 - Both sit **behind** the data, above event bands.
 - When a chart mixes queues with different targets (e.g. phone 80/30 and Fraud 80/20), the target line follows the selected queue. With several queues shown together, use small multiples so each panel has its own target.
 - KPIs with no target show no line or band.
+- **Control charts are the exception:** they show no target line or watch band. Limits describe what the process does, and a target beside them is easily mistaken for a limit.
 
 ### Hover and click
 
