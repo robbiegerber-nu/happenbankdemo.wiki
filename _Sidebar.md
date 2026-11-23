@@ -6,6 +6,7 @@
 - [2 — Data Discovery](2-Data-Discovery)
 - [2b — Data Quality Pipeline](2b-Data-Quality-Pipeline)
 - 3a — Dashboard Design & First Version *(planned)*
+  - [Dashboard Style Guide](Dashboard-Style-Guide)
 - [3b — Iteration Log](3b-Iteration-Log)
 - 3c — AI Chat in the Dashboard *(planned)*
 - 4 — AI-Assisted Development *(planned)*

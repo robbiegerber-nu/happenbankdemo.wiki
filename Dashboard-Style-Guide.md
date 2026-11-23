@@ -1,0 +1,508 @@
+# Dashboard Style Guide
+
+The rules every Happen Bank Contact Center dashboard follows, so the suite looks and reads as one product.
+
+> **Status:** complete (first version, Nov 2026). Every rule below was a deliberate decision; change a rule here first, then in the dashboards.
+
+## Brand identity
+
+- **Look and feel** mirrors the public Happen Bank website (happen.com): warm cream page, white cards, near-black text, brand blue accent, Rethink Sans type.
+- **No Happen Bank logo.** The logo is Happen Bank's trademark and we do not have permission to use it. The header uses a text wordmark instead: **Happen Bank Contact Center** with a small "Demo" tag, set in Rethink Sans weight 800 in `--text-primary`.
+- **Font:** Rethink Sans (Google Fonts), with `system-ui` as fallback. Headlines weight 800 with tight tracking (−0.02em); body weight 400.
+- **Shapes:** 8px radius on buttons and cards, 4px on small controls; flat surfaces with light shadows.
+- **Brand gradient** (blue → purple → red-orange → orange) is **decoration only**, used as a thin strip under the header. It never encodes data.
+
+## Disclaimer (required on every dashboard)
+
+A banner at the top of every dashboard that cannot be dismissed, repeated in the footer:
+
+> **Demonstration only.** All data is simulated and does not reflect real customers, employees or performance. Not affiliated with or endorsed by Happen Bank.
+
+## Color story
+
+### Base palette (from happen.com)
+
+| Token | Hex | Use |
+|---|---|---|
+| `--brand-blue` | `#2626FF` | Primary series, links, focus, selected state |
+| `--brand-blue-hover` | `#1E1FCA` | Hover |
+| `--brand-blue-active` | `#171897` | Pressed |
+| `--brand-purple` | `#AD11E3` | Second series |
+| `--page` | `#F7F1ED` | Page background |
+| `--surface` | `#FFFFFF` | Chart cards |
+| `--surface-warm` | `#FFFDFB` | Secondary surfaces |
+| `--text-primary` | `#232222` | Headings, values |
+| `--text-secondary` | `#333333` | Body text |
+| `--text-muted` | `#636363` | Labels, captions |
+
+### Status colors are reserved for "against target"
+
+**Decision:** brand orange and red-orange are never used as series or category colors. Red-orange means "off target"; brand orange is not used for data at all (it appears only in the decorative gradient). Status colors appear only where a value is compared against a target, or against control limits on control charts.
+
+| Status | Wash (backgrounds) | Ink (text, icons, marks) | Meaning |
+|---|---|---|---|
+| On target | `#03B87B` (brand green) | `#00704A` | Meets or beats target |
+| Watch | `#F2A900` (added amber; the site has none) | `#7A5200` | Inside the KPI's watch band, close to target |
+| Off target | `#FD4621` (brand red-orange) | `#B8260B` | Misses target beyond the watch band |
+
+#### Watch bands (one per KPI)
+
+**Decision:** each KPI has its own "watch" band sized to how that KPI normally moves, not one rule for all. The bands below are proposed starting values and can be tuned once we see how often each KPI lands in them.
+
+| KPI | Target | Watch (amber) | Off target (red-orange) |
+|---|---|---|---|
+| Service level, phone (incl. Fraud 80/20) | ≥ 80% | 77.0–79.9% | < 77% |
+| Service level, chat | ≥ 85% | 82.0–84.9% | < 82% |
+| Service level, email & secure message | ≥ 90% | 87.0–89.9% | < 87% |
+| Service level, callback | ≥ 80% | 77.0–79.9% | < 77% |
+| ASA, phone | ≤ 30 s | 31–40 s | > 40 s |
+| ASA, chat | ≤ 60 s | 61–75 s | > 75 s |
+| Abandon rate | ≤ 5.0% | 5.1–6.0% | > 6.0% |
+| First contact resolution | ≥ 75% | 72.0–74.9% | < 72% |
+| CSAT | ≥ 80% | 78.0–79.9% | < 78% |
+| NPS | ≥ +30 | +25 to +29 | < +25 |
+| Schedule adherence | ≥ 90% | 88.0–89.9% | < 88% |
+| Occupancy (two-sided) | 75–85% | 72–74.9% or 85.1–88% | < 72% or > 88% |
+| Quality score | ≥ 85 | 82–84.9 | < 82 |
+| Forecast accuracy (daily) | within ±10% | ±10–15% | beyond ±15% |
+| Staffing gap (scheduled − required FTE) | ≥ 0 | 0 to −5% of required | below −5% |
+
+#### Trend is shown by the arrow, not the status color
+
+**Decision:** status color means only *where the number is now against its target*. A KPI that is on target but getting worse stays green. Its direction is shown by a change arrow next to the value:
+
+- The arrow points the way the number moved (up or down).
+- The arrow is colored by whether the move is **good or bad for that KPI**, not by its direction. AHT going up is bad; CSAT going up is good.
+  - Better: brand green (dark text shade)
+  - Worse: brand red-orange (dark text shade)
+  - No meaningful change: grey, shown as a flat dash
+- The arrow always has a label with the change and the comparison period, e.g. "▼ 2.1 pts vs Oct".
+
+KPIs with no target (AHT, wrap time, volume, IVR containment) get no status color. They are shown in neutral colors with their trend.
+
+The bright wash colors fail contrast as text or marks on cream, so status **text, icons and chart marks** always use the ink shade (see [Accessibility](#accessibility)). Status is never shown by color alone: every status also has an icon and a word.
+
+### Series and category colors
+
+Data series use brand blue, purple, blue tints and greys. Each channel has the same color on every dashboard:
+
+| Channel | Color |
+|---|---|
+| Phone | Brand blue `#2626FF` |
+| Chat | Brand purple `#AD11E3` |
+| Email | Mid blue `#6A6AFF` |
+| Callback | Grey `#636363` |
+| Secure message | Dark grey `#333333` |
+
+### Business events on time charts
+
+**Decision:** events are drawn as lines and bands, so readers can see both when an event happened and how long it lasted.
+
+| Event kind | Examples | Drawn as |
+|---|---|---|
+| One-day event | Product launch, pricing change | Thin vertical line, `--text-muted` at 60%, with a short label at the top |
+| Event spanning a period | Two-day online banking outage (Apr 2026), summer 2025 staffing gap | Light shaded band (`--text-muted` at 10–12%) behind the data, with a label at the top left |
+
+- Events are neutral grey. They never use brand or status colors, so they don't compete with the data.
+- Lines and bands sit **behind** the data series.
+- Hovering an event shows its name, dates and a one-line description.
+- When labels would overlap, they collapse into a numbered marker, with the full text on hover.
+- A legend toggle ("Show events") turns all events on or off.
+
+### Control charts
+
+| Element | Style |
+|---|---|
+| Data line and points | Brand blue |
+| Centre line (mean or p̄ of the baseline period) | Solid, `--text-primary` |
+| Upper and lower control limits | Dashed, `--text-muted`, labelled "UCL" / "LCL" with their value and the chosen sigma (e.g. "UCL · 3σ") |
+| Baseline period | Light neutral shading behind the points used to calculate the limits |
+| Point outside the limits | Filled red-orange ink `#B8260B`, larger than normal points |
+| Point flagged by a run rule | Brand-blue point with an amber ink `#7A5200` ring |
+| Low-sample point (below minimum n) | Hollow grey point, excluded from the limits |
+
+**Decision:** control charts use the two status colors to separate the two kinds of signal. Red-orange is a sharp break outside the limits. Amber is a pattern building up inside them (8 in a row on one side of the centre line, 6 in a row trending, 2 of 3 beyond 2σ). This is the only place status colors compare against something other than a target: here it is the control limits. Hovering a flagged point names the rule that caught it.
+
+### Dark mode
+
+**Decision:** every dashboard supports light and dark themes, matching the Data Quality Dashboard:
+
+- The dashboard opens in the viewer's system setting (`prefers-color-scheme`).
+- A toggle in the header switches themes, and the choice is remembered on that device.
+- The website is light-only, so the dark theme is derived from the brand palette. Brand blue `#2626FF` is too dark to read on a dark background, so dark mode uses lighter versions of the brand and status colors.
+
+Dark tokens (checked for WCAG AA contrast, Nov 2026). In dark mode the status colors are light enough to serve as both wash and ink:
+
+| Token | Light | Dark |
+|---|---|---|
+| `--page` | `#F7F1ED` | `#141313` |
+| `--surface` | `#FFFFFF` | `#1E1D1D` |
+| `--surface-warm` | `#FFFDFB` | `#2A2828` |
+| `--text-primary` | `#232222` | `#F7F1ED` |
+| `--text-secondary` | `#333333` | `#D6D0CC` |
+| `--text-muted` | `#636363` | `#9E9A97` |
+| `--brand-blue` | `#2626FF` | `#8080FF` |
+| `--brand-purple` | `#AD11E3` | `#C95BF0` |
+| On target | `#03B87B` | `#2FD39A` |
+| Watch | `#F2A900` | `#F2B92E` |
+| Off target | `#FD4621` | `#FF6E4F` |
+
+## Language and tone
+
+### KPI names
+
+**Decision:** dashboards use standard contact center industry terms ("service level", "abandon rate", "AHT", "FCR", "adherence"), matching the wiki's [KPI Definitions](Data-Dictionary-KPI-Definitions) page.
+
+- Every KPI label has a hover or tap definition in plain English, with the formula and the target, e.g. *Abandon rate: the share of customers who hung up before reaching an agent. Abandoned ÷ offered. Target ≤ 5%.*
+- Executives get help from those definitions and from plain-language summary lines; the labels themselves stay standard.
+- One name per KPI everywhere: on tiles, charts, filters, tooltips and in the AI chat.
+
+### Chart titles
+
+**Decision:** the title style depends on the dashboard's job.
+
+| Dashboard | Title style | Example |
+|---|---|---|
+| Executive Scorecard | **States the finding** | "Phone missed service level 3 months running" |
+| Performance Driver Explorer | **States the finding** for the current selection | "Fraud volume drove 70% of the AHT increase" |
+| Operational dashboards (Service & Access, WFM, Coaching, CX, Launch, Persona, Self-service) | **Names what the chart shows** | "Service level by queue, last 30 days" |
+| Process Stability Monitor (control charts) | **Names what the chart shows** | "Abandon rate, daily, 3σ limits" |
+
+- Finding titles are generated from the data for the current filters. When no clear finding exists, the title falls back to naming the chart, never to a vague statement.
+- Finding titles always include the number and the period, so they can be checked against the chart.
+- Every chart, whatever its title style, has a smaller subtitle naming the metric, the grain and the period, e.g. "Service level %, monthly, Nov 2025 – Oct 2026".
+
+### Tone
+
+**Decision:** all dashboard text (summary lines, titles, tooltips, notes, and the AI chat's answers) is **neutral and factual**.
+
+- Say **what changed, by how much, and against what**: "Abandon rate rose to 6.4%, 1.4 pts above target, driven by Tuesday mornings."
+- Short sentences, active voice, no filler ("It is interesting to note that…").
+- No exclamation marks, emoji, hype or alarm words ("huge", "disaster", "crushing it").
+- No blame. Describe the metric, not the person: "AHT for Team 4 is 48 s above the center average", not "Team 4 is slow".
+- State causes only when the data shows them. Otherwise say "coincides with" or "is concentrated in", not "caused by".
+- Say when a number is uncertain, e.g. "based on 22 surveys".
+
+### Short forms
+
+**Decision:** full names where there is room, short forms where space is tight.
+
+| Use the full name | Use the short form |
+|---|---|
+| Page and section headings | Chart axes and legends |
+| Executive Scorecard tiles | Table column headers |
+| Finding titles and summary lines | Filter and dropdown labels |
+| Tooltips and definitions (always) | Small tiles and phone layouts |
+
+Approved short forms (no others): **AHT** average handle time · **ASA** average speed of answer · **FCR** first contact resolution · **CSAT** customer satisfaction · **NPS** net promoter score · **CES** customer effort score · **SL** service level (axes and columns only) · **IVR** interactive voice response · **FTE** full-time equivalent · **WFM** workforce management · **UCL / LCL** upper / lower control limit.
+
+### "So what" lines
+
+**Decision:** one-sentence "so what" lines appear **only on the Executive Scorecard and the Performance Driver Explorer**, under their main charts and KPI tiles. Operational dashboards and control charts do not have them.
+
+- A "so what" line names the **likely driver** and, where useful, **where to look next**: "Concentrated in the Fraud queue, 9–11 am. See Workforce Management for staffing in those intervals."
+- It follows the tone rules: evidence only, "coincides with" unless the data shows a cause, and no blame.
+- It is generated from the data for the current filters. When the data shows no clear driver, the line is left out, never filled with a generic statement.
+- At most one per chart or tile.
+
+### Capitalization
+
+**Decision:** sentence case everywhere: page and chart titles, subtitles, labels, buttons, filters and tooltips. This matches the Data Quality Dashboard and happen.com.
+
+- Example: "Service level by queue, last 30 days", not "Service Level by Queue, Last 30 Days".
+- Keep capitals for approved short forms (AHT, FCR, UCL), proper names (Happen Bank, Fraud queue, High-Yield Savings) and month and day names.
+- No ALL CAPS for emphasis. Use weight or color tokens instead.
+
+## Numbers and formatting
+
+### Percentages
+
+**Decision:** percentages show **one decimal place**, and changes in a percentage are written in **percentage points**.
+
+- Values: "82.4%", "5.0%", "100.0%". Keep the trailing zero so columns line up.
+- Changes: "+1.2 pts", "−0.8 pts", using a true minus sign (−), with "pt" for exactly 1.0 ("+1.0 pt").
+- A relative change, when one is needed, is labelled as such: "volume +12.5% vs Oct".
+- Status is decided on the **displayed (rounded) value**, rounded half up to one decimal, so a tile never shows a number that contradicts its color. For example, 79.96% displays as "80.0%" and counts as on target.
+- Axis ticks may drop the decimal ("80%") when every tick is a whole number.
+
+### Durations
+
+**Decision:** handle-type times read as minutes and seconds; wait-type times read in seconds, matching how their targets are set.
+
+| Measure | Format | Examples |
+|---|---|---|
+| AHT, talk, hold, wrap | `Xm YYs` | "6m 12s", "0m 48s" on tiles; "48s" allowed in tight table cells |
+| ASA, longest wait (under 2 minutes) | `N s` | "28 s", "1 s" |
+| ASA, longest wait (2 minutes or more) | `Xm YYs` | "2m 15s" |
+| Email, secure message, callback response times | hours or days | "3.4 h", "1.2 d" |
+| Changes in a duration | signed, same unit as the value | "+14 s", "−1m 05s" |
+
+- Times are rounded to whole seconds for display; status uses the displayed value, as for percentages.
+- Never use clock-style `m:ss` ("6:12"), which can be misread as a time of day.
+- Chart axes use one unit per axis (seconds or minutes), stated in the axis title.
+
+### Large numbers
+
+**Decision:** short form on tiles and chart labels, full figures in tables and tooltips.
+
+| Where | Format | Examples |
+|---|---|---|
+| KPI tiles, chart data labels, axis ticks | Short, up to 3 significant digits | "184K", "5.9M", "1.24M", "950" |
+| Tables, tooltips, exports | Full, with thousands separators | "184,312", "5,912,404" |
+
+- Suffixes: **K** thousand, **M** million, **B** billion, with no space ("184K").
+- Numbers under 1,000 are never shortened.
+- Hovering a shortened number always shows the full figure.
+- Changes follow the same rule: "+12.4K contacts" on a tile, "+12,388" in a tooltip.
+- Rates per 1,000 are written out: "2.3 complaints per 1,000 contacts".
+
+### Dates and weeks
+
+**Decision:** US-style dates with the month name, and weeks that **start on Sunday**.
+
+| Where | Format | Examples |
+|---|---|---|
+| Full date | `Mon D, YYYY` | "Nov 15, 2026" |
+| Date in the current year, tight spaces | `Mon D` | "Nov 15" |
+| Month | `Mon YYYY` | "Nov 2026" |
+| Week | "Week of" + Sunday date | "Week of Nov 15, 2026" |
+| Date range | en dash, year once if shared | "Nov 1–15, 2026", "Nov 2025 – Oct 2026" |
+| Time of day | 12-hour with am/pm | "9:30 am", "9–11 am" |
+| Data freshness | date plus time zone | "Data through Nov 15, 2026 · refreshed Nov 16, 6:05 am CT" |
+
+- Never use numeric-only dates ("11/15/26"); they are ambiguous outside the US.
+- Day names are shortened to three letters in tight spaces ("Tue").
+
+**Data note:** `cc.dim_date.week_start` uses Postgres `date_trunc('week')`, which starts weeks on **Monday**. Dashboard weekly figures must not use that column. They use a Sunday week start (`full_date - extract(dow FROM full_date)::int`), ideally added to `dim_date` as `week_start_sun` and carried into the dashboard data cubes, so every weekly number on the dashboards agrees.
+
+### Default time windows
+
+**Decision:** each dashboard opens on the period that suits its job. Periods are measured back from the latest data date, and users can change them with the date filter.
+
+| Dashboard | Opens on | Trend context |
+|---|---|---|
+| Executive Scorecard | Last full calendar month | 13-month sparkline per KPI; vs prior month and same month last year |
+| Service & Access Operations | Last 30 days, daily | Interval heatmap for the same 30 days |
+| Performance Driver Explorer | Last full month **vs** the month before | "What changed?" compares the two periods |
+| Process Stability Monitor | Last 6 months, daily | Baseline defaults to the 3 months before that window |
+| Workforce Management | Last 30 days, daily | |
+| Agent & Team Coaching | Last full month | 6-month trend per agent |
+| Customer Experience | Last full month | 13-month trend |
+| Product Launch Impact | Most recent launch, 8 weeks before to 12 weeks after | |
+| Customer & Persona Insights | Last full quarter | 13-month trend |
+| Self-Service & Channel Shift | Last 13 months, monthly | |
+
+- "Last full month" means the most recent month with complete data. A partial current month is never the default, so a half-month is never compared with a full one.
+- The selected period is always printed in the chart subtitle.
+
+## Layout and navigation
+
+### Site structure
+
+**Decision:** one site on GitHub Pages, with a shared header and top navigation bar on every dashboard, including the existing Data Quality Dashboard.
+
+The shared header contains, from left to right:
+
+1. **Wordmark:** "Happen Bank Contact Center" with the "Demo" tag
+2. **Navigation bar:** the dashboards, grouped by tier
+3. **Data-freshness badge:** "Data through Nov 15, 2026 · all checks passing", linking to the Data Quality Dashboard
+4. **Theme toggle:** light / dark
+
+The disclaimer banner sits directly under the header on every page, followed by the thin brand-gradient strip.
+
+| Nav group | Dashboards |
+|---|---|
+| **Overview** | Executive Scorecard |
+| **Operations** | Service & Access · Workforce Management · Agent & Team Coaching |
+| **Analysis** | Performance Driver Explorer · Process Stability Monitor |
+| **Customers** | Customer Experience · Customer & Persona Insights · Product Launch Impact · Self-Service & Channel Shift |
+| **Data** | Data Quality Dashboard |
+
+- The current dashboard is marked in the nav with brand blue and an underline, not color alone.
+- On phones the nav collapses into a menu button.
+- Each dashboard has its own URL, so it can be bookmarked and linked to directly.
+- All dashboards share one stylesheet of tokens from this guide, so changing a color changes it everywhere.
+
+### Filters across dashboards
+
+**Decision:** only the **date range** carries over when moving between dashboards. All other filters (channel, queue, site, team, persona and so on) reset to the new dashboard's defaults.
+
+- The date carries over **only after a user has changed it**. Until then, each dashboard opens on its own default window (see [Default time windows](#default-time-windows)).
+- If a carried-over date doesn't suit a dashboard (e.g. one day on the Process Stability Monitor, which needs enough points for limits), the dashboard widens to its minimum and says so: "Showing 6 months; control limits need at least 20 points."
+- A "Reset to default" link next to the date filter returns to the dashboard's own window.
+- Filters are written into the URL, so a shared link opens with exactly the same view.
+
+### Filter bar
+
+**Decision:** each dashboard's filters sit in a **sticky bar** directly under the disclaimer, which stays visible while scrolling.
+
+- **Order, left to right:** date range first, then the dashboard's filters from broadest to narrowest (channel → queue → site → team), then "Reset to default".
+- **Active filters** show as removable chips with their value ("Channel: Chat ×"). A filter left at its default shows no chip.
+- **Up to about 6 filters** in the bar. A dashboard that needs more (the Performance Driver Explorer) adds a "More filters" dropdown in the same bar rather than a side panel.
+- **Phones:** the bar collapses into a single "Filters (2)" button showing the number of active filters, which opens a full-screen sheet.
+- The bar uses `--surface` with a bottom border, so charts scroll underneath it cleanly in both themes.
+
+### KPI definitions
+
+**Decision:** every KPI has a small **ⓘ info icon** next to its label. Clicking or tapping it opens a popover with:
+
+1. The **full name** and a one-sentence plain-English definition
+2. The **formula**, in words ("Abandoned ÷ offered")
+3. The **target** and **watch band**, when the KPI has them
+4. Any **exclusions** ("Excludes abandons under 5 seconds")
+5. A **"Full definition"** link to that KPI on the wiki's [KPI Definitions](Data-Dictionary-KPI-Definitions) page, which opens in a new tab
+
+- The wiki stays the single source: popover text is generated from the same definitions file, never written by hand on each dashboard.
+- Hovering the KPI label itself still shows the short one-line definition; the ⓘ icon is for the full detail.
+- The popover is reachable by keyboard and closes with Esc.
+
+### Phone support
+
+**Decision:** phone support depends on the dashboard's job. Every page is readable at phone width (no horizontal page scroll, 16px side margins), but only some are fully interactive there.
+
+| Level | Dashboards | On a phone |
+|---|---|---|
+| **Fully usable** | Executive Scorecard, Service & Access, Workforce Management, Agent & Team Coaching, Customer Experience, Data Quality | Every chart and filter works. Tiles stack in one column, tables scroll sideways inside their card, the filter bar becomes "Filters (n)". |
+| **Readable summary** | Performance Driver Explorer, Process Stability Monitor, Product Launch Impact, Customer & Persona Insights, Self-Service & Channel Shift | Read-only. Shows the current view's headline chart and finding, plus a note: "Open on a larger screen to drill down and compare." |
+
+- The breakpoint is 768px: below it, phone rules apply.
+- Touch targets are at least 44 × 44px.
+- Hover information is available by tap on phones.
+
+## Charts and interaction
+
+### Chart types
+
+**Decision:** no pie, donut, gauge or 3D charts. They encode values as angles, areas or depth, which people read far less accurately than lengths and positions.
+
+| Instead of | Use |
+|---|---|
+| Pie or donut for a mix (channel mix, reason mix) | 100% stacked bar, or sorted horizontal bars |
+| Gauge for one KPI against target | Bullet chart, or a KPI tile with status and target |
+| 3D anything | The 2D version |
+
+Approved chart types:
+
+| Chart | Use for |
+|---|---|
+| Line | Trends over time |
+| Vertical bar | Counts per period |
+| Horizontal bar, sorted | Comparing categories (queues, teams, reasons) |
+| Stacked / 100% stacked bar | Mix and composition |
+| Bullet chart | A value against its target and watch band |
+| Heatmap | Day × interval patterns |
+| Scatter / quadrant | Two KPIs per agent or team (e.g. AHT vs FCR) |
+| Control chart (p′ or XmR) | Process stability |
+| Waterfall | Explaining a change (mix vs rate) in the explorer |
+| Sparkline | Trend inside a KPI tile |
+| Small multiples | The same chart repeated per category |
+| Table | Exact values and rankings |
+
+- Bars always start at zero. Line charts may use a tighter range, with the axis clearly labelled.
+- No dual y-axes. Use two aligned charts instead.
+
+### Targets on charts
+
+**Decision:** charts of a KPI with a target show both the **target line** and the **watch band**.
+
+- **Target line:** dashed, 1.5px, `--text-primary` at 70%, labelled at the right end with its value ("Target 80%").
+- **Watch band:** a faint amber fill (watch color at 12% in light mode, 18% in dark) covering the watch range from the KPI's row in [Watch bands](#watch-bands-one-per-kpi). Two-sided KPIs (occupancy) get a band on each side.
+- Both sit **behind** the data, above event bands.
+- When a chart mixes queues with different targets (e.g. phone 80/30 and Fraud 80/20), the target line follows the selected queue. With several queues shown together, use small multiples so each panel has its own target.
+- KPIs with no target show no line or band.
+
+### Hover and click
+
+**Decision:** **hover shows, click filters.** The same on every dashboard.
+
+- **Hover (tap on phones):** a tooltip with the exact value, the period, the counts behind a rate ("412 of 5,190 offered"), and the target and status where relevant.
+- **Click a bar, point, cell or legend item:** filters every chart on the dashboard to that value. A chip appears in the filter bar ("Channel: Chat ×").
+  - Click the same element again, or remove the chip, to clear it.
+  - Ctrl/Cmd + click adds a second value to the same filter.
+  - The clicked element stays fully colored and the others fade to 30%, so the selection is visible on its own chart.
+- **Drill-down is only in the Performance Driver Explorer**, which adds it on top of click-to-filter through its own breadcrumb ("All channels › Phone › Fraud"). Other dashboards never change a chart's level on click.
+- Clickable elements show a pointer cursor and a focus outline, and can be selected with the keyboard.
+
+### Export and sharing
+
+**Decision:** every **table** has a "Download CSV" button. Charts are not exported; their data is available through the table views.
+
+- The CSV contains exactly what the table shows with the current filters, with **full unrounded values** and the same column names as the table.
+- File name: `happen-demo_<dashboard>_<data-through-date>.csv`, e.g. `happen-demo_service-access_2026-11-15.csv`.
+- **The first line of every file is the disclaimer:** `# Demonstration only. All data is simulated and does not reflect real customers, employees or performance. Not affiliated with or endorsed by Happen Bank.` The second line lists the filters applied.
+- **Sharing** is by link: filters are stored in the URL (see [Filters across dashboards](#filters-across-dashboards)), and a "Copy link" button sits at the right of the filter bar.
+
+### Small samples
+
+**Decision:** each type of metric has its own minimum sample size. Below the minimum, a value is still shown but marked as unreliable.
+
+| Metric type | KPIs | Minimum (n) | Counted as |
+|---|---|---|---|
+| Survey metrics | CSAT, NPS, CES | 30 | Survey responses |
+| Contact rates | Service level, abandon rate, FCR, transfer rate, repeat contact rate | 50 | SL-eligible, offered or answered contacts (the KPI's denominator) |
+| Averages | AHT, ASA, talk, hold, wrap | 20 | Answered contacts |
+| Agent-day metrics | Adherence, occupancy, conformance, shrinkage | 5 | Scheduled agent-days |
+| Quality score | Quality score | 5 | Evaluations |
+
+Below the minimum, a value:
+
+- is shown in `--text-muted` grey (a hollow point on charts), with **no status color**;
+- carries a note in its tooltip or cell: "n = 12, below 30";
+- is **excluded** from control-limit calculations and from "what changed?" rankings in the explorer;
+- is never used in a finding title or "so what" line.
+
+## Accessibility
+
+**Decision:** every dashboard meets **WCAG 2.2 level AA**, and the palette is tested for color-vision deficiency.
+
+### Contrast
+
+| Element | Minimum contrast | Applies to |
+|---|---|---|
+| Body text, labels, values | 4.5 : 1 | Against `--page` and `--surface` |
+| Large text (24px+, or 18.7px+ bold) | 3 : 1 | Headlines, KPI tile values |
+| Chart marks, icons, focus outlines, control borders | 3 : 1 | Lines, bars, points, arrows, status icons |
+
+**Contrast check of the palette (Nov 2026)** against the cream page and white cards:
+
+| Color | On cream / white | Result | Rule |
+|---|---|---|---|
+| Brand blue `#2626FF` | 6.7 / 7.5 | Passes for text and marks | Use freely |
+| Purple `#AD11E3` | 4.7 / 5.3 | Passes for text and marks | Use freely |
+| Text muted `#636363` | 5.4 / 6.0 | Passes for text | Use freely |
+| Brand green `#03B87B` | 2.3 / 2.6 | **Fails** for text and marks | Wash backgrounds only |
+| Amber `#F2A900` | 1.8 / 2.0 | **Fails** for text and marks | Wash backgrounds only |
+| Red-orange `#FD4621` | 3.1 / 3.5 | Marks only, borderline | Wash backgrounds only |
+| Green ink `#00704A` | 5.5 / 6.2 | Passes for text and marks | Status text, icons, arrows, points |
+| Amber ink `#7A5200` | 6.2 / 6.9 | Passes for text and marks | Status text, icons, arrows, rings |
+| Red-orange ink `#B8260B` | 5.7 / 6.3 | Passes for text and marks | Status text, icons, arrows, points |
+
+**Resulting rule:** the bright brand status colors are used **only as light washes** (tile backgrounds, the watch band, control-chart signal halos). Anything that must be seen on its own (status text, icons, trend arrows, out-of-limit points, run-rule rings) uses the **ink** shade.
+
+Two palette adjustments came out of the check, and are already applied above:
+
+- **Email** series is `#6A6AFF` (3.7 : 1 on cream). A 60% tint of brand blue was 3.0 : 1, too close to the minimum.
+- **Dark-mode brand blue** is `#8080FF` (5.2 : 1 on the dark surface). The first proposal, `#6B6BFF`, was 4.1 : 1 and failed for text.
+
+All dark-mode status colors pass at 6 : 1 or better against the dark surface.
+
+### Color is never the only signal
+
+- Status always has an icon and a word: ✓ On target · ! Watch · ✕ Off target.
+- Trend arrows always have a signed label ("▼ 2.1 pts vs Oct").
+- Series in line charts use direct labels at the line end, not only a color legend.
+- Out-of-limit control-chart points are larger and filled; run-rule points have a ring. The shape differs, not just the color.
+
+### Color-vision testing
+
+Before each dashboard ships, its screens are checked with protanopia, deuteranopia and tritanopia simulations (e.g. the browser's DevTools rendering emulation). Green versus red-orange is the riskiest pair; the icon and word rule above is what keeps it readable.
+
+### Keyboard, screen readers and motion
+
+- Everything works by keyboard: Tab order follows the visual order, Esc closes popovers and sheets, Enter or Space activates.
+- Visible focus outline on every interactive element: 2px brand blue with a 2px offset.
+- Every chart has a text alternative: a one-sentence summary in its `aria-label` and a "View as table" toggle.
+- Tooltips appear on keyboard focus as well as hover, and don't disappear while the pointer is over them.
+- Touch targets are at least 44 × 44px (stricter than WCAG 2.2's 24px).
+- Animations are under 300ms and turned off when the viewer has `prefers-reduced-motion` set.
+- Page language is set (`lang="en"`), and each dashboard has a unique page title.
