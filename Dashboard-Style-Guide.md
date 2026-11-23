@@ -119,7 +119,7 @@ Data series use brand blue, purple, blue tints and greys. Each channel has the s
 | Centre line (mean or p̄ of the baseline period) | Solid, `--text-primary` |
 | Upper and lower control limits | Dashed, `--text-muted`, labelled "UCL" / "LCL" with their value and the chosen sigma (e.g. "UCL · 3σ") |
 | Baseline period | Light neutral shading behind the points used to calculate the limits |
-| Point outside the limits | Filled red-orange ink `#B8260B`, larger than normal points |
+| Point outside the limits | Filled red-orange ink `#B8260B` **diamond**, larger than normal points |
 | Point flagged by a run rule | Brand-blue point with an amber ink `#7A5200` ring |
 | Low-sample point (below minimum n) | Hollow grey point, excluded from the limits |
 
@@ -228,6 +228,7 @@ Approved short forms (no others): **AHT** average handle time · **ASA** average
 - A relative change, when one is needed, is labelled as such: "volume +12.5% vs Oct".
 - Status is decided on the **displayed (rounded) value**, rounded half up to one decimal, so a tile never shows a number that contradicts its color. For example, 79.96% displays as "80.0%" and counts as on target.
 - Data quality failure rates and limits under 1% show three decimals ("0.010%"), because one decimal would show them as 0.0%.
+- Driver contributions (mix, rate and total) show two decimals for rates and one for seconds, because many real drivers are under 0.1. Volume contributions are whole numbers.
 - Axis ticks may drop the decimal ("80%") when every tick is a whole number.
 
 ### Durations
@@ -404,6 +405,7 @@ Approved chart types:
 | Table | Exact values and rankings |
 
 - Bars always start at zero. Line charts may use a tighter range, with the axis clearly labelled.
+- Waterfall totals are drawn as points, not bars, so the scale can start near the totals without a truncated bar. Raised is brand blue and lowered is purple **hatching**, because solid blue and purple look alike in red-green color blindness. Status colors are not used.
 - No dual y-axes. Use two aligned charts instead.
 
 ### Targets on charts
@@ -425,7 +427,7 @@ Approved chart types:
 - **Click a bar, point, cell or legend item:** filters every chart on the dashboard to that value. A chip appears in the filter bar ("Channel: Chat ×").
   - Click the same element again, or remove the chip, to clear it.
   - Ctrl/Cmd + click adds a second value to the same filter.
-  - The clicked element stays fully colored and the others fade to 30%, so the selection is visible on its own chart.
+  - The clicked element stays fully colored and the others' marks fade to 30% (text turns muted instead, so it keeps its contrast), so the selection is visible on its own chart.
 - **Drill-down is only in the Performance Driver Explorer**, which adds it on top of click-to-filter through its own breadcrumb ("All channels › Phone › Fraud"). Other dashboards never change a chart's level on click.
 - Clickable elements show a pointer cursor and a focus outline, and can be selected with the keyboard.
 
@@ -495,9 +497,9 @@ All dark-mode status colors pass at 6 : 1 or better against the dark surface.
 ### Color is never the only signal
 
 - Status always has an icon and a word: ✓ On target · ! Watch · ✕ Off target.
-- Trend arrows always have a signed label ("▼ 2.1 pts vs Oct").
+- Trend arrows always have a signed label and say better or worse ("▼ 2.1 pts vs Oct · worse").
 - Series in line charts use direct labels at the line end, not only a color legend.
-- Out-of-limit control-chart points are larger and filled; run-rule points have a ring. The shape differs, not just the color.
+- Out-of-limit control-chart points are diamonds; run-rule points are circles with a ring. The shape differs, not just the color.
 
 ### Color-vision testing
 
@@ -509,6 +511,7 @@ Before each dashboard ships, its screens are checked with protanopia, deuteranop
 - Visible focus outline on every interactive element: 2px brand blue with a 2px offset.
 - Every chart has a text alternative: a one-sentence summary in its `aria-label` and a "View as table" toggle.
 - Tooltips appear on keyboard focus as well as hover, and don't disappear while the pointer is over them.
+- A "Skip to content" link comes first, focus stays on the same item when a chart redraws, and borders of form controls meet 3 : 1.
 - Touch targets are at least 44 × 44px (stricter than WCAG 2.2's 24px).
 - Animations are under 300ms and turned off when the viewer has `prefers-reduced-motion` set.
 - Page language is set (`lang="en"`), and each dashboard has a unique page title.
