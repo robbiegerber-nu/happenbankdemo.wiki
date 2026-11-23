@@ -17,7 +17,7 @@ Contact center leaders need to see, in one place, whether customers are being se
 | 2 | [Data Discovery](2-Data-Discovery) | Profiling every column, 99 data quality rules, findings, root causes and fixes | ✅ Done |
 | 2b | [Data Quality Pipeline](2b-Data-Quality-Pipeline) | How daily data is loaded and checked, how problems are tracked and alerted, workflow and ER diagrams, and 15 days of results | ✅ Done |
 | 3a | Dashboard Design & First Version | Design principles, exporting data for the web, the contact center dashboard v1 | 🔜 Planned |
-| 3b | [Iteration Log](3b-Iteration-Log) | How each dashboard version was refined, with before/after screenshots | 🔄 Ongoing (Data Quality Dashboard v1 → v3.1) |
+| 3b | [Iteration Log](3b-Iteration-Log) | How each dashboard version was refined, with before/after screenshots | 🔄 Ongoing (Data Quality Dashboard v1 → v3.2) |
 | 3c | AI Chat in the Dashboard | Letting users ask questions in plain English, safely | 🔜 Planned |
 | 4 | AI-Assisted Development: How I Worked | How I prompted, reviewed and verified AI output | 🔜 Planned |
 | 5 | Lessons Learned & Next Steps | What I'd do differently and what comes next | 🔜 Planned |

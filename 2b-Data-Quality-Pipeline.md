@@ -80,6 +80,20 @@ flowchart TD
 - **Explained isn't the same as fixed.** An unusual-volume warning on a holiday or known event is recorded as *Explained*, with no alert.
 - **Rows wait for what they refer to.** A survey or IVR call whose contact hasn't arrived is held, and loads automatically when the contact does.
 
+**What each result means (v3.2).** After the 15 daily loads, every check was reviewed against this standard and 31 were refined. A rehearsal of all 15 days on a copy of the database confirmed it: the same 9 problems were caught, and every clean day scored 100 ([details](3b-Iteration-Log#user-content-v3-2)). Every result is a prompt to record something, or nothing:
+
+| Result | Means | What gets recorded |
+|---|---|---|
+| **Fail** | Records are wrong or missing, so numbers built on them would be wrong | An incident and a GitHub Issue, closed when a run confirms the fix |
+| **Warning** | Something unusual that may be legitimate | A decision: explained by a rule (holiday, known event, product launch) or reviewed and accepted by a person, with the reason |
+| **Pass** | Nothing new to record | Nothing. A clean day scores 100 |
+
+Findings that are explained or reviewed stay listed in the check's details, but they don't warn again. So a warning always points at something new.
+
+**Explanations have limits.** A holiday explains *lower* volume on the day or the day before, and *higher* volume in the three days after. A product launch explains *higher* volume for two weeks. A known event explains either. Nothing explains a day that lost 60% of its records or doubled: those look like a missing or duplicated file.
+
+**Checks look at the latest day as well as all history.** Percentage checks (for example, anonymous callers) and volume checks measure the day just loaded. Over three years of history, a whole bad day moves a percentage by about 0.1 point, so a full-history percentage can't see one. Freshness checks count *open* days with no data, so a single missing day is caught.
+
 **Checks that look across days.** Two checks compare data that arrives on different days. Agent-day totals count contacts by the day they were *answered*, and an email can be answered the day after it arrives. Both checks (CON-003 and CON-009) compare only up to the latest day loaded, so a normal next-day reply isn't reported as a problem. Customer and product data is a monthly snapshot, not a daily feed, so its freshness is measured against the snapshot date.
 
 ## How to run it

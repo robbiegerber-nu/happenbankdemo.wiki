@@ -31,17 +31,17 @@ Every change is tagged with one bucket, based on its main reason:
 | **Methodology** | Changes how something is measured, calculated or recorded |
 | **Fixes & polish** | Corrects something broken or untidy |
 
-**Total: 38 changes**
+**Total: 48 changes**
 
 ```
-Clarity          █████████  9
-Insight          █████████  9
-Usability        ███████    7
-Fixes & polish   ███████    7
-Methodology      ██████     6
+Methodology      ███████████  11
+Clarity          ██████████   10
+Insight          ██████████   10
+Fixes & polish   ██████████   10
+Usability        ███████       7
 ```
 
-**Takeaway:** early versions added capability (Insight); v2.x shifted to making the dashboard understandable (Clarity). v3 and v3.1 added capability again, but only once the core page explained itself, and each new view reuses the same plain-language patterns. v3.1's Methodology changes were what made its Insight possible: an alert is only as clear as the evidence stored behind it.
+**Takeaway:** early versions added capability (Insight); v2.x shifted to making the dashboard understandable (Clarity). v3 and v3.1 added capability again, but only once the core page explained itself, and each new view reuses the same plain-language patterns. v3.1's Methodology changes were what made its Insight possible: an alert is only as clear as the evidence stored behind it. v3.2 was almost all Methodology: once the checks ran daily, *what* they measured mattered more than how the page looked.
 
 *Counting rule: only user-visible changes count (each row in a Change → Why table, plus each "found and fixed" item). Engineering notes and lessons learned are not counted. v1 is the initial build, shown as a baseline.*
 
@@ -223,7 +223,7 @@ Switching runs meant every section had to redraw cleanly, so the script was rest
 </details>
 <a name="v3-1"></a>
 
-<details open>
+<details>
 <summary title="Click the arrow to open or close this version's details"><b>v3.1 &middot; Catch it, alert it, prove it's fixed</b><br>15 daily loads with planted problems: every problem caught, alerted as a GitHub Issue and closed when a run confirmed the fix<br><i>Types of change: Insight 3 &middot; Methodology 2 &middot; Clarity 1 &middot; Fixes &amp; polish 2</i></summary>
 
 **Goal:** show the checks working on live, daily data, and make sure every problem can be explained afterwards: *what went wrong, which records, why, and how it was fixed.* How it works, with diagrams: [2b — Data Quality Pipeline](2b-Data-Quality-Pipeline).
@@ -250,6 +250,40 @@ Switching runs meant every section had to redraw cleanly, so the script was rest
 - **Group by cause, not by check.** One duplicated file failed 7 checks; dated evidence turns that into one incident and one alert.
 
 <p align="right"><a href="#v3-1">&#9650; Back to v3.1 (click its arrow to collapse)</a></p>
+
+</details>
+
+<a name="v3-2"></a>
+
+<details open>
+<summary title="Click the arrow to open or close this version's details"><b>v3.2 &middot; Every warning means something new</b><br>Reviewed all 99 checks so a warning or failure always points at something that needs recording; a clean day now scores 100<br><i>Types of change: Methodology 5 &middot; Insight 1 &middot; Clarity 1 &middot; Fixes &amp; polish 3</i></summary>
+
+**Goal:** after v3.1, five checks warned on every run about history that had already been reviewed, and a clean day scored 98.4. A warning that never goes away is one people learn to ignore. I reviewed every check against one standard: **Fail** = records are wrong or missing (incident and alert); **Warning** = unusual, needs a recorded decision; **Pass** = nothing new to record.
+
+| Change | Why | Type |
+|---|---|---|
+| **Trend chart labels every run by the date its data runs through**, with "Building the checks" and "Daily loads" phases | Runs 1–5 showed the day the check ran and runs 6–20 the day the data was for; now every label means the same thing | Clarity |
+| **Explained and reviewed findings stop warning** (5 checks). Holidays, known events and product launches explain unusual days by rule; a person's review is recorded with its reason. Both stay listed in the check's details | The same reviewed days warned on every run for months | Methodology |
+| **Percentage checks measure the latest day** (4 checks) | Over three years, a whole bad day moved them by about 0.1 point, so they could never see one | Methodology |
+| **Volume checks compare the latest day with normal for each feed** (8 checks), replacing "at least 100,000 rows in total" | The smallest table had 125,290 rows, so a missing day could never trip them; five feeds had no daily volume check at all | Methodology |
+| **Freshness checks count open days** (8 checks) | On 9 Nov the contact file never arrived and the freshness check passed, because one day behind was allowed | Methodology |
+| **Low-importance details warn first** (6 checks) and fail only at a meaningful volume | One uncoded survey comment counted as a failure | Methodology |
+| **New check: fields that stopped being filled in** | The field checks looked at all history, so a field that stops arriving today couldn't trip them | Insight |
+
+**Proved before going live:** I rehearsed all 15 daily loads on a copy of the database with the new checks and alerts off. Every planted problem was still caught as the same 9 incidents. Every clean day, Veterans Day included, scored **100**. Missing files were caught directly: on 4 Nov the activity file's own volume and freshness checks fired, and on 9 Nov contact freshness fired where it had passed before.
+
+| Found and fixed in the rehearsal | Type |
+|---|---|
+| **A new check took 7 minutes:** the "latest day" was looked up once per row across 5.9 million contacts; it now runs once per query (the same fix sped up three older checks) | Fixes & polish |
+| **The new field check flagged complaint close dates** on the newest day: complaints aren't closed yet when they arrive, so fields that fill in later are left out | Fixes & polish |
+| **A missing contact file was headlined as "fields that stopped being filled in"**, a symptom; that check now ranks with the symptoms, so the headline names the missing contacts | Fixes & polish |
+
+**What I learned building v3.2**
+- **A check should measure what changed.** Checking all history is right for record-level rules (any bad record is a problem) and wrong for rates and volumes (one day disappears into three years).
+- **Explanations need limits.** A holiday explains lower volume; it doesn't explain a day that lost 60% of its records or doubled.
+- **Rehearse rule changes on a copy.** The rehearsal found three issues and a slow query without touching the live data or raising a single real alert.
+
+<p align="right"><a href="#v3-2">&#9650; Back to v3.2 (click its arrow to collapse)</a></p>
 
 </details>
 
