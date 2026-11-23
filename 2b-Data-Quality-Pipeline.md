@@ -38,7 +38,7 @@ flowchart TD
     end
 
     subgraph CHECK["3 · Check (run_discovery.ps1)"]
-        R["Run 99 rules<br/>period end = latest loaded day"]
+        R["Run 101 rules<br/>period end = latest loaded day"]
         EV["Capture evidence<br/>items · counts · sample IDs"]
         PR["Profile columns ·<br/>daily volume vs. normal"]
         SC["Score: table × dimension"]
@@ -53,7 +53,10 @@ flowchart TD
     end
 
     subgraph SHOW["5 · Show"]
-        EX["Export JSON for the run"]
+        EX["Export data quality JSON for the run"]
+        OK{"Any check<br/>failed?"}
+        OD["Export the operational dashboards"]
+        KP["Keep their last good data"]
         RV["Review locally"]
         PUB["Publish to GitHub Pages<br/>(manual, after review)"]
     end
@@ -68,13 +71,16 @@ flowchart TD
     CMP --> NEW --> GI
     CMP --> UPD --> GI
     CMP --> RES --> GI
-    GI --> EX --> RV --> PUB
+    GI --> EX --> OK
+    OK -- no --> OD --> RV --> PUB
+    OK -- yes --> KP --> RV
 ```
 
 **Design choices**
 - **A missing or short file doesn't stop the load.** The gap is logged and the checks report it. Stopping would hide the problem from the dashboard.
 - **Corrections are files, not hand edits.** Every fix arrives through the same loader, so it's logged like any other load, with the sender's own explanation.
 - **Runs one day at a time, on request.** There is no scheduler in the demo, and nothing is published automatically; a person reviews each run first.
+- **Bad data stays off the operational dashboards.** They are refreshed only when a run ends in Pass or Warn. After a fail they keep their last good data, and the export replaces files only when every export worked. The Data Quality Dashboard always updates, because it shows the problem.
 - **Nothing is overwritten.** Every run, load and incident update is kept, so the dashboard can show any day as it looked at the time.
 - **One incident per bad day.** A single root cause usually trips several checks (duplicate contacts also break the 15-minute totals). The checks' evidence is dated, so everything wrong with one day's data is grouped into one incident and one alert, and the headline is the check that describes the data itself (duplicate, missing, invalid) rather than a symptom.
 - **Explained isn't the same as fixed.** An unusual-volume warning on a holiday or known event is recorded as *Explained*, with no alert.
@@ -106,12 +112,19 @@ Builds the 15 daily folders (154 files, 33 MB) from `sql/pipeline/P01_generate_f
 ```powershell
 powershell -File sql\pipeline\load_day.ps1 -Date 2026-11-02
 ```
-Loads one day, runs the checks (about 7 minutes), tracks incidents and opens, comments on or closes GitHub Issues (`-NoAlerts` to test without them). Then review and publish by hand.
+Loads one day, runs the checks (about 7 minutes), tracks incidents and opens, comments on or closes GitHub Issues (`-NoAlerts` to test without them). If no check failed, it also refreshes the operational dashboards. Then review and publish by hand.
+
+```powershell
+powershell -File sql\dashboards\export_dashboards.ps1 -Only workforce
+```
+Refreshes one dashboard's data on its own (`executive`, `stability`, `drivers`, `service` or `workforce`); leave out `-Only` for all of them.
 
 ```powershell
 powershell -File sql\pipeline\reset_pipeline.ps1
 ```
-Puts the demo back to 31 October (data and runs 1–5). GitHub Issues already raised are left alone.
+Puts the demo back to 31 October (data and runs 1–5) and refreshes the operational dashboards. GitHub Issues already raised are left alone.
+
+**Rehearsing on a copy.** Set `HAPPEN_DB` (the database) and `HAPPEN_EXPORT` (the data folder) to run any of these scripts away from the live data. A restored copy doesn't keep the database's time zone, and checks can fail without it, so set it first: `ALTER DATABASE <copy> SET TimeZone = 'America/Chicago';`
 
 **How the demo data is made.** Each November day replays the same weekday four weeks earlier (4–18 October) with new IDs, so weekly patterns stay realistic; Veterans Day keeps about 60% of a normal Wednesday. Two simplifications: each feed carries a record's final outcome (an email answered the next day arrives with its answer), and two agents who left in October stay on the roster four weeks longer, because their October work is replayed.
 
@@ -330,6 +343,15 @@ A correction folder's manifest carries the explanation in the sender's own words
 ```
 
 **What an alert looks like:** [Issue #1](https://github.com/robbiegerber-nu/happenbankdemo/issues/1) opened with the affected checks and record counts, sample contact IDs and a link to the run, and closed with the cause, the fix and the fixing file.
+
+## Since the daily loads
+
+| Run | Score | Checks | What changed |
+|---|---|---|---|
+| #21 | 100 | 100 of 100 passed | Re-check with the refined rules |
+| #22 | 100 | 101 of 101 passed | Re-check after scheduled staff were corrected ([R02](2-Data-Discovery#user-content-r02)), with new check CON-018 comparing the 15-minute summary with agent schedules |
+
+The data behind both runs is the same 15 November end date.
 
 ---
 ← [2 — Data Discovery](2-Data-Discovery) · **Next:** [3b — Iteration Log](3b-Iteration-Log) →

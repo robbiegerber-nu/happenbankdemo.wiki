@@ -32,7 +32,7 @@ Every rule is one row in `discovery.dq_rule`: a SQL measure that returns one num
 |---|---|---|---|---|---|---|---|
 | CMP-007 | customer | Completeness | Income band captured | % of customers with no income band | 3% | 5% | Medium |
 
-Adding a check means adding a row. The dashboard shows each rule's description and "expected" note automatically. **99 rules** are in place today.
+Adding a check means adding a row. The dashboard shows each rule's description and "expected" note automatically. **101 rules** are in place today.
 
 ### The toolkit
 | File | Purpose |
@@ -40,6 +40,7 @@ Adding a check means adding a row. The dashboard shows each rule's description a
 | [`D00_setup.sql`](https://github.com/robbiegerber-nu/happenbankdemo/blob/main/sql/discovery/D00_setup.sql) | `discovery` schema: runs, catalog, column profile, distributions, rules, results, daily volume, scorecard |
 | [`D01_functions.sql`](https://github.com/robbiegerber-nu/happenbankdemo/blob/main/sql/discovery/D01_functions.sql) | The engine: `build_catalog`, `profile_table`, `build_daily_volume`, `run_checks`, `build_scorecard` |
 | [`D02_rules.sql`](https://github.com/robbiegerber-nu/happenbankdemo/blob/main/sql/discovery/D02_rules.sql) | All rules, with descriptions and thresholds |
+| [`D07_refinements.sql`](https://github.com/robbiegerber-nu/happenbankdemo/blob/main/sql/discovery/D07_refinements.sql) | Rules refined after the daily loads (explained findings, latest-day checks) and the newest rules, CMP-019 and CON-018 |
 | [`run_discovery.ps1`](https://github.com/robbiegerber-nu/happenbankdemo/blob/main/sql/discovery/run_discovery.ps1) | Runs everything as a new numbered run (about 6 minutes), then exports JSON for the dashboard |
 
 ## What profiling showed
@@ -118,6 +119,16 @@ Re-running the summary script on its own failed partway through, *after* it had 
 | 6 unusual agents-logged-in days | September 2025 hiring surge after the freeze |
 | 23 unusual complaint days | Small daily counts swing more; fee change and re-platform raise complaints |
 | 1 duplicate contact event | Same customer, channel and second on two contacts: coincidental, kept as a watch item |
+
+*This is how run 5 stood. Since v3.2, explained and reviewed findings no longer warn ([details](3b-Iteration-Log#user-content-v3-2)).*
+
+<a name="r02"></a>
+
+### Found later: scheduled staff counted in the wrong 15 minutes
+- **Detected by:** building the Workforce Management dashboard, which takes staffing from the schedule to the minute. No check compared `interval_volume.scheduled_fte` with the schedule.
+- **Cause:** shifts were cut into 15-minute pieces from the shift's own start, not the quarter hour. A 15:05–15:20 piece counted whole at 15:00. Daily totals were right; single phone slots were off by 1.5 FTE on average and 16.3 at most.
+- **Fixed in three places:** at the source in [`08_aggregates.sql`](https://github.com/robbiegerber-nu/happenbankdemo/blob/main/sql/08_aggregates.sql); in the data by [`R02_align_scheduled_fte.sql`](https://github.com/robbiegerber-nu/happenbankdemo/blob/main/sql/remediation/R02_align_scheduled_fte.sql), which corrected 389,010 of 846,070 rows and kept the old values; and in the November feed files, so reloading keeps the fix. A full rebuild on a copy matched within 0.02 FTE.
+- **New rule CON-018** fails on any slot more than 0.1 FTE from the schedule. Run 22 passed all 101 checks and scored 100.
 
 All 24 original validation checks in `sql/99_validate.sql` still pass.
 

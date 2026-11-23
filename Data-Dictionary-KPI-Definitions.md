@@ -45,7 +45,7 @@ Service level thresholds come from `dim_queue.sl_threshold_sec`. The Fraud queue
 | **Schedule adherence %** | minutes in the scheduled activity ÷ scheduled minutes. *Doing the right thing at the right time.* | `agent_daily.in_adherence_min`, `scheduled_min` (exclude `is_pto`, `is_absent`) | ≥ 90% |
 | **Conformance %** | minutes logged in ÷ scheduled minutes. *Working the right amount of time*; can exceed 100%. | `logged_in_min`, `scheduled_min` | ~100% |
 | **Occupancy %** | handle time ÷ available time (chat divided by allowed concurrent chats) | `handle_min`, `available_min` | 75–85% |
-| **Shrinkage %** | (breaks + lunch + training + coaching + meetings + unplanned aux + absence) ÷ scheduled time | `shrinkage_*_min`, `unplanned_aux_min`, `scheduled_min` | ~30–35% |
+| **Shrinkage %** | (breaks + lunch + training + coaching + meetings + unplanned aux + absence) ÷ scheduled time | `shrinkage_*_min`, `unplanned_aux_min`, `scheduled_min` | No dashboard target. ~30–35% is a planning guide; the demo phone data runs about 19% |
 | **Late login / early logout** | minutes late at start / early at end | `late_login_min`, `early_logout_min` | — |
 | **Forecast accuracy** | 1 − abs(offered − forecast) ÷ forecast | `interval_volume.offered`, `forecast_contacts` | within ±10% daily |
 | **Staffing gap** | scheduled − required FTE | `interval_volume.scheduled_fte`, `required_fte` | ≥ 0 |

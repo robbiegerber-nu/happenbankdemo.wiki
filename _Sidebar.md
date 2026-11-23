@@ -5,7 +5,7 @@
 - [1 — Building the Dataset](1-Building-the-Dataset)
 - [2 — Data Discovery](2-Data-Discovery)
 - [2b — Data Quality Pipeline](2b-Data-Quality-Pipeline)
-- 3a — Dashboard Design & First Version *(planned)*
+- 3a — Dashboard Design & First Version *(dashboards live, write-up planned)*
   - [Dashboard Style Guide](Dashboard-Style-Guide)
 - [3b — Iteration Log](3b-Iteration-Log)
 - 3c — AI Chat in the Dashboard *(planned)*
@@ -19,8 +19,14 @@
 - [KPI Definitions](Data-Dictionary-KPI-Definitions)
 - [Dashboard Views](Data-Dictionary-Views)
 
-**Reference**
+**Dashboards** *(simulated data)*
 - [Executive Scorecard](https://robbiegerber-nu.github.io/happenbankdemo/executive.html)
+- [Service & Access Operations](https://robbiegerber-nu.github.io/happenbankdemo/service.html)
+- [Workforce Management](https://robbiegerber-nu.github.io/happenbankdemo/workforce.html)
+- [Performance Driver Explorer](https://robbiegerber-nu.github.io/happenbankdemo/drivers.html)
+- [Process Stability Monitor](https://robbiegerber-nu.github.io/happenbankdemo/stability.html)
 - [Data Quality Dashboard](https://robbiegerber-nu.github.io/happenbankdemo/)
+
+**Reference**
 - [Repository](https://github.com/robbiegerber-nu/happenbankdemo)
 - [SQL scripts](https://github.com/robbiegerber-nu/happenbankdemo/tree/main/sql)

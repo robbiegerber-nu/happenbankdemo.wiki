@@ -1,6 +1,6 @@
 # 3b — Iteration Log
 
-This page records how each dashboard evolves, version by version, and why.
+This page records how each dashboard evolves, version by version, and why: the [Data Quality Dashboard](#data-quality-dashboard) first, then the [operational dashboards](#operational-dashboards).
 
 ## How I iterate
 
@@ -19,7 +19,7 @@ This page records how each dashboard evolves, version by version, and why.
 - **Summary first, detail on demand.**
 - **Explain it on the page:** if I'd need to explain something in a meeting, the dashboard should explain it instead.
 
-## Iterations by type
+## Iterations by type (Data Quality Dashboard)
 
 Every change is tagged with one bucket, based on its main reason:
 
@@ -31,17 +31,17 @@ Every change is tagged with one bucket, based on its main reason:
 | **Methodology** | Changes how something is measured, calculated or recorded |
 | **Fixes & polish** | Corrects something broken or untidy |
 
-**Total: 48 changes**
+**Total: 59 changes**
 
 ```
-Methodology      ███████████  11
-Clarity          ██████████   10
-Insight          ██████████   10
-Fixes & polish   ██████████   10
-Usability        ███████       7
+Usability        █████████████  13
+Methodology      ████████████   12
+Clarity          ████████████   12
+Fixes & polish   ████████████   12
+Insight          ██████████     10
 ```
 
-**Takeaway:** early versions added capability (Insight); v2.x shifted to making the dashboard understandable (Clarity). v3 and v3.1 added capability again, but only once the core page explained itself, and each new view reuses the same plain-language patterns. v3.1's Methodology changes were what made its Insight possible: an alert is only as clear as the evidence stored behind it. v3.2 was almost all Methodology: once the checks ran daily, *what* they measured mattered more than how the page looked.
+**Takeaway:** early versions added capability (Insight); v2.x shifted to making the dashboard understandable (Clarity). v3 and v3.1 added capability again, but only once the core page explained itself, and each new view reuses the same plain-language patterns. v3.1's Methodology changes were what made its Insight possible: an alert is only as clear as the evidence stored behind it. v3.2 was almost all Methodology: once the checks ran daily, *what* they measured mattered more than how the page looked. v3.3 was mostly Usability, bringing the page up to the same standard as the new dashboards; v3.4 closed a gap one of them exposed.
 
 *Counting rule: only user-visible changes count (each row in a Change → Why table, plus each "found and fixed" item). Engineering notes and lessons learned are not counted. v1 is the initial build, shown as a baseline.*
 
@@ -255,7 +255,7 @@ Switching runs meant every section had to redraw cleanly, so the script was rest
 
 <a name="v3-2"></a>
 
-<details open>
+<details>
 <summary title="Click the arrow to open or close this version's details"><b>v3.2 &middot; Every warning means something new</b><br>Reviewed all 99 checks so a warning or failure always points at something that needs recording; a clean day now scores 100<br><i>Types of change: Methodology 5 &middot; Insight 1 &middot; Clarity 1 &middot; Fixes &amp; polish 3</i></summary>
 
 **Goal:** after v3.1, five checks warned on every run about history that had already been reviewed, and a clean day scored 98.4. A warning that never goes away is one people learn to ignore. I reviewed every check against one standard: **Fail** = records are wrong or missing (incident and alert); **Warning** = unusual, needs a recorded decision; **Pass** = nothing new to record.
@@ -286,6 +286,75 @@ Switching runs meant every section had to redraw cleanly, so the script was rest
 <p align="right"><a href="#v3-2">&#9650; Back to v3.2 (click its arrow to collapse)</a></p>
 
 </details>
+
+<a name="v3-3"></a>
+
+<details>
+<summary title="Click the arrow to open or close this version's details"><b>v3.3 &middot; One look across every dashboard</b><br>Restyled to the dashboard style guide, with links, downloads and table views<br><i>Types of change: Usability 6 &middot; Clarity 2 &middot; Fixes &amp; polish 2</i></summary>
+
+**Goal:** match the [Dashboard Style Guide](Dashboard-Style-Guide) before building more dashboards.
+
+| Change | Why | Type |
+|---|---|---|
+| **Shared header, navigation, disclaimer, footer, theme toggle, font and colors** | Every page says plainly that the data is simulated, and they all read as one site | Clarity |
+| **Sticky run picker** | Changing the run no longer means scrolling back up | Usability |
+| **Copy link, and filters kept in the URL** | A view can be shared exactly as it is | Usability |
+| **CSV downloads for tables** | Reviewers can take the rows with them | Usability |
+| **Table views for charts** | The same data is available without reading the chart | Usability |
+| **Show or hide events** | The timeline can be read without annotations | Usability |
+| **Shared date, time and percentage formats** | The same value looks the same on every page | Clarity |
+| **44px phone controls** | Easier to tap | Usability |
+| Fixed the empty Incidents badge | Found while restyling | Fixes & polish |
+| Fixed the cut-off Fail count | Found while restyling | Fixes & polish |
+
+<p align="right"><a href="#v3-3">&#9650; Back to v3.3 (click its arrow to collapse)</a></p>
+
+</details>
+
+<a name="v3-4"></a>
+
+<details open>
+<summary title="Click the arrow to open or close this version's details"><b>v3.4 &middot; A check for what the checks missed</b><br>New check CON-018 and run #22: 101 of 101 checks pass, score 100<br><i>Types of change: Methodology 1</i></summary>
+
+**Goal:** make sure the error found by the Workforce Management dashboard can't return unnoticed. The page layout is unchanged, so its footer still says v3.3.
+
+| Change | Why | Type |
+|---|---|---|
+| **New check CON-018:** scheduled staff in the 15-minute summary must match agent schedules within 0.1 FTE | Scheduled staff were counted in the wrong 15 minutes and no check compared the two ([what happened](2-Data-Discovery#user-content-r02)) | Methodology |
+
+**What I learned building v3.4**
+- **Using the data is a check too.** All 100 checks passed while single slots were off by up to 16.3 FTE, because the daily totals were right.
+
+<p align="right"><a href="#v3-4">&#9650; Back to v3.4 (click its arrow to collapse)</a></p>
+
+</details>
+
+---
+
+## Operational dashboards
+
+All five are at v1, so they are baselines and aren't in the counts above. They share one header, disclaimer, KPI list and status rules ([style guide](Dashboard-Style-Guide)), calculate every ratio from totals, and refresh after each daily load that has no failed check.
+
+| Dashboard | Question it answers | What v1 has |
+|---|---|---|
+| **[Executive Scorecard](https://robbiegerber-nu.github.io/happenbankdemo/executive.html)** | Are we meeting our targets? | 17 KPIs in four sections with status, watch bands and change arrows; 24-month trend with events; what drove each change |
+| **[Process Stability Monitor](https://robbiegerber-nu.github.io/happenbankdemo/stability.html)** | Is this a real change or normal variation? | Control charts for 17 KPIs, limits from 1.0 to 3.0 sigma, run rules, small multiples by dimension or one view by category, weekly or daily |
+| **[Performance Driver Explorer](https://robbiegerber-nu.github.io/happenbankdemo/drivers.html)** | What changed, and what drove it? | 12 KPIs split exactly into mix and rate parts, drill-down, cross-filtering, 13-month trend |
+| **[Service & Access Operations](https://robbiegerber-nu.github.io/happenbankdemo/service.html)** | When and where do customers wait? | One channel at a time; heatmap by weekday and 15 minutes, worst time slots, queues against their own thresholds |
+| **[Workforce Management](https://robbiegerber-nu.github.io/happenbankdemo/workforce.html)** | Do we have the right people at the right time? | Adherence, conformance, shrinkage, occupancy, forecast; required, scheduled and available staff every 15 minutes |
+
+**Found and fixed along the way**
+
+| Found | Fix |
+|---|---|
+| Keyboard and screen-reader gaps on every dashboard | Skip link, keyboard trend, focus kept after redraws, labelled controls and tables, stronger borders, larger targets |
+| Some meaning relied on color | "Better" and "worse" in words, diamond out-of-limit points, hatched waterfall bars |
+| The font turned "(1)" into a circled digit | Ligatures turned off |
+| Complaint rates skipped days with no complaints | Zero-complaint days are now counted |
+| Closed days with callbacks showed an invalid number | Handled in the workforce calculations |
+| Scheduled staff counted in the wrong 15 minutes | Corrected at the source and in the data ([R02](2-Data-Discovery#user-content-r02)), then covered by CON-018 |
+
+**Still open:** a standard automated accessibility check and a screen-reader test on all six pages.
 
 ---
 ← [2b — Data Quality Pipeline](2b-Data-Quality-Pipeline) · [Home](Home)
