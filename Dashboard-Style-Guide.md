@@ -311,7 +311,7 @@ The shared header contains, from left to right:
 
 1. **Wordmark:** "Happen Bank Contact Center" with the "Demo" tag
 2. **Navigation bar:** the dashboards, grouped by tier
-3. **Data-freshness badge:** "Data through Nov 15, 2026 · all checks passing", linking to the Data Quality Dashboard
+3. **Data-freshness badge:** "Data through Nov 15, 2026 · all checks passing", linking to the Data Quality Dashboard. The date is the page's own data date. Dashboards are refreshed after a daily load only when no check failed, so after a bad load the badge reads "newer data to Nov 16, 2026 not shown yet"
 4. **Theme toggle:** light / dark
 
 The disclaimer banner sits directly under the header on every page, followed by the thin brand-gradient strip.
