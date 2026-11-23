@@ -9,7 +9,7 @@
   - [Dashboard Style Guide](Dashboard-Style-Guide)
 - [3b — Iteration Log](3b-Iteration-Log)
 - 3c — AI Chat in the Dashboard *(planned)*
-- 4 — AI-Assisted Development *(planned)*
+- [4 — AI-Assisted Development](4-AI-Assisted-Development)
 - 5 — Lessons Learned & Next Steps *(planned)*
 
 **Data Dictionary**
