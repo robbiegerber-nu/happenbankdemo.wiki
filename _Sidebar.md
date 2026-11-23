@@ -20,6 +20,7 @@
 - [Dashboard Views](Data-Dictionary-Views)
 
 **Reference**
+- [Executive Scorecard](https://robbiegerber-nu.github.io/happenbankdemo/executive.html)
 - [Data Quality Dashboard](https://robbiegerber-nu.github.io/happenbankdemo/)
 - [Repository](https://github.com/robbiegerber-nu/happenbankdemo)
 - [SQL scripts](https://github.com/robbiegerber-nu/happenbankdemo/tree/main/sql)
