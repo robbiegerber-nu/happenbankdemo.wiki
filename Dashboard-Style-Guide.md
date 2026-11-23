@@ -295,7 +295,7 @@ Approved short forms (no others): **AHT** average handle time · **ASA** average
 | Workforce Management | Last 30 days, daily, one agent group at a time (Phone first) | Average day by 15 minutes; compared with the 30 days before |
 | Agent & Team Coaching | Last full month | 6-month trend per agent; quality over 3 months |
 | Customer Experience | Last full month, compared with the month before | 13-month trend. Changes within chance (under 3 standard errors) are neutral, not better or worse |
-| Product Launch Impact | Most recent launch, 8 weeks before to 12 weeks after | |
+| Product Launch Impact | Most recent launch, 8 weeks before to week 12 after | Weeks are counted from launch day, not Sunday. Baseline is weeks −8 to −3, before the announcement. Data from November 2026 is left out, because its simulated days repeat October's |
 | Customer & Persona Insights | Last full quarter | 13-month trend |
 | Self-Service & Channel Shift | Last 13 months, monthly | |
 
