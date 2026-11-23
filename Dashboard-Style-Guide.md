@@ -37,7 +37,9 @@ A banner at the top of every dashboard that cannot be dismissed, repeated in the
 
 ### Status colors are reserved for "against target"
 
-**Decision:** brand orange and red-orange are never used as series or category colors. Red-orange means "off target"; brand orange is not used for data at all (it appears only in the decorative gradient). Status colors appear only where a value is compared against a target, or against control limits on control charts.
+**Decision:** brand orange and red-orange are never used as series or category colors. Red-orange means "off target"; brand orange is not used for data at all (it appears only in the decorative gradient). Status colors appear only where a value is compared against a target, or against control limits on control charts, or shows a data quality result.
+
+**Data quality results** keep the words Pass, Warn and Fail, and use the on-target, watch and off-target colors in that order. Unusual days in the daily volume chart use the watch color.
 
 | Status | Wash (backgrounds) | Ink (text, icons, marks) | Meaning |
 |---|---|---|---|
@@ -121,11 +123,11 @@ Data series use brand blue, purple, blue tints and greys. Each channel has the s
 | Point flagged by a run rule | Brand-blue point with an amber ink `#7A5200` ring |
 | Low-sample point (below minimum n) | Hollow grey point, excluded from the limits |
 
-**Decision:** control charts use the two status colors to separate the two kinds of signal. Red-orange is a sharp break outside the limits. Amber is a pattern building up inside them (8 in a row on one side of the centre line, 6 in a row trending, 2 of 3 beyond 2σ). This is the only place status colors compare against something other than a target: here it is the control limits. Hovering a flagged point names the rule that caught it.
+**Decision:** control charts use the two status colors to separate the two kinds of signal. Red-orange is a sharp break outside the limits. Amber is a pattern building up inside them (8 in a row on one side of the centre line, 6 in a row trending, 2 of 3 beyond 2σ). Here status colors compare against the control limits rather than a target. Hovering a flagged point names the rule that caught it.
 
 ### Dark mode
 
-**Decision:** every dashboard supports light and dark themes, matching the Data Quality Dashboard:
+**Decision:** every dashboard, including the Data Quality Dashboard, supports light and dark themes:
 
 - The dashboard opens in the viewer's system setting (`prefers-color-scheme`).
 - A toggle in the header switches themes, and the choice is remembered on that device.
@@ -223,6 +225,7 @@ Approved short forms (no others): **AHT** average handle time · **ASA** average
 - Changes: "+1.2 pts", "−0.8 pts", using a true minus sign (−), with "pt" for exactly 1.0 ("+1.0 pt").
 - A relative change, when one is needed, is labelled as such: "volume +12.5% vs Oct".
 - Status is decided on the **displayed (rounded) value**, rounded half up to one decimal, so a tile never shows a number that contradicts its color. For example, 79.96% displays as "80.0%" and counts as on target.
+- Data quality failure rates and limits under 1% show three decimals ("0.010%"), because one decimal would show them as 0.0%.
 - Axis ticks may drop the decimal ("80%") when every tick is a whole number.
 
 ### Durations
@@ -406,7 +409,7 @@ Approved chart types:
 **Decision:** charts of a KPI with a target show both the **target line** and the **watch band**.
 
 - **Target line:** dashed, 1.5px, `--text-primary` at 70%, labelled at the right end with its value ("Target 80%").
-- **Watch band:** a faint amber fill (watch color at 12% in light mode, 18% in dark) covering the watch range from the KPI's row in [Watch bands](#watch-bands-one-per-kpi). Two-sided KPIs (occupancy) get a band on each side.
+- **Watch band:** a faint amber fill (watch color at 12% in both themes; at 18%, muted text on a dark green wash fails AA contrast) covering the watch range from the KPI's row in [Watch bands](#watch-bands-one-per-kpi). Two-sided KPIs (occupancy) get a band on each side.
 - Both sit **behind** the data, above event bands.
 - When a chart mixes queues with different targets (e.g. phone 80/30 and Fraud 80/20), the target line follows the selected queue. With several queues shown together, use small multiples so each panel has its own target.
 - KPIs with no target show no line or band.
