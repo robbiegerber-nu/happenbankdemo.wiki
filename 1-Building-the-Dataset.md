@@ -1,4 +1,4 @@
-# 1 — Building the Dataset
+# 1a — Building the Dataset
 
 **Goal:** a realistic contact center database that can answer every question on the [Goals](0-Goals-and-Business-Questions) page, big enough to feel real, with stories in it worth finding.
 
@@ -40,7 +40,7 @@ I used Claude (an AI assistant) running on my own computer with access to my loc
 | survey_response | 468,488 | | complaint | 271,190 |
 | customer | 400,000 | | agent_daily | 123,533 |
 
-*Counts reflect the fixes made in [Phase 2 — Data Discovery](2-Data-Discovery): 6,047 out-of-hours contacts removed, product holdings regenerated.*
+*Counts reflect the fixes made in [2a — Data Discovery](2-Data-Discovery): 6,047 out-of-hours contacts removed, product holdings regenerated.*
 
 Full schema, every column and KPI formulas: **[Data Dictionary](Data-Dictionary)**.
 
@@ -89,7 +89,7 @@ The first build ran without errors, but **running without errors is not the same
 - All 43 foreign keys are in place.
 
 ## Stories built into the data
-These give the dashboard something real to find. Phase 2 will confirm them through exploration.
+These give the dashboard something real to find. [2a — Data Discovery](2-Data-Discovery) confirms them through exploration.
 
 | Story | What the data shows |
 |---|---|
@@ -111,4 +111,4 @@ Requires PostgreSQL 18 on `localhost`. It takes about 75 minutes and drops and r
 - **Build a small sample first** (one month) to check the shape of the data in minutes before generating 34 months.
 
 ---
-← [0 — Goals & Business Questions](0-Goals-and-Business-Questions) · **Next:** [2 — Data Discovery](2-Data-Discovery) →
+← [0a — Goals & Business Questions](0-Goals-and-Business-Questions) · **Next:** [2a — Data Discovery](2-Data-Discovery) →

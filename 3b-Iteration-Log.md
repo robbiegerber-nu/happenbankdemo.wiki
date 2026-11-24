@@ -377,4 +377,4 @@ Afterwards it reported no violations in the states tested, including with tables
 **Still open:** a screen-reader test on all eleven pages.
 
 ---
-← [3a — Dashboard Design](3a-Dashboard-Design) · **Next:** [3c — AI Chat](3c-AI-Chat) →
+← [3a — Dashboard Design & First Version](3a-Dashboard-Design) · **Next:** [3c — AI Chat in the Dashboard](3c-AI-Chat) →

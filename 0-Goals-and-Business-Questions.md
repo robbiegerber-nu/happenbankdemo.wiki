@@ -1,4 +1,4 @@
-# 0 — Goals & Business Questions
+# 0a — Goals & Business Questions
 
 Before touching any data, I wrote down **who** the dashboard is for and **what questions** it has to answer. Every table, chart and filter later in the project traces back to this page. If a chart doesn't help answer one of these questions, it doesn't belong on the dashboard.
 
@@ -58,7 +58,7 @@ Before touching any data, I wrote down **who** the dashboard is for and **what q
 - **Explains movement**, not just shows it: product launches, the staffing gap and the outage are annotated on the timeline.
 - **Trustworthy**: definitions are one click away, ratios are calculated correctly (from totals, never by averaging percentages), and the data source and refresh date are visible.
 - **Accessible and readable on a phone.**
-- **Lets users ask their own questions** through a built-in AI assistant when a chart doesn't answer them (Phase 3c).
+- **Lets users ask their own questions** through a built-in AI assistant when a chart doesn't answer them ([3c — AI Chat](3c-AI-Chat)).
 
 ---
-**Next:** [1 — Building the Dataset](1-Building-the-Dataset) →
+**Next:** [1a — Building the Dataset](1-Building-the-Dataset) →

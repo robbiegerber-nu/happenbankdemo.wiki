@@ -1,4 +1,4 @@
-# 4 — AI-Assisted Development: How I Worked
+# 4a — AI-Assisted Development: How I Worked
 
 I built this project with **Claude**, an AI assistant, working on my own computer with access to my local PostgreSQL server and this repository. The assistant wrote the code, the SQL and first drafts of these pages. I set the goals, made the decisions, challenged the results and approved what was published. This page shows how that worked, with real examples, including what went wrong.
 
@@ -90,4 +90,4 @@ The staffing error is the one I'd point to. It was an AI-written script, it pass
 5. **Keep the decisions yours.** The assistant is quick to recommend; someone still has to own the answer.
 
 ---
-← [3c — AI Chat](3c-AI-Chat) · **Next:** [5 — Lessons Learned](5-Lessons-Learned) →
+← [3c — AI Chat in the Dashboard](3c-AI-Chat) · **Next:** [5a — Lessons Learned & Next Steps](5-Lessons-Learned) →

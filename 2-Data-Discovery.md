@@ -1,4 +1,4 @@
-# 2 — Data Discovery
+# 2a — Data Discovery
 
 **Goal:** understand every table, and decide whether the data can be trusted, *before* building any business dashboard. A dashboard built on bad data is worse than no dashboard.
 
@@ -146,4 +146,4 @@ Every run is kept. The dashboard data is refreshed automatically: the latest run
 - **Make scripts safe to re-run on their own**, and never clear a table before the work that rebuilds it can succeed.
 
 ---
-← [1 — Building the Dataset](1-Building-the-Dataset) · **Next:** [2b — Data Quality Pipeline](2b-Data-Quality-Pipeline) →
+← [1a — Building the Dataset](1-Building-the-Dataset) · **Next:** [2b — Data Quality Pipeline](2b-Data-Quality-Pipeline) →

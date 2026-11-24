@@ -158,4 +158,4 @@ The last run cost about 47 cents. The "Check the figures" warning never appeared
 | Questions and tests | [`chat/tests`](https://github.com/robbiegerber-nu/happenbankdemo/tree/main/chat/tests) |
 
 ---
-← [3b — Iteration Log](3b-Iteration-Log) · **Next:** [4 — AI-Assisted Development](4-AI-Assisted-Development) →
+← [3b — Iteration Log](3b-Iteration-Log) · **Next:** [4a — AI-Assisted Development](4-AI-Assisted-Development) →

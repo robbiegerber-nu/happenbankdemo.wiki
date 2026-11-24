@@ -1,4 +1,4 @@
-# 5 — Lessons Learned & Next Steps
+# 5a — Lessons Learned & Next Steps
 
 What worked, what I'd do differently, what the project can't do yet, and what could come next. Each lesson points to where it came from.
 
@@ -54,4 +54,4 @@ What worked, what I'd do differently, what the project can't do yet, and what co
 | **User testing** | Watch people in each audience try to answer their own question |
 
 ---
-← [4 — AI-Assisted Development](4-AI-Assisted-Development) · [Home](Home)
+← [4a — AI-Assisted Development](4-AI-Assisted-Development) · [Home](Home)
