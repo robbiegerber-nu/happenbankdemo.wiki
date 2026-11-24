@@ -2,65 +2,95 @@
 
 [Home](Home) › 3 — Dashboards › **3b — Iteration Log**
 
-**On this page:** [How I iterate](#how-i-iterate) · [Iterations by type (Data Quality Dashboard)](#iterations-by-type-data-quality-dashboard) · [Data Quality Dashboard](#data-quality-dashboard) · [Landing page](#landing-page) · [Operational dashboards](#operational-dashboards)
+**On this page:** [1. How I iterate](#how-i-iterate) · [2. What I've iterated on](#at-a-glance) · [3. The iterations, area by area](#areas): [Data Quality Dashboard](#area-dq) · [Landing page](#area-landing) · [Operational dashboards](#area-ops) · [AI chat](#area-chat)
 
-This page records how each dashboard evolves, version by version, and why: the [Data Quality Dashboard](#data-quality-dashboard) first, then the [landing page](#landing-page) and the [operational dashboards](#operational-dashboards).
+<a name="how-i-iterate"></a>
 
-## How I iterate
+## 1. How I iterate
 
-```
- ┌─► 1. Ship a small version that answers the core question
- │   2. Review it against the business questions, the data, and real screens (desktop, phone, dark mode)
- │   3. Write down what's missing, confusing or broken
- │   4. Change the smallest thing that fixes each item
- └── 5. Re-verify, log it here, and go round again
-```
+**My approach:** start small, look at it the way a user would, and fix what gets in their way. Then do it again.
 
-**Principles every version is held to**
+| Step | What I do | An example |
+|---|---|---|
+| **1. Ship small** | Build a version that answers the core question | The Data Quality Dashboard started with one question: can we trust this data? |
+| **2. Review as a user** | Check it against the business questions, the data and real screens (desktop, phone, dark mode) | I read v2.1 as a non-technical viewer |
+| **3. Name the problem** | Write down what's missing, confusing or broken | It was correct, but terms like "Validity" assumed too much knowledge |
+| **4. Make the smallest fix** | Change only what solves that problem | Plain-language tooltips, and one redundant table removed (v2.2) |
+| **5. Check and log it** | Test it again, record what changed and why, and go round again | Tested with mouse and keyboard, on desktop and phone, in light and dark mode |
+
+**Every version is held to the same principles**
 - **Every number has context:** a target, a status, or a comparison.
 - **Status is never colour alone:** an icon and a label always go with the colour.
 - **Every chart's data is reachable without the chart:** through keyboard-accessible tooltips or an equivalent list.
 - **Summary first, detail on demand.**
 - **Explain it on the page:** if I'd need to explain something in a meeting, the dashboard should explain it instead.
 
-## Iterations by type (Data Quality Dashboard)
+<a name="at-a-glance"></a>
 
-Every change is tagged with one bucket, based on its main reason:
+## 2. What I've iterated on
 
-| Bucket | Definition |
-|---|---|
-| **Insight** | Adds information or analysis the user couldn't get before |
-| **Usability** | Makes something faster or easier to *do* or *find* |
-| **Clarity** | Makes something easier to *understand* |
-| **Methodology** | Changes how something is measured, calculated or recorded |
-| **Fixes & polish** | Corrects something broken or untidy |
+| Area | Iterations | Changes | What most of the work was about |
+|---|:---:|:---:|---|
+| [**Data Quality Dashboard**](#area-dq) | **10** | 62 | Making results easy to find and understand, then making every warning worth acting on |
+| [**Landing page**](#area-landing) | **3** | 7 | Putting content first, and making every click do what its name says |
+| [**Operational dashboards**](#area-ops) (ten, improved together) | **2** | 10 | Accessibility, and correct figures |
+| [**AI chat**](#area-chat) | **2** | 4 | More careful answers |
+| **Total** | **17** | **83** | |
 
-**Total: 62 changes**
+*An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run.*
 
-```
-Usability        ███████████████  15
-Clarity          █████████████    13
-Methodology      ████████████     12
-Fixes & polish   ████████████     12
-Insight          ██████████       10
-```
+<a name="areas"></a>
 
-**Takeaway:** early versions added capability (Insight); v2.x shifted to making the dashboard understandable (Clarity). v3 and v3.1 added capability again, but only once the core page explained itself, and each new view reuses the same plain-language patterns. v3.1's Methodology changes were what made its Insight possible: an alert is only as clear as the evidence stored behind it. v3.2 was almost all Methodology: once the checks ran daily, *what* they measured mattered more than how the page looked. v3.3 was mostly Usability, bringing the page up to the same standard as the new dashboards; v3.4 closed a gap one of them exposed.
+## 3. The iterations, area by area
 
-*Counting rule: only user-visible changes count (each row in a Change → Why table, plus each "found and fixed" item). Engineering notes and lessons learned are not counted. v1 is the initial build, shown as a baseline.*
+Each area has a short summary table. For the full story of an iteration, click the arrow beside it under the table.
 
 ---
 
-## Data Quality Dashboard
+<a name="area-dq"></a>
 
-Automated data quality checks on the contact center dataset: **[open the live dashboard](https://robbiegerber-nu.github.io/happenbankdemo/quality.html)**.
+### Data Quality Dashboard
 
-**Versions**: click the arrow on any version to open its details. To close it, click the arrow again, or use **&#9650; Back** at the bottom of the open section.
+**10 iterations · 62 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/quality.html)
+
+Automated checks that show whether the data can be trusted.
+
+| Version | What prompted it | What I changed | Changes |
+|---|---|---|:---:|
+| [**v2**](#v2) | v1 had no history, so it couldn't show the data improving | Health trend across runs, a "what changed" panel, and a scorecard you can click | 8 |
+| [**v2.1**](#v2-1) | Reviewers needed to see what an earlier run had found | Run picker and shareable links to any run | 5 |
+| [**v2.2**](#v2-2) | Read as a non-technical viewer, it was correct but assumed too much knowledge | Plain-language tooltips and worked examples; removed a redundant table | 6 |
+| [**v2.3**](#v2-3) | "Data Product Health" was jargon | Renamed Data Quality Dashboard everywhere | 1 |
+| [**v2.4**](#v2-4) | "Fail → Pass" said that something changed, but not what | Before-and-now detail for every changed check | 2 |
+| [**v3**](#v3) | "Can we trust it?" was answered; the follow-up questions weren't | Tabs for column profiles, daily volume with events, and rules | 8 |
+| [**v3.1**](#v3-1) | The checks needed to be shown working on live, daily data | Incidents, GitHub alerts and a daily load card | 8 |
+| [**v3.2**](#v3-2) | Five checks warned on every run about history already reviewed | Reviewed all 99 checks; a clean day now scores 100 | 10 |
+| [**v3.3**](#v3-3) | The page needed to match the new style guide | Shared header, links, downloads and table views | 10 |
+| [**v3.4**](#v3-4) | The Workforce dashboard exposed an error no check had caught | New check CON-018; clearer tooltips and phone filters | 4 |
+
+**The pattern:** early versions added capability, then v2.x made it understandable. v3 and v3.1 added capability again, v3.2 changed what the checks measured, and v3.3 and v3.4 brought the page up to the standard of the newer dashboards.
+
+<details>
+<summary><b>What kinds of changes were they?</b></summary>
+
+| Type | Changes | What it means |
+|---|:---:|---|
+| **Usability** | 15 | Makes something faster or easier to *do* or *find* |
+| **Clarity** | 13 | Makes something easier to *understand* |
+| **Methodology** | 12 | Changes how something is measured, calculated or recorded |
+| **Fixes & polish** | 12 | Corrects something broken or untidy |
+| **Insight** | 10 | Adds information or analysis the user couldn't get before |
+
+Each change is counted once, by its main reason. Only changes a user can see are counted.
+
+</details>
+
+#### Details
 
 <a name="v1"></a>
 
 <details>
-<summary title="Click the arrow to open or close this version's details"><b>v1 &middot; Can we trust this data?</b><br>Summary tiles, table &times; dimension scorecard, filterable check results<br><i>Types of change: Baseline (initial build)</i></summary>
+<summary><b>v1 &middot; Can we trust this data? (first version)</b></summary>
 
 **Goal:** a small first version answering one question. **Data:** run 1 (96.8, 2 failures).
 
@@ -79,14 +109,12 @@ Automated data quality checks on the contact center dataset: **[open the live da
 - Two small layout/copy bugs
 - Two real data defects, fixed in [Data Discovery](2a-Data-Discovery)
 
-<p align="right"><a href="#v1">&#9650; Back to v1 (click its arrow to collapse)</a></p>
-
 </details>
 
 <a name="v2"></a>
 
 <details>
-<summary title="Click the arrow to open or close this version's details"><b>v2 &middot; Is it getting better?</b><br>Health trend across runs, &quot;what changed&quot; panel, click-to-drill scorecard<br><i>Types of change: Insight 3 &middot; Usability 1 &middot; Fixes &amp; polish 4</i></summary>
+<summary><b>v2 &middot; Is it getting better?</b> &nbsp;(8 changes)</summary>
 
 **Goal:** prove the fixes worked. **Data:** runs 1–5 (latest 98.4).
 
@@ -108,14 +136,12 @@ Automated data quality checks on the contact center dataset: **[open the live da
 | **Tiny chart text on phones:** the chart shrank as a whole (11px text became about 5px); it now redraws at its real width | Fixes & polish |
 | **New-data edge cases:** a scorecard row with no table behind it read "— rows ·", and units read "1 columns"; both fixed | Fixes & polish |
 
-<p align="right"><a href="#v2">&#9650; Back to v2 (click its arrow to collapse)</a></p>
-
 </details>
 
 <a name="v2-1"></a>
 
 <details>
-<summary title="Click the arrow to open or close this version's details"><b>v2.1 &middot; Show me an earlier run</b><br>Run picker defaulting to the latest run, shareable <code>?run=</code> links<br><i>Types of change: Usability 2 &middot; Clarity 1 &middot; Methodology 2</i></summary>
+<summary><b>v2.1 &middot; Show me an earlier run</b> &nbsp;(5 changes)</summary>
 
 **Request:** open on the latest run, but let reviewers look back at any run, e.g. what run 1 flagged before the fixes.
 
@@ -131,14 +157,12 @@ Automated data quality checks on the contact center dataset: **[open the live da
 
 Switching runs meant every section had to redraw cleanly, so the script was restructured around one "current run" state with event handlers wired once. A request counter ignores slow responses if you switch quickly. Verified: default load, dropdown, chart click, Back/Forward, deep links, invalid `?run=99` (falls back to latest), phone in dark mode.
 
-<p align="right"><a href="#v2-1">&#9650; Back to v2.1 (click its arrow to collapse)</a></p>
-
 </details>
 
 <a name="v2-2"></a>
 
 <details>
-<summary title="Click the arrow to open or close this version's details"><b>v2.2 &middot; Explain it on the page</b><br>Plain-language tooltips everywhere a business user might get stuck; removed a redundant table<br><i>Types of change: Usability 2 &middot; Clarity 4</i></summary>
+<summary><b>v2.2 &middot; Explain it on the page</b> &nbsp;(6 changes)</summary>
 
 **Goal:** a business user should understand every number without asking anyone. Reviewing v2.1 *as a non-technical viewer* showed the dashboard was correct but assumed too much knowledge: terms like "Validity" and "Warn / fail above", and a score whose maths wasn't visible.
 
@@ -160,14 +184,12 @@ Switching runs meant every section had to redraw cleanly, so the script was rest
 - **Keep tooltips short.** The worked example first ran to about 700px tall; putting each check on one line roughly halved it.
 - Verified with mouse and keyboard, on desktop and phone, in light and dark mode, across all five runs.
 
-<p align="right"><a href="#v2-2">&#9650; Back to v2.2 (click its arrow to collapse)</a></p>
-
 </details>
 
 <a name="v2-3"></a>
 
 <details>
-<summary title="Click the arrow to open or close this version's details"><b>v2.3 &middot; Call it what it is</b><br>Renamed from &quot;Data Product Health&quot; to <b>Data Quality Dashboard</b> everywhere<br><i>Types of change: Clarity 1</i></summary>
+<summary><b>v2.3 &middot; Call it what it is</b> &nbsp;(1 change)</summary>
 
 | Change | Why | Type |
 |---|---|---|
@@ -175,14 +197,12 @@ Switching runs meant every section had to redraw cleanly, so the script was rest
 
 *Screenshots for v1–v2.2 show the old title.*
 
-<p align="right"><a href="#v2-3">&#9650; Back to v2.3 (click its arrow to collapse)</a></p>
-
 </details>
 
 <a name="v2-4"></a>
 
 <details>
-<summary title="Click the arrow to open or close this version's details"><b>v2.4 &middot; Show what actually changed</b><br>Before-and-now detail for every changed check: what was found, how many records or days, and what happened in the run<br><i>Types of change: Clarity 1 &middot; Methodology 1</i></summary>
+<summary><b>v2.4 &middot; Show what actually changed</b> &nbsp;(2 changes)</summary>
 
 **Goal:** "Fail → Pass, 1 column → 0 columns" told a business user *that* something changed, not *what*. Each change should explain itself.
 
@@ -193,13 +213,12 @@ Switching runs meant every section had to redraw cleanly, so the script was rest
 
 **Honest gap:** for two earlier findings the underlying records were later fixed or rebuilt, so their evidence is what the investigation found at the time, and the card says so. One of run 4's three flagged products was never recorded.
 
-<p align="right"><a href="#v2-4">&#9650; Back to v2.4 (click its arrow to collapse)</a></p>
-
 </details>
+
 <a name="v3"></a>
 
 <details>
-<summary title="Click the arrow to open or close this version's details"><b>v3 &middot; Look inside the data</b><br>Tabs for column profiles, a daily volume timeline with business events, and a rule catalogue with history<br><i>Types of change: Insight 3 &middot; Usability 2 &middot; Clarity 1 &middot; Methodology 1 &middot; Fixes &amp; polish 1</i></summary>
+<summary><b>v3 &middot; Look inside the data</b> &nbsp;(8 changes)</summary>
 
 **Goal:** the Overview answers "can we trust it?". v3 answers the follow-ups: *what's in each field, when did volume look odd and why, and what exactly does each check do?*
 
@@ -222,13 +241,12 @@ Switching runs meant every section had to redraw cleanly, so the script was rest
 - **Flags need a way out.** The one field flagged in the latest run (every site shares a timezone) is legitimate, so the flag's tooltip says when "same value everywhere" is fine.
 - Verified: every tab on runs 1–5, `?tab=` and `?run=` together, Back/Forward, arrow keys across tabs and along the chart, phone in dark mode, no console errors.
 
-<p align="right"><a href="#v3">&#9650; Back to v3 (click its arrow to collapse)</a></p>
-
 </details>
+
 <a name="v3-1"></a>
 
 <details>
-<summary title="Click the arrow to open or close this version's details"><b>v3.1 &middot; Catch it, alert it, prove it's fixed</b><br>15 daily loads with planted problems: every problem caught, alerted as a GitHub Issue and closed when a run confirmed the fix<br><i>Types of change: Insight 3 &middot; Methodology 2 &middot; Clarity 1 &middot; Fixes &amp; polish 2</i></summary>
+<summary><b>v3.1 &middot; Catch it, alert it, prove it's fixed</b> &nbsp;(8 changes)</summary>
 
 **Goal:** show the checks working on live, daily data, and make sure every problem can be explained afterwards: *what went wrong, which records, why, and how it was fixed.* How it works, with diagrams: [2b — Data Quality Pipeline](2b-Data-Quality-Pipeline).
 
@@ -253,14 +271,12 @@ Switching runs meant every section had to redraw cleanly, so the script was rest
 - **Profile performance matters at daily cadence.** Each run took 9 to 56 minutes until profiling got more sort memory for its session; then it took about 7.
 - **Group by cause, not by check.** One duplicated file failed 7 checks; dated evidence turns that into one incident and one alert.
 
-<p align="right"><a href="#v3-1">&#9650; Back to v3.1 (click its arrow to collapse)</a></p>
-
 </details>
 
 <a name="v3-2"></a>
 
 <details>
-<summary title="Click the arrow to open or close this version's details"><b>v3.2 &middot; Every warning means something new</b><br>Reviewed all 99 checks so a warning or failure always points at something that needs recording; a clean day now scores 100<br><i>Types of change: Methodology 5 &middot; Insight 1 &middot; Clarity 1 &middot; Fixes &amp; polish 3</i></summary>
+<summary><b>v3.2 &middot; Every warning means something new</b> &nbsp;(10 changes)</summary>
 
 **Goal:** after v3.1, five checks warned on every run about history that had already been reviewed, and a clean day scored 98.4. A warning that never goes away is one people learn to ignore. I reviewed every check against one standard: **Fail** = records are wrong or missing (incident and alert); **Warning** = unusual, needs a recorded decision; **Pass** = nothing new to record.
 
@@ -287,14 +303,12 @@ Switching runs meant every section had to redraw cleanly, so the script was rest
 - **Explanations need limits.** A holiday explains lower volume; it doesn't explain a day that lost 60% of its records or doubled.
 - **Rehearse rule changes on a copy.** The rehearsal found three issues and a slow query without touching the live data or raising a single real alert.
 
-<p align="right"><a href="#v3-2">&#9650; Back to v3.2 (click its arrow to collapse)</a></p>
-
 </details>
 
 <a name="v3-3"></a>
 
 <details>
-<summary title="Click the arrow to open or close this version's details"><b>v3.3 &middot; One look across every dashboard</b><br>Restyled to the dashboard style guide, with links, downloads and table views<br><i>Types of change: Usability 6 &middot; Clarity 2 &middot; Fixes &amp; polish 2</i></summary>
+<summary><b>v3.3 &middot; One look across every dashboard</b> &nbsp;(10 changes)</summary>
 
 **Goal:** match the [Dashboard Style Guide](Dashboard-Style-Guide) before building more dashboards.
 
@@ -311,14 +325,12 @@ Switching runs meant every section had to redraw cleanly, so the script was rest
 | Fixed the empty Incidents badge | Found while restyling | Fixes & polish |
 | Fixed the cut-off Fail count | Found while restyling | Fixes & polish |
 
-<p align="right"><a href="#v3-3">&#9650; Back to v3.3 (click its arrow to collapse)</a></p>
-
 </details>
 
 <a name="v3-4"></a>
 
-<details open>
-<summary title="Click the arrow to open or close this version's details"><b>v3.4 &middot; A check for what the checks missed</b><br>New check CON-018 and run #22: 101 of 101 checks pass, score 100<br><i>Types of change: Usability 2 &middot; Methodology 1 &middot; Clarity 1</i></summary>
+<details>
+<summary><b>v3.4 &middot; A check for what the checks missed</b> &nbsp;(4 changes)</summary>
 
 **Goal:** make sure the error found by the Workforce Management dashboard can't return unnoticed. Also fix what was left over from the restyle.
 
@@ -332,20 +344,32 @@ Switching runs meant every section had to redraw cleanly, so the script was rest
 **What I learned building v3.4**
 - **Using the data is a check too.** All 100 checks passed while single slots were off by up to 16.3 FTE, because the daily totals were right.
 
-<p align="right"><a href="#v3-4">&#9650; Back to v3.4 (click its arrow to collapse)</a></p>
-
 </details>
 
 ---
 
-## Landing page
+<a name="area-landing"></a>
 
-A home page that says what each dashboard is for and what it measures: **[open the landing page](https://robbiegerber-nu.github.io/happenbankdemo/)**. These changes aren't in the Data Quality Dashboard counts above.
+### Landing page
+
+**3 iterations · 7 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/)
+
+A home page that says what each dashboard is for and what it measures. I decided the setup could be easier to use: the main address opened the Data Quality Dashboard, and the others could only be found through the toolbar menus. I kept the toolbar and introduced this page.
+
+| Version | What prompted it | What I changed | Changes |
+|---|---|---|:---:|
+| [**Mockup review 1**](#landing-v1) | Users care most about the content, but the picture came first | Moved the text above the picture | 1 |
+| [**Mockup review 2**](#landing-v1) | One card was laid out differently from the rest, which was confusing | Made the Data Quality card match | 1 |
+| [**v2**](#landing-v2) | A link called "Phone service level" opened the whole dashboard, not just phone service level | Metric names became hover-over explanations | 5 |
+
+**The pattern:** two rounds on a mockup before publishing (v1), then one after using the published page.
+
+#### Details
 
 <a name="landing-v1"></a>
 
-<details open>
-<summary title="Click the arrow to open or close this version's details"><b>v1 &middot; Which dashboard do I need?</b><br>One page that introduces all eleven dashboards and the AI chat<br><i>Types of change: Usability 4 &middot; Clarity 3</i></summary>
+<details>
+<summary><b>v1 &middot; Which dashboard do I need? (first version, after two mockup reviews)</b></summary>
 
 **Goal:** I decided the setup could be easier to use. The main address opened the Data Quality Dashboard, and the only way to find the other dashboards was through the toolbar menus, which give names but not what each one covers. I kept the toolbar and introduced a landing page. I reviewed a working mockup and changed it twice before publishing.
 
@@ -364,14 +388,12 @@ A home page that says what each dashboard is for and what it measures: **[open t
 **Review found**
 - The metric names were links, and that was confusing. Someone who clicks a link called "Phone service level" expects to see only phone service level results. Instead, it opened the whole dashboard.
 
-<p align="right"><a href="#landing-v1">&#9650; Back to v1 (click its arrow to collapse)</a></p>
-
 </details>
 
 <a name="landing-v2"></a>
 
-<details open>
-<summary title="Click the arrow to open or close this version's details"><b>v2 &middot; Metric names explain, they don't navigate</b><br>Links to the dashboard became plain-English explanations<br><i>Types of change: Clarity 4 &middot; Usability 1</i></summary>
+<details>
+<summary><b>v2 &middot; Metric names explain, they don't navigate</b> &nbsp;(5 changes)</summary>
 
 **Goal:** make every click do what the user expects. A metric name now tells you what the metric means, and "Open dashboard" takes you there.
 
@@ -390,15 +412,33 @@ The explanations also work by keyboard and by tap, and Esc closes them. axe-core
 **What I learned building v2**
 - **A link's name is a promise.** The links worked, and each one selected the right metric. They were still confusing, because the page they opened showed more than the name said.
 
-<p align="right"><a href="#landing-v2">&#9650; Back to v2 (click its arrow to collapse)</a></p>
-
 </details>
 
 ---
 
-## Operational dashboards
+<a name="area-ops"></a>
 
-All ten are at v1, so they are baselines and aren't in the counts above. They share one header, disclaimer, KPI list and status rules ([style guide](Dashboard-Style-Guide)), calculate every ratio from totals, and refresh after each daily load that has no failed check.
+### Operational dashboards
+
+**2 iterations · 10 changes** · [See all ten](https://robbiegerber-nu.github.io/happenbankdemo/)
+
+Ten dashboards, all at their first version. They share one design, so each round below improved several of them at once.
+
+| Round | What prompted it | What I changed | Changes |
+|---|---|---|:---:|
+| [**While building the ten**](#ops-1) | Problems found along the way | Keyboard access, meaning that relied on color, and incorrect figures | 6 |
+| [**Accessibility check**](#axe) | An automated check of all 11 dashboards and the AI chat | Keyboard stops, spoken names and labels | 4 |
+
+**The pattern:** because the dashboards share one design, fixing a problem once could improve several of them.
+
+**Still open:** a screen-reader test on all eleven pages.
+
+#### Details
+
+<a name="ops-0"></a>
+
+<details>
+<summary><b>First versions &middot; what each dashboard started with</b></summary>
 
 | Dashboard | Question it answers | What v1 has |
 |---|---|---|
@@ -413,7 +453,12 @@ All ten are at v1, so they are baselines and aren't in the counts above. They sh
 | **[Customer & Persona Insights](https://robbiegerber-nu.github.io/happenbankdemo/personas.html)** | Who contacts us most, how, and who has the worst experience? | Eight measures by persona, segment, age band and digital enrollment, each group against the rest; gaps split into what they ask about and how it turned out; 13-month trends, channel mix, reasons and how often customers contact |
 | **[Self-Service & Channel Shift](https://robbiegerber-nu.github.io/happenbankdemo/selfservice.html)** | Are phone menus and digital channels absorbing demand? | Containment, requests that need no agent, channel share split into real moves and mix, menu tasks against calls for the same need, contacts before and after a menu session, phone reasons the menu doesn't cover |
 
-**Found and fixed along the way**
+</details>
+
+<a name="ops-1"></a>
+
+<details>
+<summary><b>While building the ten &middot; found and fixed along the way</b> &nbsp;(6 changes)</summary>
 
 | Found | Fix |
 |---|---|
@@ -424,7 +469,13 @@ All ten are at v1, so they are baselines and aren't in the counts above. They sh
 | Closed days with callbacks showed an invalid number | Handled in the workforce calculations |
 | Scheduled staff counted in the wrong 15 minutes | Corrected at the source and in the data ([R02](2a-Data-Discovery#user-content-r02)), then covered by CON-018 |
 
-<a id="axe"></a>
+</details>
+
+<a name="axe"></a>
+
+<details>
+<summary><b>Accessibility check &middot; November 2026</b> &nbsp;(4 changes)</summary>
+
 **Automated accessibility check (Nov 2026).** axe-core 4.14 was run on all 11 dashboards and the AI chat, in light and dark mode, at desktop and phone widths. It confirmed no contrast failures.
 
 | Found | Fix |
@@ -436,7 +487,26 @@ All ten are at v1, so they are baselines and aren't in the counts above. They sh
 
 Afterwards it reported no violations in the states tested, including with tables and Data Quality's tabs open. It left some text contrast undecided (gradients, charts); at desktop width that was measured separately and passed. Header menus, tooltips and the "i" explanations weren't all tested open.
 
-**Still open:** a screen-reader test on all eleven pages.
+</details>
+
+---
+
+<a name="area-chat"></a>
+
+### AI chat
+
+**2 iterations · 4 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/chat.html)
+
+Lets people ask questions in plain English. I iterated by testing it against 45 questions with known answers.
+
+| Round | What prompted it | What I changed | Changes |
+|---|---|---|:---:|
+| **After test run 1** | 40 of 45 passed: one incomplete figure, four wording problems | Combined figure first for two-channel KPIs; stricter rules on chance, small groups and what may be offered | 2 |
+| **After test run 2** | 43 of 45 passed: every figure right | No ranking of teams; KPIs explained only by their definition | 2 |
+
+**The pattern:** run 3 passed 45 of 45. The questions were also used to improve the chat, so that doesn't predict how it will do on new ones.
+
+**Details:** [how it was tested and what went wrong](3c-AI-Chat#how-it-was-tested)
 
 ---
 ← [3a — Dashboard Design & First Version](3a-Dashboard-Design) · [Home](Home) · **Next:** [3c — AI Chat in the Dashboard](3c-AI-Chat) →
