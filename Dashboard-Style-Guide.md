@@ -75,12 +75,12 @@ A banner at the top of every dashboard that cannot be dismissed, repeated in the
 
 #### Trend is shown by the arrow, not the status color
 
-**Decision:** status color means only *where the number is now against its target*. A KPI that is on target but getting worse stays green. Its direction is shown by a change arrow next to the value:
+**Decision:** status color means only *where the number is now against its target*. A KPI that is on target but slipping stays green. Its direction is shown by a change arrow next to the value:
 
 - The arrow points the way the number moved (up or down).
 - The arrow is colored by whether the move is **good or bad for that KPI**, not by its direction. AHT going up is bad; CSAT going up is good.
-  - Better: brand green (dark text shade)
-  - Worse: brand red-orange (dark text shade)
+  - Improved: brand green (dark text shade)
+  - Slipped: brand red-orange (dark text shade)
   - No meaningful change: grey, shown as a flat dash
 - The arrow always has a label with the change and the comparison period, e.g. "▼ 2.1 pts vs Oct".
 
@@ -298,7 +298,7 @@ Approved short forms (no others): **AHT** average handle time · **ASA** average
 | Process Stability Monitor | Last 6 months, weekly | Baseline defaults to the 6 months before that window, so weekly limits have at least 20 points. Daily is available, but Sundays (email and secure message only, few contacts) widen the daily limits of several KPIs |
 | Workforce Management | Last 30 days, daily, one agent group at a time (Phone first) | Average day by 15 minutes; compared with the 30 days before |
 | Agent & Team Coaching | Last full month | 6-month trend per agent; quality over 3 months |
-| Customer Experience | Last full month, compared with the month before | 13-month trend. Changes within chance (under 3 standard errors) are neutral, not better or worse |
+| Customer Experience | Last full month, compared with the month before | 13-month trend. Changes within chance (under 3 standard errors) are neutral, not improved or slipped |
 | Product Launch Impact | Most recent launch, 8 weeks before to week 12 after | Weeks are counted from launch day, not Sunday. Baseline is weeks −8 to −3, before the announcement. Data from November 2026 is left out, because its simulated days repeat October's |
 | Customer & Persona Insights | Last full quarter, compared with the quarter before | 13-month trend per group, all on one scale. Gender, income and language are left out on purpose |
 | Self-Service & Channel Shift | Last 13 months, monthly, ending with the last full month | Compared with the same month last year, because channel use is seasonal |
@@ -401,7 +401,7 @@ Approved chart types:
 | Horizontal bar, sorted | Comparing categories (queues, teams, reasons) |
 | Stacked / 100% stacked bar | Mix and composition |
 | Bullet chart | A value against its target and watch band |
-| Heatmap | Day × interval patterns. One hue (brand blue), stronger color is always worse (or busier, for volume); status colors are not used. The scale tops out at the 98th percentile |
+| Heatmap | Day × interval patterns. One hue (brand blue), stronger color is always less favorable (or busier, for volume); status colors are not used. The scale tops out at the 98th percentile |
 | Scatter / quadrant | Two KPIs per agent or team (e.g. AHT vs FCR) |
 | Control chart (p′ or XmR) | Process stability |
 | Waterfall | Explaining a change (mix vs rate) in the explorer |
@@ -514,7 +514,7 @@ All dark-mode status colors pass at 6 : 1 or better against the dark surface.
 ### Color is never the only signal
 
 - Status always has an icon and a word: ✓ On target · ! Watch · ✕ Off target.
-- Trend arrows always have a signed label and say better or worse ("▼ 2.1 pts vs Oct · worse").
+- Trend arrows always have a signed label, with the result first ("Slipped", then "▼ −2.1 pts vs Oct" below). Comparisons with a group say more or less favorable.
 - Series in line charts use direct labels at the line end, not only a color legend.
 - Out-of-limit control-chart points are diamonds; run-rule points are circles with a ring. The shape differs, not just the color.
 

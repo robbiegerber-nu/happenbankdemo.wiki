@@ -33,10 +33,10 @@
 |---|:---:|:---:|---|
 | [**Data Quality Dashboard**](#user-content-area-dq) | **10** | 62 | Making results easy to find and understand, then making every warning worth acting on |
 | [**Landing page**](#user-content-area-landing) | **3** | 7 | Putting content first, and making every click do what its name says |
-| [**Executive Scorecard**](#user-content-area-exec) | **1** | 8 | Comparing quarters as well as months |
-| [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **2** | 10 | Accessibility, and correct figures |
+| [**Executive Scorecard**](#user-content-area-exec) | **2** | 10 | Comparing quarters as well as months, and clearer change labels |
+| [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **3** | 14 | Accessibility, correct figures and clearer wording |
 | [**AI chat**](#user-content-area-chat) | **2** | 4 | More careful answers |
-| **Total** | **18** | **91** | |
+| **Total** | **20** | **97** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run.*
 
@@ -421,17 +421,32 @@ The explanations also work by keyboard and by tap, and Esc closes them. axe-core
 
 ### Executive Scorecard
 
-**1 iteration · 8 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/executive.html)
+**2 iterations · 10 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/executive.html)
 
 One page for leaders: 17 KPIs against target.
 
 | Version | What prompted it | What I changed | Changes |
 |---|---|---|:---:|
 | [**v1.1**](#user-content-exec-v1-1) | The scorecard could only show a month, so leaders couldn't compare one quarter with another | A Month or Quarter switch, quarter comparisons, and choices that name the period they mean | 8 |
+| [**v1.2**](#user-content-exec-v1-2) | "Better" and "worse" felt harsh, and wrapped awkwardly on the cards | "Improved" and "Slipped", shown first with the amount below | 2 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). It was also part of the rounds under [Operational dashboards](#user-content-area-ops).
 
 #### Details
+
+<a name="exec-v1-2"></a>
+
+<details>
+<summary><b>v1.2 &middot; Kinder, clearer change labels</b> &nbsp;(2 changes)</summary>
+
+**Request:** "better" and "worse" feel harsh. Choose gentler words and a better way to show them.
+
+| Change | Why | Type |
+|---|---|---|
+| **"Improved" and "Slipped"** replace "better" and "worse" | Says the same thing without sounding like a judgment. "Degraded" and "Declined" were considered: one sounds like a system outage, the other is confusing when a number goes up | Clarity |
+| **The result comes first, on its own line,** with the amount below it | The word no longer wraps onto a line by itself, and is easy to scan for | Usability |
+
+</details>
 
 <a name="exec-v1-1"></a>
 
@@ -471,14 +486,15 @@ The first version is described with the [other dashboards](#user-content-ops-0).
 
 ### Operational dashboards
 
-**2 iterations · 10 changes** · [See all ten](https://robbiegerber-nu.github.io/happenbankdemo/)
+**3 iterations · 14 changes** · [See all ten](https://robbiegerber-nu.github.io/happenbankdemo/)
 
-Ten dashboards. The [Executive Scorecard](#user-content-area-exec) has since had its own update; the rest are at their first version. They share one design, so each round below improved several of them at once.
+Ten dashboards. The [Executive Scorecard](#user-content-area-exec) has since had its own update; the rest have had only the shared rounds below. They share one design, so each round below improved several of them at once.
 
 | Round | What prompted it | What I changed | Changes |
 |---|---|---|:---:|
 | [**While building the ten**](#user-content-ops-1) | Problems found along the way | Keyboard access, meaning that relied on color, and incorrect figures | 6 |
 | [**Accessibility check**](#user-content-axe) | An automated check of all 11 dashboards and the AI chat | Keyboard stops, spoken names and labels | 4 |
+| [**Change labels**](#user-content-ops-labels) | "Better" and "worse" felt harsh | Gentler words, shown first | 4 |
 
 **The pattern:** because the dashboards share one design, fixing a problem once could improve several of them.
 
@@ -503,6 +519,20 @@ Ten dashboards. The [Executive Scorecard](#user-content-area-exec) has since had
 | **[Product Launch Impact](https://robbiegerber-nu.github.io/happenbankdemo/launch.html)** | What happens after a launch, and for how long? | 16 launches, weekly from 8 weeks before to week 12; volume against expected with seasons removed, handle time, resolution, satisfaction, repeats and service level; mix effects and overlapping launches shown; planned impact against what happened |
 | **[Customer & Persona Insights](https://robbiegerber-nu.github.io/happenbankdemo/personas.html)** | Who contacts us most, how, and who has the worst experience? | Eight measures by persona, segment, age band and digital enrollment, each group against the rest; gaps split into what they ask about and how it turned out; 13-month trends, channel mix, reasons and how often customers contact |
 | **[Self-Service & Channel Shift](https://robbiegerber-nu.github.io/happenbankdemo/selfservice.html)** | Are phone menus and digital channels absorbing demand? | Containment, requests that need no agent, channel share split into real moves and mix, menu tasks against calls for the same need, contacts before and after a menu session, phone reasons the menu doesn't cover |
+
+</details>
+
+<a name="ops-labels"></a>
+
+<details>
+<summary><b>Change labels &middot; gentler words, shown first</b> &nbsp;(4 changes)</summary>
+
+| Change | Why |
+|---|---|
+| "Improved" and "Slipped" replace "better" and "worse" for changes over time | Less harsh, same meaning |
+| The result comes first on cards and in tables, with the amount below it | The word no longer wraps by itself |
+| "More favorable" and "less favorable" for comparisons with a group, and in the heatmap note | A group comparison isn't a change over time, so "slipped" would be wrong |
+| The AI chat's tools say "improved" and "slipped", and Data Quality's "Got worse" is now "Slipped" | One set of words everywhere |
 
 </details>
 
