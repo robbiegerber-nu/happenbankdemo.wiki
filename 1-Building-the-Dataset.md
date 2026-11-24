@@ -93,10 +93,10 @@ These give the dashboard something real to find. Phase 2 will confirm them throu
 
 | Story | What the data shows |
 |---|---|
-| Summer 2025 staffing gap | Phone service level falls from ~83% to **34% in August 2025**, then recovers as new hires ramp up |
-| Mobile App Re-platform (Feb 2026) | Related contacts reach **~4× baseline**; CSAT falls from 83.6% to 74.1% |
-| Fee Schedule Change (Mar 2025) | Fee complaints jump; CSAT falls from 85.5% to 80.9%; checking account closures rise |
-| High-Yield Savings launch (Jan 2025) | Volume rises but CSAT *improves* (79.6% → 84.7%), a positive contrast |
+| Summer 2025 staffing gap | Phone service level falls from 78.3% in April 2025 to **40.6% in August 2025**, then recovers to 77.2% in November |
+| Mobile App Re-platform (Feb 2026) | Related contacts run **156% above expected** in the first four weeks, peaking at 193% above; CSAT for those reasons falls from 76.6% to 67.8% |
+| Fee Schedule Change (Mar 2025) | Fee complaints rise from 2,201 in February to 6,548 in March; CSAT for related contacts falls from 81.8% to 66.8%; checking account closures rise |
+| High-Yield Savings launch (Jan 2025) | Related contacts run 110% above expected, with no detectable change in CSAT (88.8% to 90.6%, within chance), a contrast with the other two |
 | Personas | Retirees have the longest calls but the highest CSAT (90%); Credit Builders have the lowest (74%) |
 | Online banking outage (Apr 2026) | A two-day spike in digital access contacts, a good test for annotations |
 
