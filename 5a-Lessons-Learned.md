@@ -26,6 +26,7 @@ What worked, what I'd do differently, what the project can't do yet, and what co
 | **Make a warning mean something new.** Five checks warned on every run until the rules were reviewed | [Iteration log, v3.2](3b-Iteration-Log#user-content-v3-2) |
 | **Rehearse on a copy.** Rule changes and daily loads were tested without touching live data or raising real alerts | [Pipeline](2b-Data-Quality-Pipeline) |
 | **Keep bad data off the dashboards.** After a failed load they keep their last good data and say so | [Pipeline](2b-Data-Quality-Pipeline) |
+| **Turn a fix into a rule.** If a problem could happen again, the fix becomes a rule or a check | [Iteration log](3b-Iteration-Log#user-content-rules) |
 | **Say what isn't known.** "Within chance", "too few" and "the data doesn't record this" are results too | [Dashboard design](3a-Dashboard-Design) |
 
 ## What I'd do differently

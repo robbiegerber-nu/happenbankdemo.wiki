@@ -2,7 +2,7 @@
 
 [Home](Home) › 3 — Dashboards › **3b — Iteration Log**
 
-**On this page:** [1. How I iterate](#user-content-how-i-iterate) · [2. What I've iterated on](#user-content-at-a-glance) · [3. The iterations, area by area](#user-content-areas): [Data Quality Dashboard](#user-content-area-dq) · [Landing page](#user-content-area-landing) · [Executive Scorecard](#user-content-area-exec) · [Operational dashboards](#user-content-area-ops) · [AI chat](#user-content-area-chat)
+**On this page:** [1. How I iterate](#user-content-how-i-iterate) · [2. What I've iterated on](#user-content-at-a-glance) · [3. Lessons that became rules](#user-content-rules) · [4. The iterations, area by area](#user-content-areas): [Data Quality Dashboard](#user-content-area-dq) · [Landing page](#user-content-area-landing) · [Executive Scorecard](#user-content-area-exec) · [Operational dashboards](#user-content-area-ops) · [AI chat](#user-content-area-chat)
 
 <a name="how-i-iterate"></a>
 
@@ -17,6 +17,7 @@
 | **3. Name the problem** | Write down what's missing, confusing or broken | It was correct, but terms like "Validity" assumed too much knowledge |
 | **4. Make the smallest fix** | Change only what solves that problem | Plain-language tooltips, and one redundant table removed (v2.2) |
 | **5. Check and log it** | Test it again, record what changed and why, and go round again | Tested with mouse and keyboard, on desktop and phone, in light and dark mode |
+| **6. Make it stick** | If it could happen again, turn the fix into a rule or a check | An error no check had caught became check CON-018 ([more examples](#user-content-rules)) |
 
 **Every version is held to the same principles**
 - **Every number has context:** a target, a status, or a comparison.
@@ -32,17 +33,34 @@
 | Area | Iterations | Changes | What most of the work was about |
 |---|:---:|:---:|---|
 | [**Data Quality Dashboard**](#user-content-area-dq) | **10** | 62 | Making results easy to find and understand, then making every warning worth acting on |
-| [**Landing page**](#user-content-area-landing) | **3** | 7 | Putting content first, and making every click do what its name says |
+| [**Landing page**](#user-content-area-landing) | **4** | 8 | Putting content first, making every click do what its name says, and keeping the pictures current |
 | [**Executive Scorecard**](#user-content-area-exec) | **2** | 10 | Comparing quarters as well as months, and clearer change labels |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **3** | 14 | Accessibility, correct figures and clearer wording |
 | [**AI chat**](#user-content-area-chat) | **2** | 4 | More careful answers |
-| **Total** | **20** | **97** | |
+| **Total** | **21** | **98** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run.*
 
+<a name="rules"></a>
+
+## 3. Lessons that became rules
+
+Some fixes solve one problem. The best ones also make it harder for the problem to come back.
+
+| What was caught | What caught it | What happens every time now |
+|---|---|---|
+| **The landing page pictures still showed "better" and "worse"** after the labels changed on the dashboards | I noticed on the landing page | Any change that affects a landing page picture also regenerates it; a script keeps the framing the same ([details](#user-content-landing-v2-1)) |
+| **Scheduled staff were counted in the wrong 15 minutes** while all 100 checks passed | Building the Workforce dashboard | Check CON-018 compares the summary with agent schedules ([v3.4](#user-content-v3-4)) |
+| **Five warnings appeared on every run** about history already reviewed | I asked why they were there every day | Every check follows one standard for what counts as a failure or a warning ([v3.2](#user-content-v3-2)) |
+| **Alert titles named a symptom, not the cause** | A dry run with alerts off | Problems are grouped by cause, and rule changes are rehearsed on a copy first ([v3.1](#user-content-v3-1), [v3.2](#user-content-v3-2)) |
+| **"No duplicate contact events" read like good news** when it was a warning | Building the v2.2 tooltips | Findings are worded as findings; the same rule was reused in v3 ([v2.2](#user-content-v2-2), [v3](#user-content-v3)) |
+| **Some meaning relied on color alone** | An accessibility review | Shapes, words or patterns always go with color ([details](#user-content-ops-1)) |
+
+**The pattern:** most were found by using the dashboards or asking a simple question. Automated checks now keep some of them from returning; others still depend on following the rule.
+
 <a name="areas"></a>
 
-## 3. The iterations, area by area
+## 4. The iterations, area by area
 
 Each area has a short summary table. For the full story of an iteration, click the arrow beside it under the table.
 
@@ -353,7 +371,7 @@ Switching runs meant every section had to redraw cleanly, so the script was rest
 
 ### Landing page
 
-**3 iterations · 7 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/)
+**4 iterations · 8 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/)
 
 A home page that says what each dashboard is for and what it measures. I decided the setup could be easier to use: the main address opened the Data Quality Dashboard, and the others could only be found through the toolbar menus. I kept the toolbar and introduced this page.
 
@@ -362,8 +380,9 @@ A home page that says what each dashboard is for and what it measures. I decided
 | [**Mockup review 1**](#user-content-landing-v1) | Users care most about the content, but the picture came first | Moved the text above the picture | 1 |
 | [**Mockup review 2**](#user-content-landing-v1) | One card was laid out differently from the rest, which was confusing | Made the Data Quality card match | 1 |
 | [**v2**](#user-content-landing-v2) | A link called "Phone service level" opened the whole dashboard, not just phone service level | Metric names became hover-over explanations | 5 |
+| [**v2.1**](#user-content-landing-v2-1) | Pictures still showed the old "better" and "worse" labels | Regenerated the six affected pictures, and made it a rule | 1 |
 
-**The pattern:** two rounds on a mockup before publishing (v1), then one after using the published page.
+**The pattern:** two rounds on a mockup before publishing (v1), then two after using the published page.
 
 #### Details
 
@@ -412,6 +431,24 @@ The explanations also work by keyboard and by tap, and Esc closes them. axe-core
 
 **What I learned building v2**
 - **A link's name is a promise.** The links worked, and each one selected the right metric. They were still confusing, because the page they opened showed more than the name said.
+
+</details>
+
+<a name="landing-v2-1"></a>
+
+<details>
+<summary><b>v2.1 &middot; Pictures that match the dashboards</b> &nbsp;(1 change)</summary>
+
+**Request:** the pictures still showed the old language after the [change labels](#user-content-ops-labels) were updated.
+
+| Change | Why | Type |
+|---|---|---|
+| **Six pictures regenerated** (Executive Scorecard, Service, Coaching, Drivers, Customer Experience and Launch) | The landing page should show what users will find when they open a dashboard | Fixes & polish |
+
+The other six showed no old labels, so they were left alone.
+
+**What I learned building v2.1**
+- **A picture is a copy, and copies go out of date.** A change to a dashboard isn't finished until its picture matches. That is now a [rule](#user-content-rules), and a script takes the pictures with the same framing.
 
 </details>
 
