@@ -2,7 +2,7 @@
 
 [Home](Home) › 3 — Dashboards › **3b — Iteration Log**
 
-**On this page:** [1. How I iterate](#user-content-how-i-iterate) · [2. What I've iterated on](#user-content-at-a-glance) · [3. Lessons that became rules](#user-content-rules) · [4. The iterations, area by area](#user-content-areas): [Data Quality Dashboard](#user-content-area-dq) · [Landing page](#user-content-area-landing) · [Executive Scorecard](#user-content-area-exec) · [Operational dashboards](#user-content-area-ops) · [AI chat](#user-content-area-chat)
+**On this page:** [1. How I iterate](#user-content-how-i-iterate) · [2. What I've iterated on](#user-content-at-a-glance) · [3. Lessons that became rules](#user-content-rules) · [4. The iterations, area by area](#user-content-areas): [Data Quality Dashboard](#user-content-area-dq) · [Landing page](#user-content-area-landing) · [Executive Scorecard](#user-content-area-exec) · [Self-Service & Channel Shift](#user-content-area-self) · [Operational dashboards](#user-content-area-ops) · [AI chat](#user-content-area-chat)
 
 <a name="how-i-iterate"></a>
 
@@ -34,10 +34,11 @@
 |---|:---:|:---:|---|
 | [**Data Quality Dashboard**](#user-content-area-dq) | **10** | 62 | Making results easy to find and understand, then making every warning worth acting on |
 | [**Landing page**](#user-content-area-landing) | **4** | 8 | Putting content first, making every click do what its name says, and keeping the pictures current |
-| [**Executive Scorecard**](#user-content-area-exec) | **2** | 10 | Comparing quarters as well as months, and clearer change labels |
-| [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **3** | 14 | Accessibility, correct figures and clearer wording |
+| [**Executive Scorecard**](#user-content-area-exec) | **4** | 13 | Comparing quarters as well as months, clearer change labels and fairer charts |
+| [**Self-Service & Channel Shift**](#user-content-area-self) | **2** | 6 | Showing how containment and the request mix fit together |
+| [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **5** | 28 | Accessibility, correct figures, clearer wording and honest axes |
 | [**AI chat**](#user-content-area-chat) | **2** | 4 | More careful answers |
-| **Total** | **21** | **98** | |
+| **Total** | **27** | **121** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run.*
 
@@ -49,6 +50,8 @@ Some fixes solve one problem. The best ones also make it harder for the problem 
 
 | What was caught | What caught it | What happens every time now |
 |---|---|---|
+| **A longer month looked like growth:** phone contacts "rose" 3.3% from September to October 2026, but fell 0.1% a day | A review against data visualization practices | Totals are drawn per day, and the change per day is shown ([details](#user-content-ops-viz)) |
+| **Cut-off axes made small changes look large** on line charts | I noticed on the containment chart | Every value axis starts at zero, set in one shared place; control charts are the exception ([details](#user-content-ops-zero)) |
 | **The landing page pictures still showed "better" and "worse"** after the labels changed on the dashboards | I noticed on the landing page | Any change that affects a landing page picture also regenerates it; a script keeps the framing the same ([details](#user-content-landing-v2-1)) |
 | **Scheduled staff were counted in the wrong 15 minutes** while all 100 checks passed | Building the Workforce dashboard | Check CON-018 compares the summary with agent schedules ([v3.4](#user-content-v3-4)) |
 | **Five warnings appeared on every run** about history already reviewed | I asked why they were there every day | Every check follows one standard for what counts as a failure or a warning ([v3.2](#user-content-v3-2)) |
@@ -458,7 +461,7 @@ The other six showed no old labels, so they were left alone.
 
 ### Executive Scorecard
 
-**2 iterations · 10 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/executive.html)
+**4 iterations · 13 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/executive.html)
 
 One page for leaders: 17 KPIs against target.
 
@@ -466,10 +469,41 @@ One page for leaders: 17 KPIs against target.
 |---|---|---|:---:|
 | [**v1.1**](#user-content-exec-v1-1) | The scorecard could only show a month, so leaders couldn't compare one quarter with another | A Month or Quarter switch, quarter comparisons, and choices that name the period they mean | 8 |
 | [**v1.2**](#user-content-exec-v1-2) | "Better" and "worse" felt harsh, and wrapped awkwardly on the cards | "Improved" and "Slipped", shown first with the amount below | 2 |
+| [**v1.3**](#user-content-exec-v1-3) | Cut-off axes can make a change look more dramatic than it is | The trend chart and the small trends on the tiles start at zero | 1 |
+| [**v1.4**](#user-content-exec-v1-4) | A review against data visualization practices | Contacts drawn per day, and a key to the events | 2 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). It was also part of the rounds under [Operational dashboards](#user-content-area-ops).
 
 #### Details
+
+<a name="exec-v1-4"></a>
+
+<details>
+<summary><b>v1.4 &middot; Contacts per day, and an event key</b> &nbsp;(2 changes)</summary>
+
+**Request:** fix the other data visualization practices that weren't being followed.
+
+| Change | Why | Type |
+|---|---|---|
+| **Contacts offered is drawn per day, and its card adds the change per day** | Months and quarters differ in length. October 2026's +4.3% is +0.9% a day | Methodology |
+| **A key under the trend lists the numbered events** | The numbers meant nothing without hovering | Clarity |
+
+Part of a [change to every dashboard](#user-content-ops-viz).
+
+</details>
+
+<a name="exec-v1-3"></a>
+
+<details>
+<summary><b>v1.3 &middot; Charts that start at zero</b> &nbsp;(1 change)</summary>
+
+**Request:** no chart on any dashboard should have a cut-off axis.
+
+| Change | Why | Type |
+|---|---|---|
+| **The trend chart and the tiles' small trends start at zero** | A cut-off axis makes a small change look large. Part of a [change to every dashboard](#user-content-ops-zero) | Methodology |
+
+</details>
 
 <a name="exec-v1-2"></a>
 
@@ -519,19 +553,78 @@ The first version is described with the [other dashboards](#user-content-ops-0).
 
 ---
 
+<a name="area-self"></a>
+
+### Self-Service & Channel Shift
+
+**2 iterations · 6 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/selfservice.html)
+
+Follows requests from phone calls to phone menus and digital channels.
+
+| Version | What prompted it | What I changed | Changes |
+|---|---|---|:---:|
+| [**v1.1**](#user-content-self-v1-1) | Containment rose while the request mix looked stable. Wouldn't the mix change too? | The change in each part of the mix, how containment reaches it, and what the data can't show | 4 |
+| [**v1.2**](#user-content-self-v1-2) | A review against data visualization practices | Phone contacts and hours avoided per day, and a key to the events | 2 |
+
+The first version is described with the [other dashboards](#user-content-ops-0). It was also part of the rounds under [Operational dashboards](#user-content-area-ops).
+
+#### Details
+
+<a name="self-v1-2"></a>
+
+<details>
+<summary><b>v1.2 &middot; Totals per day, and an event key</b> &nbsp;(2 changes)</summary>
+
+**Request:** fix the other data visualization practices that weren't being followed.
+
+| Change | Why | Type |
+|---|---|---|
+| **Phone contacts and hours avoided are drawn per day;** cards and the "What changed" note add the change per day when the months differ in length | Phone contacts "rose" 3.3% from September to October 2026 only because October is longer: they fell 0.1% a day | Methodology |
+| **A key under the trend lists the numbered events,** and the one-line legend is gone | The numbers meant nothing without hovering; the legend repeated the title | Clarity |
+
+Part of a [change to every dashboard](#user-content-ops-viz).
+
+</details>
+
+<a name="self-v1-1"></a>
+
+<details>
+<summary><b>v1.1 &middot; How containment and the request mix fit together</b> &nbsp;(4 changes)</summary>
+
+**Request:** the top chart says containment improved, but the mix below looks stable. Make it clear.
+
+**What I found:** both charts were right. Containment is a share of calls to the phone menu; the mix is a share of all requests. The mix had shifted, but stacked bars hid it.
+
+| Change | Why | Type |
+|---|---|---|
+| **"What changed" table** under the mix: each part's change in share and in requests | Only the bottom part of a stacked bar has a steady baseline, so changes in the others are hard to see | Insight |
+| **How containment reaches the mix:** the part from containment and the part from menu calls' share of requests | In Oct 2026, +4.3 points of containment was worth +2.4 here; menu calls becoming a smaller share of requests took back 1.1 | Clarity |
+| **Says what the data can't show** | Containment was simulated separately from other contacts, so it can't show that one reduced the other | Methodology |
+| **Years on the mix chart's months** | Two months had the same name | Clarity |
+
+The containment trend also starts at zero now, with [every other chart](#user-content-ops-zero).
+
+**Good to know:** the claim on the design page that "most demand moved rather than disappeared" went further than the data allows, and has been corrected.
+
+</details>
+
+---
+
 <a name="area-ops"></a>
 
 ### Operational dashboards
 
-**3 iterations · 14 changes** · [See all ten](https://robbiegerber-nu.github.io/happenbankdemo/)
+**5 iterations · 28 changes** · [See all ten](https://robbiegerber-nu.github.io/happenbankdemo/)
 
-Ten dashboards. The [Executive Scorecard](#user-content-area-exec) has since had its own update; the rest have had only the shared rounds below. They share one design, so each round below improved several of them at once.
+Ten dashboards. The [Executive Scorecard](#user-content-area-exec) and [Self-Service & Channel Shift](#user-content-area-self) have since had their own updates; the rest have had only the shared rounds below. They share one design, so each round below improved several of them at once.
 
 | Round | What prompted it | What I changed | Changes |
 |---|---|---|:---:|
 | [**While building the ten**](#user-content-ops-1) | Problems found along the way | Keyboard access, meaning that relied on color, and incorrect figures | 6 |
 | [**Accessibility check**](#user-content-axe) | An automated check of all 11 dashboards and the AI chat | Keyboard stops, spoken names and labels | 4 |
 | [**Change labels**](#user-content-ops-labels) | "Better" and "worse" felt harsh | Gentler words, shown first | 4 |
+| [**Axes that start at zero**](#user-content-ops-zero) | A cut-off axis can make a change look more dramatic than it is | Every value axis on all 11 dashboards, and a rule | 4 |
+| [**Data visualization review**](#user-content-ops-viz) | Which other good practices weren't being followed? | Ten problems: four that could mislead, five hard to read, one mismatch with the Style Guide | 10 |
 
 **The pattern:** because the dashboards share one design, fixing a problem once could improve several of them.
 
@@ -556,6 +649,52 @@ Ten dashboards. The [Executive Scorecard](#user-content-area-exec) has since had
 | **[Product Launch Impact](https://robbiegerber-nu.github.io/happenbankdemo/launch.html)** | What happens after a launch, and for how long? | 16 launches, weekly from 8 weeks before to week 12; volume against expected with seasons removed, handle time, resolution, satisfaction, repeats and service level; mix effects and overlapping launches shown; planned impact against what happened |
 | **[Customer & Persona Insights](https://robbiegerber-nu.github.io/happenbankdemo/personas.html)** | Who contacts us most, how, and who has the worst experience? | Eight measures by persona, segment, age band and digital enrollment, each group against the rest; gaps split into what they ask about and how it turned out; 13-month trends, channel mix, reasons and how often customers contact |
 | **[Self-Service & Channel Shift](https://robbiegerber-nu.github.io/happenbankdemo/selfservice.html)** | Are phone menus and digital channels absorbing demand? | Containment, requests that need no agent, channel share split into real moves and mix, menu tasks against calls for the same need, contacts before and after a menu session, phone reasons the menu doesn't cover |
+
+</details>
+
+<a name="ops-viz"></a>
+
+<details>
+<summary><b>Data visualization review &middot; every dashboard</b> &nbsp;(10 changes)</summary>
+
+**Request:** are any other data visualization best practices not being followed? Fix them. Control charts don't need to start at zero, because their range is the point.
+
+| Found | Fix |
+|---|---|
+| Monthly totals ignored the length of the month | Totals are drawn per day, with the change per day beside the total. The personas' contact rate says shorter months read a little lower |
+| Points beyond the scale were pinned to the edge with no mark | The scale now includes every point. Control charts and agent gaps mark the ones that can't fit |
+| Lines ran across closed days and months with too few contacts | Lines break there |
+| The driver explorer's four bar charts each had their own scale | One scale, and the same bar length for the same value. Control-chart panels keep their own scales, which the page already said |
+| Numbered events meant nothing without hovering | A key under each chart |
+| Time axes used steps like 3m 20s | Whole minutes or round seconds |
+| The customer experience answer mix hid its changes and repeated a month's name | A "What changed" table, and years on the axis |
+| Legends on charts with a single line | Removed. The Style Guide also asked for labels at line ends; it now allows a legend where they would overlap |
+| Long names were cut off in the driver explorer's bar charts | Room for the full name on larger screens |
+| Channel colors didn't match the Style Guide | The guide now matches the dashboards, whose stripes tell channels apart without color |
+
+**Control charts** went back to being scaled to their limits after one round at zero: the limits are what the reader compares with, and at zero the signals were squeezed together.
+
+**How it was checked:** the default view of all 11 dashboards and the measures selectable from their tiles or metric lists at desktop width, with no page errors or sideways scrolling. Selected views were also checked in dark mode and at phone width. Landing page pictures were retaken where they changed.
+
+</details>
+
+<a name="ops-zero"></a>
+
+<details>
+<summary><b>Axes that start at zero &middot; every dashboard</b> &nbsp;(4 changes)</summary>
+
+**Request:** the containment chart's axis was cut off. Make sure no chart does this, and make it a rule.
+
+| Change | Why |
+|---|---|
+| Every line chart, small multiple and tile trend starts at zero. Control charts did too at first, then [went back](#user-content-ops-viz) | A cut-off axis exaggerates change. Bars already started at zero |
+| The driver waterfall shows the change since the comparison month, starting at zero, with a labelled axis | Its scale started near the totals, so it had no zero |
+| The Data Quality health score runs from 0 to 100 | It started at 86 |
+| One shared axis function, and a Style Guide rule that replaces "line charts may use a tighter range" | A new chart has one right way to set its axis |
+
+**How it was checked:** the default view of all 11 dashboards and the measures selectable from their tiles or metric lists, at desktop and phone widths. Zero was on every labelled value axis (control charts included, at the time), with no page errors or sideways scrolling. Eight landing page pictures were retaken.
+
+**The trade-off:** small movements are harder to see, most of all on small multiples. Exact values stay in tooltips and tables.
 
 </details>
 

@@ -96,9 +96,11 @@ Data series use brand blue, purple, blue tints and greys. Each channel has the s
 |---|---|
 | Phone | Brand blue `#2626FF` |
 | Chat | Brand purple `#AD11E3` |
-| Email | Mid blue `#6A6AFF` |
-| Callback | Grey `#636363` |
-| Secure message | Dark grey `#333333` |
+| Email | Warm grey `--control` (`#8A8580`, dark mode `#7E7B78`) |
+| Callback | Brand-blue stripes |
+| Secure message | Brand-purple stripes |
+
+Stripes keep the five channels apart without relying on color alone.
 
 ### Business events on time charts
 
@@ -112,7 +114,7 @@ Data series use brand blue, purple, blue tints and greys. Each channel has the s
 - Events are neutral grey. They never use brand or status colors, so they don't compete with the data.
 - Lines and bands sit **behind** the data series.
 - Hovering an event shows its name, dates and a one-line description.
-- When labels would overlap, they collapse into a numbered marker, with the full text on hover.
+- Events are numbered markers on the chart. **A key under the chart lists each number, name and start date,** so it works in print and screenshots; hovering adds the description.
 - A legend toggle ("Show events") turns all events on or off.
 
 ### Control charts
@@ -409,8 +411,21 @@ Approved chart types:
 | Small multiples | The same chart repeated per category |
 | Table | Exact values and rankings |
 
-- Bars always start at zero. Line charts may use a tighter range, with the axis clearly labelled.
-- Waterfall totals are drawn as points, not bars, so the scale can start near the totals without a truncated bar. Raised is brand blue and lowered is purple **hatching**, because solid blue and purple look alike in red-green color blindness. Status colors are not used.
+- **Every value axis starts at zero,** except on control charts. This covers lines, bars, sparklines and small multiples. A cut-off axis makes a small change look large.
+  - **Control charts are the exception:** they are scaled to their limits, because the limits are what the reader compares with. This applies only to the Process Stability Monitor's charts.
+  - Measures that can go below zero (NPS, forecast error, staffing gap) extend below it, and zero stays on the axis.
+  - Charts of a gap or change put zero, meaning no difference, on the axis.
+  - Percentages stop at 100%, unless a value is higher.
+  - New charts use the shared `Site.zeroAxis`, so no page sets its own starting point. No chart is zoomed in to make a change easier to see: show the change as a number or in a table instead.
+  - Time axes and heatmap colors aren't value axes, so this doesn't apply to them.
+- Waterfall charts show the change since the comparison period, starting at zero. The two totals are drawn as points, with their values beside them. Raised is brand blue and lowered is purple **hatching**, because solid blue and purple look alike in red-green color blindness. Status colors are not used.
+- **Totals over months or quarters are drawn per day,** because periods differ in length. Cards still show the total, and add the change per day when the two periods have different lengths.
+- **Lines break where a period is missing, closed or too small to rate.** A gap is never joined as if it had been measured.
+- **Nothing is drawn at the chart edge without saying so.** The scale includes every point; where one can't fit (control charts, agent gaps), it gets its own mark and legend entry.
+- **Small charts shown side by side share one scale,** with the same width for the same value, or say on the page that they don't.
+- **Axis steps are round:** whole minutes or seconds for times.
+- **A stacked bar over time comes with a table of each part's change,** because only the bottom part has a steady baseline.
+- **Time axes name the year** on the first month and each January.
 - No dual y-axes. Use two aligned charts instead.
 
 ### Targets on charts
@@ -506,7 +521,7 @@ Below the minimum, a value:
 
 Two palette adjustments came out of the check, and are already applied above:
 
-- **Email** series is `#6A6AFF` (3.7 : 1 on cream). A 60% tint of brand blue was 3.0 : 1, too close to the minimum.
+- **Email** was first planned as mid blue `#6A6AFF`. The dashboards use warm grey instead, so it isn't mistaken for Phone.
 - **Dark-mode brand blue** is `#8080FF` (5.2 : 1 on the dark surface). The first proposal, `#6B6BFF`, was 4.1 : 1 and failed for text.
 
 All dark-mode status colors pass at 6 : 1 or better against the dark surface.
@@ -515,7 +530,7 @@ All dark-mode status colors pass at 6 : 1 or better against the dark surface.
 
 - Status always has an icon and a word: ✓ On target · ! Watch · ✕ Off target.
 - Trend arrows always have a signed label, with the result first ("Slipped", then "▼ −2.1 pts vs Oct" below). Comparisons with a group say more or less favorable.
-- Series in line charts use direct labels at the line end, not only a color legend.
+- Series in line charts differ by dash or weight as well as color. A legend is left out when a chart has one line and nothing else to explain. Lines that end close together use a legend, because end labels would overlap.
 - Out-of-limit control-chart points are diamonds; run-rule points are circles with a ring. The shape differs, not just the color.
 
 ### Color-vision testing
