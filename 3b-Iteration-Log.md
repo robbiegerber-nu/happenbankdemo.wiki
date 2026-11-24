@@ -35,10 +35,10 @@
 | [**Data Quality Dashboard**](#user-content-area-dq) | **10** | 62 | Making results easy to find and understand, then making every warning worth acting on |
 | [**Landing page**](#user-content-area-landing) | **4** | 8 | Putting content first, making every click do what its name says, and keeping the pictures current |
 | [**Executive Scorecard**](#user-content-area-exec) | **4** | 13 | Comparing quarters as well as months, clearer change labels and fairer charts |
-| [**Self-Service & Channel Shift**](#user-content-area-self) | **2** | 6 | Showing how containment and the request mix fit together |
-| [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **5** | 28 | Accessibility, correct figures, clearer wording and honest axes |
+| [**Self-Service & Channel Shift**](#user-content-area-self) | **3** | 10 | Showing how containment and the request mix fit together, and month clicks that can be undone |
+| [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **6** | 29 | Accessibility, correct figures, clearer wording and honest axes |
 | [**AI chat**](#user-content-area-chat) | **2** | 4 | More careful answers |
-| **Total** | **27** | **121** | |
+| **Total** | **29** | **126** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run.*
 
@@ -50,6 +50,7 @@ Some fixes solve one problem. The best ones also make it harder for the problem 
 
 | What was caught | What caught it | What happens every time now |
 |---|---|---|
+| **Clicking a month hid the later ones,** with no way back from the chart | I got stuck using it | Every click can be undone where it was made, and the later months stay in view ([details](#user-content-self-v1-3)) |
 | **A longer month looked like growth:** phone contacts "rose" 3.3% from September to October 2026, but fell 0.1% a day | A review against data visualization practices | Totals are drawn per day, and the change per day is shown ([details](#user-content-ops-viz)) |
 | **Cut-off axes made small changes look large** on line charts | I noticed on the containment chart | Every value axis starts at zero, set in one shared place; control charts are the exception ([details](#user-content-ops-zero)) |
 | **The landing page pictures still showed "better" and "worse"** after the labels changed on the dashboards | I noticed on the landing page | Any change that affects a landing page picture also regenerates it; a script keeps the framing the same ([details](#user-content-landing-v2-1)) |
@@ -557,7 +558,7 @@ Part of a [change to every dashboard](#user-content-ops-viz).
 
 ### Self-Service & Channel Shift
 
-**2 iterations · 6 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/selfservice.html)
+**3 iterations · 10 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/selfservice.html)
 
 Follows requests from phone calls to phone menus and digital channels.
 
@@ -565,10 +566,31 @@ Follows requests from phone calls to phone menus and digital channels.
 |---|---|---|:---:|
 | [**v1.1**](#user-content-self-v1-1) | Containment rose while the request mix looked stable. Wouldn't the mix change too? | The change in each part of the mix, how containment reaches it, and what the data can't show | 4 |
 | [**v1.2**](#user-content-self-v1-2) | A review against data visualization practices | Phone contacts and hours avoided per day, and a key to the events | 2 |
+| [**v1.3**](#user-content-self-v1-3) | I clicked the chart several times and couldn't get back | Month clicks that keep the chart in place and can be undone | 4 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). It was also part of the rounds under [Operational dashboards](#user-content-area-ops).
 
 #### Details
+
+<a name="self-v1-3"></a>
+
+<details>
+<summary><b>v1.3 &middot; Month clicks that can be undone</b> &nbsp;(4 changes)</summary>
+
+**Request:** explain what clicking in the chart does. I clicked several times and couldn't revert it.
+
+**What I found:** clicking a month moved the whole page to it, and redrew the chart to end there. The later months disappeared, so there was nothing to click to come back. Only Reset or the month list could.
+
+| Change | Why | Type |
+|---|---|---|
+| **The later months stay in view.** For a month older than the last 13, up to six later months stay | You can always click forward again | Usability |
+| **Clicking the month again, or the latest month, returns to the latest** | A click should be undone where it was made | Usability |
+| **A "Month: May 2026 ×" chip, and the month shaded on the trend** and bold on the mix chart | Shows that the page isn't on the latest month, and removes it in one click | Clarity |
+| **The chart says what a click does,** and how to undo it | "Select a month to show it" explained neither | Clarity |
+
+**How it was checked:** on all three dashboards that use this: clicking earlier and later months, clicking again, the chip, the latest month, the month list (including early 2024), Reset and the keyboard. The comparison still works when its month is outside the chart.
+
+</details>
 
 <a name="self-v1-2"></a>
 
@@ -614,7 +636,7 @@ The containment trend also starts at zero now, with [every other chart](#user-co
 
 ### Operational dashboards
 
-**5 iterations · 28 changes** · [See all ten](https://robbiegerber-nu.github.io/happenbankdemo/)
+**6 iterations · 29 changes** · [See all ten](https://robbiegerber-nu.github.io/happenbankdemo/)
 
 Ten dashboards. The [Executive Scorecard](#user-content-area-exec) and [Self-Service & Channel Shift](#user-content-area-self) have since had their own updates; the rest have had only the shared rounds below. They share one design, so each round below improved several of them at once.
 
@@ -625,6 +647,7 @@ Ten dashboards. The [Executive Scorecard](#user-content-area-exec) and [Self-Ser
 | [**Change labels**](#user-content-ops-labels) | "Better" and "worse" felt harsh | Gentler words, shown first | 4 |
 | [**Axes that start at zero**](#user-content-ops-zero) | A cut-off axis can make a change look more dramatic than it is | Every value axis on all 11 dashboards, and a rule | 4 |
 | [**Data visualization review**](#user-content-ops-viz) | Which other good practices weren't being followed? | Ten problems: four that could mislead, five hard to read, one mismatch with the Style Guide | 10 |
+| [**Month clicks**](#user-content-self-v1-3) | Clicking a month hid the later ones | The Self-Service fix, also made on Customer Experience and the Driver Explorer | 1 |
 
 **The pattern:** because the dashboards share one design, fixing a problem once could improve several of them.
 

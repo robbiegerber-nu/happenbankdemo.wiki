@@ -446,6 +446,7 @@ Approved chart types:
 - **Hover (tap on phones):** a tooltip with the exact value, the period, the counts behind a rate ("412 of 5,190 offered"), and the target and status where relevant.
 - **Click a bar, point, cell or legend item:** filters every chart on the dashboard to that value. A chip appears in the filter bar ("Channel: Chat ×").
   - Click the same element again, or remove the chip, to clear it.
+  - **Clicking a month** on a monthly trend shows that month on the whole page. The trend keeps its later months in view, the month is shaded, and a chip shows it. Clicking it again, removing the chip or clicking the latest month returns to the latest.
   - Ctrl/Cmd + click adds a second value to the same filter.
   - The clicked element stays fully colored and the others' marks fade to 30% (text turns muted instead, so it keeps its contrast), so the selection is visible on its own chart.
 - **Drill-down is only in the Performance Driver Explorer**, which adds it on top of click-to-filter through its own breadcrumb ("All channels › Phone › Fraud"). Other dashboards never change a chart's level on click.
