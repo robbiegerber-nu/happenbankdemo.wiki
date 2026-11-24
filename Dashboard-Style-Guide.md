@@ -423,6 +423,10 @@ Approved chart types:
 - **Lines break where a period is missing, closed or too small to rate.** A gap is never joined as if it had been measured.
 - **Nothing is drawn at the chart edge without saying so.** The scale includes every point; where one can't fit (control charts, agent gaps), it gets its own mark and legend entry.
 - **Small charts shown side by side share one scale,** with the same width for the same value, or say on the page that they don't.
+- **Lists of categories are sorted by their main count, largest first,** usually Contacts. The order holds whatever the filters, unless the reader picks another from "Sort by", and the line under the title says what it is. When only the first rows are shown, they are the largest.
+  - A list whose purpose is another order may keep it, if the page says so: worst first, largest contribution first, newest first, or by name. People and teams are never ranked on the Coaching page.
+  - A table that explains a stacked chart keeps the chart's order.
+  - **Offer "Sort by" where another order would lead to a different decision.** It lists only useful orders, each naming its direction ("AHT, shortest first"). The whole list is sorted before it is cut to the rows shown, rows with too few to rank come last, the line under the title and the download name the order, the link keeps it, and Reset returns to the default. Coaching doesn't offer it.
 - **Axis steps are round:** whole minutes or seconds for times.
 - **A stacked bar over time comes with a table of each part's change,** because only the bottom part has a steady baseline.
 - **Time axes name the year** on the first month and each January.

@@ -35,10 +35,10 @@
 | [**Data Quality Dashboard**](#user-content-area-dq) | **10** | 62 | Making results easy to find and understand, then making every warning worth acting on |
 | [**Landing page**](#user-content-area-landing) | **4** | 8 | Putting content first, making every click do what its name says, and keeping the pictures current |
 | [**Executive Scorecard**](#user-content-area-exec) | **4** | 13 | Comparing quarters as well as months, clearer change labels and fairer charts |
-| [**Self-Service & Channel Shift**](#user-content-area-self) | **4** | 12 | Showing how containment and the request mix fit together, and month clicks that behave as expected |
+| [**Self-Service & Channel Shift**](#user-content-area-self) | **6** | 14 | Showing how containment and the request mix fit together, month clicks that behave as expected, and lists sorted the way the reader needs |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **7** | 30 | Accessibility, correct figures, clearer wording and honest axes |
 | [**AI chat**](#user-content-area-chat) | **2** | 4 | More careful answers |
-| **Total** | **31** | **129** | |
+| **Total** | **33** | **131** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run.*
 
@@ -50,6 +50,7 @@ Some fixes solve one problem. The best ones also make it harder for the problem 
 
 | What was caught | What caught it | What happens every time now |
 |---|---|---|
+| **A list looked unsorted** because it was ordered by a column far to the right | I noticed on the channel shift list | Lists are sorted by their main count, largest first, and say so ([details](#user-content-self-v1-5)) |
 | **Clicking a month hid the later ones,** with no way back from the chart | I got stuck using it | Every click can be undone where it was made, and the later months stay in view ([details](#user-content-self-v1-3)) |
 | **A longer month looked like growth:** phone contacts "rose" 3.3% from September to October 2026, but fell 0.1% a day | A review against data visualization practices | Totals are drawn per day, and the change per day is shown ([details](#user-content-ops-viz)) |
 | **Cut-off axes made small changes look large** on line charts | I noticed on the containment chart | Every value axis starts at zero, set in one shared place; control charts are the exception ([details](#user-content-ops-zero)) |
@@ -558,7 +559,7 @@ Part of a [change to every dashboard](#user-content-ops-viz).
 
 ### Self-Service & Channel Shift
 
-**4 iterations · 12 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/selfservice.html)
+**6 iterations · 14 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/selfservice.html)
 
 Follows requests from phone calls to phone menus and digital channels.
 
@@ -568,10 +569,52 @@ Follows requests from phone calls to phone menus and digital channels.
 | [**v1.2**](#user-content-self-v1-2) | A review against data visualization practices | Phone contacts and hours avoided per day, and a key to the events | 2 |
 | [**v1.3**](#user-content-self-v1-3) | I clicked the chart several times and couldn't get back | Month clicks that keep the chart in place and can be undone | 4 |
 | [**v1.4**](#user-content-self-v1-4) | A clicked month stayed when I moved to another card | A clicked month is temporary; one from the list stays | 2 |
+| [**v1.5**](#user-content-self-v1-5) | The channel shift list wasn't in order of contacts | Every list of categories is sorted by its count, largest first | 1 |
+| [**v1.6**](#user-content-self-v1-6) | Could readers choose the order? | "Sort by" on three tables, where another order answers another question | 1 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). It was also part of the rounds under [Operational dashboards](#user-content-area-ops).
 
 #### Details
+
+<a name="self-v1-6"></a>
+
+<details>
+<summary><b>v1.6 &middot; Choose how a table is sorted</b> &nbsp;(1 change)</summary>
+
+**Request:** keep contacts as the default, but let people sort by other columns where there's a business reason.
+
+| Change | Why | Type |
+|---|---|---|
+| **"Sort by" on three tables** | Each order answers a different question, and the 12 rows shown are the top 12 for that order | Insight |
+
+| Table | Default | Other orders | Question they answer |
+|---|---|---|---|
+| Where share moved | Contacts | Change; effect of the move | Where did behavior change most? |
+| Menu tasks | Finished in the menu | Phone contacts for the same need; lowest menu share; contacted within 7 days | Where could calls still be avoided? |
+| Phone reasons with no menu task | Phone contacts | Agent hours; shortest AHT; highest FCR | Which reason is the best menu candidate? |
+
+**How it was decided:** the main tables on all 11 dashboards were reviewed. Twelve have a business reason for another order; these three come first. Coaching is left out, so nobody is ranked.
+
+**How it was checked:** every order with every channel, persona, "By" and comparison choice, in two months: 1,368 checks of the rows shown, none out of order. Shared links and Reset were checked too.
+
+</details>
+
+<a name="self-v1-5"></a>
+
+<details>
+<summary><b>v1.5 &middot; Lists sorted by count</b> &nbsp;(1 change)</summary>
+
+**Request:** always sort the channel shift list by Contacts, largest first, even when filters change. Make it a rule.
+
+| Change | Why | Type |
+|---|---|---|
+| **The channel shift list is sorted by Contacts, largest first.** So are the channel and persona lists, which had a fixed order. Each says "most contacts first" | It was sorted by "Effect of the move", a column far to the right, so it looked unsorted | Usability |
+
+**The trade-off:** the channel shift list shows 12 reasons, now the 12 with the most contacts rather than the 12 that moved most. A small reason with a large move may only be in the download, which has every reason.
+
+**How it was checked:** every channel, persona and "By" choice with both comparisons, in three months. Every list was in order.
+
+</details>
 
 <a name="self-v1-4"></a>
 
