@@ -34,7 +34,7 @@
   - [Product Launch Impact](https://robbiegerber-nu.github.io/happenbankdemo/launch.html)
   - [Self-Service & Channel Shift](https://robbiegerber-nu.github.io/happenbankdemo/selfservice.html)
 - **Data**
-  - [Data Quality Dashboard](https://robbiegerber-nu.github.io/happenbankdemo/)
+  - [Data Quality Dashboard](https://robbiegerber-nu.github.io/happenbankdemo/quality.html)
 
 **Data Dictionary**
 - [Overview & data model](Data-Dictionary)

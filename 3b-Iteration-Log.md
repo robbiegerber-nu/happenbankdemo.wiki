@@ -53,7 +53,7 @@ Insight          ██████████       10
 
 ## Data Quality Dashboard
 
-Automated data quality checks on the contact center dataset: **[open the live dashboard](https://robbiegerber-nu.github.io/happenbankdemo/)**.
+Automated data quality checks on the contact center dataset: **[open the live dashboard](https://robbiegerber-nu.github.io/happenbankdemo/quality.html)**.
 
 **Versions**: click the arrow on any version to open its details. To close it, click the arrow again, or use **&#9650; Back** at the bottom of the open section.
 

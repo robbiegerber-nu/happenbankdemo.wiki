@@ -49,7 +49,7 @@ Each number is a phase, and each letter is a page within it.
 |  | [Customer & Persona Insights](https://robbiegerber-nu.github.io/happenbankdemo/personas.html) | Who contacts us most, how, and who has the worst experience |
 |  | [Product Launch Impact](https://robbiegerber-nu.github.io/happenbankdemo/launch.html) | What happens after a launch, and for how long |
 |  | [Self-Service & Channel Shift](https://robbiegerber-nu.github.io/happenbankdemo/selfservice.html) | Are phone menus and digital channels absorbing demand |
-| **Data** | [Data Quality Dashboard](https://robbiegerber-nu.github.io/happenbankdemo/) | Automated data quality checks on the dataset |
+| **Data** | [Data Quality Dashboard](https://robbiegerber-nu.github.io/happenbankdemo/quality.html) | Automated data quality checks on the dataset |
 
 ## Reference
 
