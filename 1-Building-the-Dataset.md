@@ -1,5 +1,9 @@
 # 1a — Building the Dataset
 
+[Home](Home) › 1 — Data › **1a — Building the Dataset**
+
+**On this page:** [Why synthetic data?](#why-synthetic-data) · [The prompt (summary)](#the-prompt-summary) · [Design decisions](#design-decisions) · [What's in the database](#whats-in-the-database) · [How the data is generated](#how-the-data-is-generated) · [Calibration: checking the AI's work](#calibration-checking-the-ais-work) · [Validation](#validation) · [Stories built into the data](#stories-built-into-the-data) · [How to rebuild it](#how-to-rebuild-it) · [What I'd do differently](#what-id-do-differently)
+
 **Goal:** a realistic contact center database that can answer every question on the [Goals](0-Goals-and-Business-Questions) page, big enough to feel real, with stories in it worth finding.
 
 ## Why synthetic data?
@@ -111,4 +115,4 @@ Requires PostgreSQL 18 on `localhost`. It takes about 75 minutes and drops and r
 - **Build a small sample first** (one month) to check the shape of the data in minutes before generating 34 months.
 
 ---
-← [0a — Goals & Business Questions](0-Goals-and-Business-Questions) · **Next:** [2a — Data Discovery](2-Data-Discovery) →
+← [0a — Goals & Business Questions](0-Goals-and-Business-Questions) · [Home](Home) · **Next:** [2a — Data Discovery](2-Data-Discovery) →

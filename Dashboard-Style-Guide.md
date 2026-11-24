@@ -1,5 +1,9 @@
 # Dashboard Style Guide
 
+[Home](Home) › Reference › **Dashboard Style Guide**
+
+**On this page:** [Brand identity](#brand-identity) · [Disclaimer (required on every dashboard)](#disclaimer-required-on-every-dashboard) · [Color story](#color-story) · [Language and tone](#language-and-tone) · [Numbers and formatting](#numbers-and-formatting) · [Layout and navigation](#layout-and-navigation) · [Charts and interaction](#charts-and-interaction) · [Accessibility](#accessibility)
+
 The rules every Happen Bank Contact Center dashboard follows, so the suite looks and reads as one product.
 
 > **Status:** complete (first version, Nov 2026). Every rule below was a deliberate decision; change a rule here first, then in the dashboards.

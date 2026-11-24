@@ -1,5 +1,9 @@
 # 2a — Data Discovery
 
+[Home](Home) › 2 — Data quality › **2a — Data Discovery**
+
+**On this page:** [Approach: wide to narrow, then automate](#approach-wide-to-narrow-then-automate) · [What profiling showed](#what-profiling-showed) · [Findings and fixes, run by run](#findings-and-fixes-run-by-run) · [Where it stands now](#where-it-stands-now) · [How to run it](#how-to-run-it) · [Lessons learned](#lessons-learned)
+
 **Goal:** understand every table, and decide whether the data can be trusted, *before* building any business dashboard. A dashboard built on bad data is worse than no dashboard.
 
 > **Live result:** the [Data Quality Dashboard](https://robbiegerber-nu.github.io/happenbankdemo/) shows the outcome of every discovery run.
@@ -146,4 +150,4 @@ Every run is kept. The dashboard data is refreshed automatically: the latest run
 - **Make scripts safe to re-run on their own**, and never clear a table before the work that rebuilds it can succeed.
 
 ---
-← [1a — Building the Dataset](1-Building-the-Dataset) · **Next:** [2b — Data Quality Pipeline](2b-Data-Quality-Pipeline) →
+← [1a — Building the Dataset](1-Building-the-Dataset) · [Home](Home) · **Next:** [2b — Data Quality Pipeline](2b-Data-Quality-Pipeline) →

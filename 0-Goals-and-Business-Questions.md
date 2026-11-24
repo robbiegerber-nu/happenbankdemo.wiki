@@ -1,5 +1,9 @@
 # 0a — Goals & Business Questions
 
+[Home](Home) › 0 — Plan › **0a — Goals & Business Questions**
+
+**On this page:** [Audiences](#audiences) · [The business questions](#the-business-questions) · [KPIs and targets](#kpis-and-targets) · [What "good" looks like for the dashboard](#what-good-looks-like-for-the-dashboard)
+
 Before touching any data, I wrote down **who** the dashboard is for and **what questions** it has to answer. Every table, chart and filter later in the project traces back to this page. If a chart doesn't help answer one of these questions, it doesn't belong on the dashboard.
 
 ## Audiences
@@ -61,4 +65,4 @@ Before touching any data, I wrote down **who** the dashboard is for and **what q
 - **Lets users ask their own questions** through a built-in AI assistant when a chart doesn't answer them ([3c — AI Chat](3c-AI-Chat)).
 
 ---
-**Next:** [1a — Building the Dataset](1-Building-the-Dataset) →
+[Home](Home) · **Next:** [1a — Building the Dataset](1-Building-the-Dataset) →

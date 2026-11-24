@@ -1,5 +1,9 @@
 # 3c — AI Chat in the Dashboard
 
+[Home](Home) › 3 — Dashboards › **3c — AI Chat in the Dashboard**
+
+**On this page:** [Two ways to use it](#two-ways-to-use-it) · [How an answer is made](#how-an-answer-is-made) · [Decisions](#decisions) · [When it can't answer](#when-it-cant-answer) · [Checking the AI's numbers](#checking-the-ais-numbers) · [Privacy, safety and cost](#privacy-safety-and-cost) · [How it was tested](#how-it-was-tested) · [What went wrong](#what-went-wrong) · [What it can't do](#what-it-cant-do) · [The code](#the-code)
+
 [Ask the data](https://robbiegerber-nu.github.io/happenbankdemo/chat.html) lets people type a question and get a short answer, with a link to the dashboard behind each figure. This page covers what it does, how it's kept honest and safe, how it was tested, and what it can't do.
 
 > **All data is simulated.** The chat answers questions about a demonstration dataset. It is not affiliated with or endorsed by Happen Bank.
@@ -158,4 +162,4 @@ The last run cost about 47 cents. The "Check the figures" warning never appeared
 | Questions and tests | [`chat/tests`](https://github.com/robbiegerber-nu/happenbankdemo/tree/main/chat/tests) |
 
 ---
-← [3b — Iteration Log](3b-Iteration-Log) · **Next:** [4a — AI-Assisted Development](4-AI-Assisted-Development) →
+← [3b — Iteration Log](3b-Iteration-Log) · [Home](Home) · **Next:** [4a — AI-Assisted Development](4-AI-Assisted-Development) →

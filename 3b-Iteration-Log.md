@@ -1,5 +1,9 @@
 # 3b — Iteration Log
 
+[Home](Home) › 3 — Dashboards › **3b — Iteration Log**
+
+**On this page:** [How I iterate](#how-i-iterate) · [Iterations by type (Data Quality Dashboard)](#iterations-by-type-data-quality-dashboard) · [Data Quality Dashboard](#data-quality-dashboard) · [Operational dashboards](#operational-dashboards)
+
 This page records how each dashboard evolves, version by version, and why: the [Data Quality Dashboard](#data-quality-dashboard) first, then the [operational dashboards](#operational-dashboards).
 
 ## How I iterate
@@ -377,4 +381,4 @@ Afterwards it reported no violations in the states tested, including with tables
 **Still open:** a screen-reader test on all eleven pages.
 
 ---
-← [3a — Dashboard Design & First Version](3a-Dashboard-Design) · **Next:** [3c — AI Chat in the Dashboard](3c-AI-Chat) →
+← [3a — Dashboard Design & First Version](3a-Dashboard-Design) · [Home](Home) · **Next:** [3c — AI Chat in the Dashboard](3c-AI-Chat) →

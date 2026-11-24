@@ -1,5 +1,9 @@
 # 3a — Dashboard Design & First Version
 
+[Home](Home) › 3 — Dashboards › **3a — Dashboard Design & First Version**
+
+**On this page:** [The suite](#the-suite) · [Agreeing the rules first](#agreeing-the-rules-first) · [From database to page](#from-database-to-page) · [Making comparisons fair](#making-comparisons-fair) · [Checked before publishing](#checked-before-publishing) · [What the dashboards answered](#what-the-dashboards-answered) · [Known limits](#known-limits)
+
 How the dashboards were planned, designed and built: who each one is for, how the rules were agreed, how numbers get from PostgreSQL to a web page, and how they are kept fair. The rules themselves are in the [Dashboard Style Guide](Dashboard-Style-Guide); what changed version by version is in the [Iteration Log](3b-Iteration-Log).
 
 > **All data is simulated.** Every dashboard says so in a banner that can't be dismissed. The pages take their colors from happen.com, but use a text wordmark and no logo, and are not affiliated with or endorsed by Happen Bank.
@@ -104,4 +108,4 @@ Some things the building process itself found:
 - Shrinkage has no dashboard target: the usual 30–35% planning guide doesn't fit this data.
 
 ---
-← [2b — Data Quality Pipeline](2b-Data-Quality-Pipeline) · **Next:** [3b — Iteration Log](3b-Iteration-Log) →
+← [2b — Data Quality Pipeline](2b-Data-Quality-Pipeline) · [Home](Home) · **Next:** [3b — Iteration Log](3b-Iteration-Log) →

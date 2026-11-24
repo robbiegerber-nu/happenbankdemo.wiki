@@ -8,6 +8,16 @@ This wiki documents, step by step, how I built a contact center analytics projec
 
 Contact center leaders need to see, in one place, whether customers are being served on time. They also need to see *why* performance moves: staffing gaps, product launches, seasonality, or the needs of different customer groups. I generated 34 months of realistic contact center data in PostgreSQL (5.9 million contacts plus agents, schedules, surveys, complaints, customers and product launches). I explored it to find the stories it tells, and built a suite of dashboards on GitHub Pages that answers the key business questions. When the charts don't show what someone needs, they can ask an AI chat that answers from the dashboards' own calculations.
 
+## Where to start
+
+| If you want to… | Go to |
+|---|---|
+| See the finished dashboards | [Live dashboards](#live-dashboards), starting with the [Executive Scorecard](https://robbiegerber-nu.github.io/happenbankdemo/executive.html) |
+| Follow the project from the start | [0a — Goals & Business Questions](0-Goals-and-Business-Questions), then **Next** at the bottom of each page |
+| See how AI was used, and checked | [4a — AI-Assisted Development](4-AI-Assisted-Development) and [3c — AI Chat in the Dashboard](3c-AI-Chat) |
+| Know whether the data can be trusted | [2a — Data Discovery](2-Data-Discovery) and [2b — Data Quality Pipeline](2b-Data-Quality-Pipeline) |
+| Look up a table, column or KPI | [Data Dictionary](Data-Dictionary) or [KPI Definitions](Data-Dictionary-KPI-Definitions) |
+
 ## Project phases
 
 Each number is a phase, and each letter is a page within it.
@@ -24,22 +34,28 @@ Each number is a phase, and each letter is a page within it.
 | **4 — How I worked** | [4a — AI-Assisted Development](4-AI-Assisted-Development) | How I prompted, reviewed and verified AI output, and what it got wrong | ✅ Done |
 | **5 — Wrap-up** | [5a — Lessons Learned & Next Steps](5-Lessons-Learned) | What worked, what I'd do differently and what comes next | ✅ Done |
 
-## Quick links
+## Live dashboards
 
-- **[Executive Scorecard](https://robbiegerber-nu.github.io/happenbankdemo/executive.html):** 17 KPIs against target, for leaders
-- **[Service & Access Operations](https://robbiegerber-nu.github.io/happenbankdemo/service.html):** service level, waits, abandons, forecast and staffing by 15 minutes
-- **[Workforce Management](https://robbiegerber-nu.github.io/happenbankdemo/workforce.html):** adherence, shrinkage, occupancy and staffing
-- **[Agent & Team Coaching](https://robbiegerber-nu.github.io/happenbankdemo/coaching.html):** fair comparisons for coaching, agent by agent
-- **[Performance Driver Explorer](https://robbiegerber-nu.github.io/happenbankdemo/drivers.html):** what changed and what drove it, with drill-down
-- **[Process Stability Monitor](https://robbiegerber-nu.github.io/happenbankdemo/stability.html):** control charts for 17 KPIs
-- **[Customer Experience](https://robbiegerber-nu.github.io/happenbankdemo/cx.html):** satisfaction, effort, repeat contacts and complaints, and what drives them
-- **[Product Launch Impact](https://robbiegerber-nu.github.io/happenbankdemo/launch.html):** what happens after a launch, and for how long
-- **[Customer & Persona Insights](https://robbiegerber-nu.github.io/happenbankdemo/personas.html):** who contacts us most, how, and who has the worst experience
-- **[Self-Service & Channel Shift](https://robbiegerber-nu.github.io/happenbankdemo/selfservice.html):** are phone menus and digital channels absorbing demand
-- **[Data Quality Dashboard](https://robbiegerber-nu.github.io/happenbankdemo/):** automated data quality checks on the dataset
-- **[Ask the Data](https://robbiegerber-nu.github.io/happenbankdemo/chat.html):** ask a question in plain English; prepared questions for everyone, open questions with an access code
+| Group | Dashboard | What it shows |
+|---|---|---|
+| **Overview** | [Executive Scorecard](https://robbiegerber-nu.github.io/happenbankdemo/executive.html) | 17 KPIs against target, for leaders |
+|  | [Ask the Data (AI chat)](https://robbiegerber-nu.github.io/happenbankdemo/chat.html) | Ask a question in plain English; prepared questions for everyone, open questions with an access code |
+| **Operations** | [Service & Access Operations](https://robbiegerber-nu.github.io/happenbankdemo/service.html) | Service level, waits, abandons, forecast and staffing by 15 minutes |
+|  | [Workforce Management](https://robbiegerber-nu.github.io/happenbankdemo/workforce.html) | Adherence, shrinkage, occupancy and staffing |
+|  | [Agent & Team Coaching](https://robbiegerber-nu.github.io/happenbankdemo/coaching.html) | Fair comparisons for coaching, agent by agent |
+| **Analysis** | [Performance Driver Explorer](https://robbiegerber-nu.github.io/happenbankdemo/drivers.html) | What changed and what drove it, with drill-down |
+|  | [Process Stability Monitor](https://robbiegerber-nu.github.io/happenbankdemo/stability.html) | Control charts for 17 KPIs |
+| **Customers** | [Customer Experience](https://robbiegerber-nu.github.io/happenbankdemo/cx.html) | Satisfaction, effort, repeat contacts and complaints, and what drives them |
+|  | [Customer & Persona Insights](https://robbiegerber-nu.github.io/happenbankdemo/personas.html) | Who contacts us most, how, and who has the worst experience |
+|  | [Product Launch Impact](https://robbiegerber-nu.github.io/happenbankdemo/launch.html) | What happens after a launch, and for how long |
+|  | [Self-Service & Channel Shift](https://robbiegerber-nu.github.io/happenbankdemo/selfservice.html) | Are phone menus and digital channels absorbing demand |
+| **Data** | [Data Quality Dashboard](https://robbiegerber-nu.github.io/happenbankdemo/) | Automated data quality checks on the dataset |
+
+## Reference
+
+- **[Data Dictionary](Data-Dictionary):** data model, ER diagram, every table and column, KPI formulas, dashboard views
+- **[Dashboard Style Guide](Dashboard-Style-Guide):** the design rules every dashboard follows
 - **Repository:** [robbiegerber-nu/happenbankdemo](https://github.com/robbiegerber-nu/happenbankdemo)
-- **[Data Dictionary](Data-Dictionary)**: data model, ER diagram, every table and column, KPI formulas, dashboard views
 - **Generation scripts:** [`sql/`](https://github.com/robbiegerber-nu/happenbankdemo/tree/main/sql)
 
 ## Tools

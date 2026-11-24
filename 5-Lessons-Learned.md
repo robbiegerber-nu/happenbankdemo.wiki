@@ -1,5 +1,9 @@
 # 5a — Lessons Learned & Next Steps
 
+[Home](Home) › 5 — Wrap-up › **5a — Lessons Learned & Next Steps**
+
+**On this page:** [Where it ended up](#where-it-ended-up) · [What worked](#what-worked) · [What I'd do differently](#what-id-do-differently) · [What it can't do yet](#what-it-cant-do-yet) · [What could come next](#what-could-come-next)
+
 What worked, what I'd do differently, what the project can't do yet, and what could come next. Each lesson points to where it came from.
 
 ## Where it ended up

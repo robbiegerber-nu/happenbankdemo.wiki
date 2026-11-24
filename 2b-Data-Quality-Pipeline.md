@@ -1,5 +1,9 @@
 # 2b — Data Quality Pipeline
 
+[Home](Home) › 2 — Data quality › **2b — Data Quality Pipeline**
+
+**On this page:** [The questions every run must be able to answer](#the-questions-every-run-must-be-able-to-answer) · [Workflow](#workflow) · [How to run it](#how-to-run-it) · [Entity relationship diagram: the `discovery` schema](#entity-relationship-diagram-the-discovery-schema) · [Day by day: what happened](#day-by-day-what-happened) · [Since the daily loads](#since-the-daily-loads)
+
 How a day of data arrives, gets checked, and how every problem is **explained, tracked and closed**, so anyone can answer *"what went wrong, which records, why, and how was it fixed?"* without asking the data team.
 
 > **Status:** built and run for 15 daily loads, 1–15 November 2026 (**v3.1**). Each day's feed had a chance to go wrong; the [results](#day-by-day-what-happened) show every problem being caught, alerted and fixed. Tables and columns marked *v3.1* were added for daily loads.
@@ -354,4 +358,4 @@ A correction folder's manifest carries the explanation in the sender's own words
 The data behind both runs is the same 15 November end date.
 
 ---
-← [2a — Data Discovery](2-Data-Discovery) · **Next:** [3a — Dashboard Design & First Version](3a-Dashboard-Design) →
+← [2a — Data Discovery](2-Data-Discovery) · [Home](Home) · **Next:** [3a — Dashboard Design & First Version](3a-Dashboard-Design) →
