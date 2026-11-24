@@ -36,7 +36,7 @@ What worked, what I'd do differently, what the project can't do yet, and what co
 
 ## What it can't do yet
 
-- **Accessibility isn't fully tested.** An automated checker and a screen-reader test are still to be run on all 11 dashboards. The chat page's prepared questions have been checked with a screen reader; its access-code form and live answers have not.
+- **Accessibility isn't fully tested.** An automated checker and a screen-reader test are still to be run on all 11 dashboards. The chat page has been checked with one screen reader (Narrator), but not with a standard automated checker.
 - **Nothing runs on a schedule.** Daily loads are started by hand and published after review, on purpose for a demo.
 - **November 2026 is a replay** of October, so anything that should fade over time can't be read from it.
 - **Some detail isn't in the data:** where in the phone menu a customer gave up, and earlier teams, personas and enrollment.

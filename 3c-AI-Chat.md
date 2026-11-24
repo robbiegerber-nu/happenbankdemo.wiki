@@ -126,6 +126,7 @@ The last run cost about 47 cents. The "Check the figures" warning never appeared
 | Live server with the real AI | 5 questions, all right |
 | Accessibility: contrast, names, keyboard, small screens, zoom | Passed after fixes, with checks written for this page, not a standard tool |
 | Screen reader (Narrator), prepared questions | All five steps worked |
+| Screen reader (Narrator), code form and one live answer, on the published page | Worked |
 
 ## What went wrong
 
@@ -143,7 +144,6 @@ The last run cost about 47 cents. The "Check the figures" warning never appeared
 - **It only answers what the tools cover.** It can't run new analysis on the raw data.
 - **It can still word something badly.** Follow the source link before relying on an answer.
 - **The figures are worked out in the visitor's browser.** Someone with a code could alter what they see, but only in their own conversation.
-- **The code form and live answers** haven't been tested with a screen reader yet.
 
 **Next:** a searchable copy of the data in the browser, for questions the dashboards don't cover. Its answers would be labelled "Exploratory", and it would hold no agent names or IDs.
 
