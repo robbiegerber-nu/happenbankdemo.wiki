@@ -142,7 +142,7 @@ The last run cost about 47 cents. The "Check the figures" warning never appeared
 | A repeated figure was labelled "No figures used" | The label and source now carry over |
 | The answer area started hidden, so a screen reader could miss the first answer | It's always present |
 | On small or zoomed screens the question box covered the focused item | Space is kept clear, and on short screens the box scrolls with the page |
-| **A test answer disagreed with this wiki.** The chat said 40.6% for August 2025; [page 1](1-Building-the-Dataset) said 34% | The chat was right. Page 1 held a figure from an early build, and checking it led to corrections on two pages |
+| **A test answer disagreed with this wiki.** The chat said 40.6% for August 2025; [page 1](1a-Building-the-Dataset) said 34% | The chat was right. Page 1 held a figure from an early build, and checking it led to corrections on two pages |
 
 ## What it can't do
 
@@ -162,4 +162,4 @@ The last run cost about 47 cents. The "Check the figures" warning never appeared
 | Questions and tests | [`chat/tests`](https://github.com/robbiegerber-nu/happenbankdemo/tree/main/chat/tests) |
 
 ---
-← [3b — Iteration Log](3b-Iteration-Log) · [Home](Home) · **Next:** [4a — AI-Assisted Development](4-AI-Assisted-Development) →
+← [3b — Iteration Log](3b-Iteration-Log) · [Home](Home) · **Next:** [4a — AI-Assisted Development](4a-AI-Assisted-Development) →

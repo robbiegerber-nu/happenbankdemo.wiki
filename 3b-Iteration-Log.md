@@ -77,7 +77,7 @@ Automated data quality checks on the contact center dataset: **[open the live da
 - No view of what changed between runs
 - The scorecard and the check list weren't connected
 - Two small layout/copy bugs
-- Two real data defects, fixed in [Data Discovery](2-Data-Discovery)
+- Two real data defects, fixed in [Data Discovery](2a-Data-Discovery)
 
 <p align="right"><a href="#v1">&#9650; Back to v1 (click its arrow to collapse)</a></p>
 
@@ -324,7 +324,7 @@ Switching runs meant every section had to redraw cleanly, so the script was rest
 
 | Change | Why | Type |
 |---|---|---|
-| **New check CON-018:** scheduled staff in the 15-minute summary must match agent schedules within 0.1 FTE | Scheduled staff were counted in the wrong 15 minutes and no check compared the two ([what happened](2-Data-Discovery#user-content-r02)) | Methodology |
+| **New check CON-018:** scheduled staff in the 15-minute summary must match agent schedules within 0.1 FTE | Scheduled staff were counted in the wrong 15 minutes and no check compared the two ([what happened](2a-Data-Discovery#user-content-r02)) | Methodology |
 | **Tooltips stay open** while the pointer is over them, and hold still on the same item | They vanished before they could be read or copied; WCAG 2.2 AA requires this | Usability |
 | **"Filters (n)" button on phones** (also on the Executive Scorecard) | Matches the other dashboards and leaves more room for the data | Usability |
 | **One name and date range for the summer 2025 staffing gap** (Jun 8 – Sep 20) | The timeline called it "Summer staffing crunch", Jun 1 – Aug 31, so it looked like two events | Clarity |
@@ -364,7 +364,7 @@ All ten are at v1, so they are baselines and aren't in the counts above. They sh
 | The font turned "(1)" into a circled digit | Ligatures turned off |
 | Complaint rates skipped days with no complaints | Zero-complaint days are now counted |
 | Closed days with callbacks showed an invalid number | Handled in the workforce calculations |
-| Scheduled staff counted in the wrong 15 minutes | Corrected at the source and in the data ([R02](2-Data-Discovery#user-content-r02)), then covered by CON-018 |
+| Scheduled staff counted in the wrong 15 minutes | Corrected at the source and in the data ([R02](2a-Data-Discovery#user-content-r02)), then covered by CON-018 |
 
 <a id="axe"></a>
 **Automated accessibility check (Nov 2026).** axe-core 4.14 was run on all 11 dashboards and the AI chat, in light and dark mode, at desktop and phone widths. It confirmed no contrast failures.

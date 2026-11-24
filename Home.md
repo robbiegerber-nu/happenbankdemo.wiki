@@ -13,9 +13,9 @@ Contact center leaders need to see, in one place, whether customers are being se
 | If you want to… | Go to |
 |---|---|
 | See the finished dashboards | [Live dashboards](#live-dashboards), starting with the [Executive Scorecard](https://robbiegerber-nu.github.io/happenbankdemo/executive.html) |
-| Follow the project from the start | [0a — Goals & Business Questions](0-Goals-and-Business-Questions), then **Next** at the bottom of each page |
-| See how AI was used, and checked | [4a — AI-Assisted Development](4-AI-Assisted-Development) and [3c — AI Chat in the Dashboard](3c-AI-Chat) |
-| Know whether the data can be trusted | [2a — Data Discovery](2-Data-Discovery) and [2b — Data Quality Pipeline](2b-Data-Quality-Pipeline) |
+| Follow the project from the start | [0a — Goals & Business Questions](0a-Goals-and-Business-Questions), then **Next** at the bottom of each page |
+| See how AI was used, and checked | [4a — AI-Assisted Development](4a-AI-Assisted-Development) and [3c — AI Chat in the Dashboard](3c-AI-Chat) |
+| Know whether the data can be trusted | [2a — Data Discovery](2a-Data-Discovery) and [2b — Data Quality Pipeline](2b-Data-Quality-Pipeline) |
 | Look up a table, column or KPI | [Data Dictionary](Data-Dictionary) or [KPI Definitions](Data-Dictionary-KPI-Definitions) |
 
 ## Project phases
@@ -24,15 +24,15 @@ Each number is a phase, and each letter is a page within it.
 
 | Phase | Page | What it covers | Status |
 |---|---|---|---|
-| **0 — Plan** | [0a — Goals & Business Questions](0-Goals-and-Business-Questions) | Who the dashboard is for, the questions it must answer, KPIs and targets | ✅ Done |
-| **1 — Data** | [1a — Building the Dataset](1-Building-the-Dataset) | Designing and generating the database, calibrating it, validating it | ✅ Done |
-| **2 — Data quality** | [2a — Data Discovery](2-Data-Discovery) | Profiling every column, 101 data quality rules, findings, root causes and fixes | ✅ Done |
+| **0 — Plan** | [0a — Goals & Business Questions](0a-Goals-and-Business-Questions) | Who the dashboard is for, the questions it must answer, KPIs and targets | ✅ Done |
+| **1 — Data** | [1a — Building the Dataset](1a-Building-the-Dataset) | Designing and generating the database, calibrating it, validating it | ✅ Done |
+| **2 — Data quality** | [2a — Data Discovery](2a-Data-Discovery) | Profiling every column, 101 data quality rules, findings, root causes and fixes | ✅ Done |
 |  | [2b — Data Quality Pipeline](2b-Data-Quality-Pipeline) | How daily data is loaded and checked, how problems are tracked and alerted, workflow and ER diagrams, and 15 days of results | ✅ Done |
 | **3 — Dashboards** | [3a — Dashboard Design & First Version](3a-Dashboard-Design) | Who each dashboard is for, design rules, exporting data for the web, fair comparisons ([style guide](Dashboard-Style-Guide)) | ✅ Done |
 |  | [3b — Iteration Log](3b-Iteration-Log) | How each dashboard version was refined, with before/after screenshots | 🔄 Ongoing (Data Quality Dashboard v1 → v3.4, ten operational dashboards at v1) |
 |  | [3c — AI Chat in the Dashboard](3c-AI-Chat) | Letting users ask questions in plain English, safely: decisions, limits, tests and what it can't do | ✅ Done |
-| **4 — How I worked** | [4a — AI-Assisted Development](4-AI-Assisted-Development) | How I prompted, reviewed and verified AI output, and what it got wrong | ✅ Done |
-| **5 — Wrap-up** | [5a — Lessons Learned & Next Steps](5-Lessons-Learned) | What worked, what I'd do differently and what comes next | ✅ Done |
+| **4 — How I worked** | [4a — AI-Assisted Development](4a-AI-Assisted-Development) | How I prompted, reviewed and verified AI output, and what it got wrong | ✅ Done |
+| **5 — Wrap-up** | [5a — Lessons Learned & Next Steps](5a-Lessons-Learned) | What worked, what I'd do differently and what comes next | ✅ Done |
 
 ## Live dashboards
 

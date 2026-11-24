@@ -20,7 +20,7 @@ What worked, what I'd do differently, what the project can't do yet, and what co
 
 | Lesson | Where it came from |
 |---|---|
-| **Write the questions before the data.** Every dashboard traces back to one | [Goals & business questions](0-Goals-and-Business-Questions) |
+| **Write the questions before the data.** Every dashboard traces back to one | [Goals & business questions](0a-Goals-and-Business-Questions) |
 | **Agree the design rules once.** Later dashboards reused the header, formats, status rules and KPI list instead of deciding them again | [Style guide](Dashboard-Style-Guide) |
 | **Store totals, work out ratios last.** Any mix of filters gives the right answer | [Dashboard design](3a-Dashboard-Design) |
 | **Make a warning mean something new.** Five checks warned on every run until the rules were reviewed | [Iteration log, v3.2](3b-Iteration-Log#user-content-v3-2) |
@@ -32,7 +32,7 @@ What worked, what I'd do differently, what the project can't do yet, and what co
 
 1. **Set realistic ranges before generating data.** Adherence, NPS and service level had to be recalibrated after the first build.
 2. **Build one month first.** A small sample shows the shape of the data in minutes, not hours.
-3. **Check summary tables against their source from the start.** The [scheduled staff error](2-Data-Discovery#user-content-r02) sat in a summary table while every check passed, because nothing compared it with the schedules.
+3. **Check summary tables against their source from the start.** The [scheduled staff error](2a-Data-Discovery#user-content-r02) sat in a summary table while every check passed, because nothing compared it with the schedules.
 4. **Define shared events once.** The summer 2025 staffing gap was defined in two places, with two names and two sets of dates.
 5. **Write the style guide before the first dashboard.** Data Quality came first and had to be restyled.
 6. **Test accessibility with real tools early.** Keyboard, contrast and color-blindness checks were done; an automated checker was left until after the build, and found four kinds of problem. A screen-reader test of the dashboards is still to come.
@@ -58,4 +58,4 @@ What worked, what I'd do differently, what the project can't do yet, and what co
 | **User testing** | Watch people in each audience try to answer their own question |
 
 ---
-← [4a — AI-Assisted Development](4-AI-Assisted-Development) · [Home](Home)
+← [4a — AI-Assisted Development](4a-AI-Assisted-Development) · [Home](Home)

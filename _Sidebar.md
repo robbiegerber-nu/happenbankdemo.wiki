@@ -2,20 +2,20 @@
 
 **Project phases**
 - **0 — Plan**
-  - [0a — Goals & Business Questions](0-Goals-and-Business-Questions)
+  - [0a — Goals & Business Questions](0a-Goals-and-Business-Questions)
 - **1 — Data**
-  - [1a — Building the Dataset](1-Building-the-Dataset)
+  - [1a — Building the Dataset](1a-Building-the-Dataset)
 - **2 — Data quality**
-  - [2a — Data Discovery](2-Data-Discovery)
+  - [2a — Data Discovery](2a-Data-Discovery)
   - [2b — Data Quality Pipeline](2b-Data-Quality-Pipeline)
 - **3 — Dashboards**
   - [3a — Dashboard Design & First Version](3a-Dashboard-Design)
   - [3b — Iteration Log](3b-Iteration-Log)
   - [3c — AI Chat in the Dashboard](3c-AI-Chat)
 - **4 — How I worked**
-  - [4a — AI-Assisted Development](4-AI-Assisted-Development)
+  - [4a — AI-Assisted Development](4a-AI-Assisted-Development)
 - **5 — Wrap-up**
-  - [5a — Lessons Learned & Next Steps](5-Lessons-Learned)
+  - [5a — Lessons Learned & Next Steps](5a-Lessons-Learned)
 
 **Live dashboards** *(simulated data)*
 - **Overview**

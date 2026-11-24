@@ -353,9 +353,9 @@ A correction folder's manifest carries the explanation in the sender's own words
 | Run | Score | Checks | What changed |
 |---|---|---|---|
 | #21 | 100 | 100 of 100 passed | Re-check with the refined rules |
-| #22 | 100 | 101 of 101 passed | Re-check after scheduled staff were corrected ([R02](2-Data-Discovery#user-content-r02)), with new check CON-018 comparing the 15-minute summary with agent schedules |
+| #22 | 100 | 101 of 101 passed | Re-check after scheduled staff were corrected ([R02](2a-Data-Discovery#user-content-r02)), with new check CON-018 comparing the 15-minute summary with agent schedules |
 
 The data behind both runs is the same 15 November end date.
 
 ---
-← [2a — Data Discovery](2-Data-Discovery) · [Home](Home) · **Next:** [3a — Dashboard Design & First Version](3a-Dashboard-Design) →
+← [2a — Data Discovery](2a-Data-Discovery) · [Home](Home) · **Next:** [3a — Dashboard Design & First Version](3a-Dashboard-Design) →

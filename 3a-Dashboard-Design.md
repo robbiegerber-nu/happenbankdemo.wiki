@@ -10,7 +10,7 @@ How the dashboards were planned, designed and built: who each one is for, how th
 
 ## The suite
 
-One page can't serve everyone: a leader needs one answer in ten seconds, an analyst needs to keep asking. So each dashboard does one job for one audience, and answers questions written down [before any data was touched](0-Goals-and-Business-Questions).
+One page can't serve everyone: a leader needs one answer in ten seconds, an analyst needs to keep asking. So each dashboard does one job for one audience, and answers questions written down [before any data was touched](0a-Goals-and-Business-Questions).
 
 | Dashboard | Main audience | Question it answers | Business question |
 |---|---|---|---|
@@ -84,7 +84,7 @@ Most dashboard mistakes are unfair comparisons, not wrong sums. These methods ar
 Each dashboard went through similar checks, done by the AI assistant: a sample of its numbers against direct queries or another dashboard, its filters and measures, empty or partial periods where they apply, phone width, dark mode, keyboard use and the browser's error log. Each was then reported to me with its findings, its checks and what hadn't been tested, and nothing was published until I approved it.
 
 Some things the building process itself found:
-- **A data error no check had caught.** Workforce Management takes staffing from schedules to the minute, which showed that scheduled staff were counted in the wrong 15 minutes ([the fix](2-Data-Discovery#user-content-r02)). All 100 checks had passed; there's now a check for it.
+- **A data error no check had caught.** Workforce Management takes staffing from schedules to the minute, which showed that scheduled staff were counted in the wrong 15 minutes ([the fix](2a-Data-Discovery#user-content-r02)). All 100 checks had passed; there's now a check for it.
 - **Two names for one event.** Data Quality and the other dashboards dated the summer 2025 staffing gap differently. It's now one event.
 - **Simulated days that repeat.** November 2026 replays October, launch contacts included, so Product Launch Impact leaves it out.
 

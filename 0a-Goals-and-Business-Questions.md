@@ -65,4 +65,4 @@ Before touching any data, I wrote down **who** the dashboard is for and **what q
 - **Lets users ask their own questions** through a built-in AI assistant when a chart doesn't answer them ([3c — AI Chat](3c-AI-Chat)).
 
 ---
-[Home](Home) · **Next:** [1a — Building the Dataset](1-Building-the-Dataset) →
+[Home](Home) · **Next:** [1a — Building the Dataset](1a-Building-the-Dataset) →

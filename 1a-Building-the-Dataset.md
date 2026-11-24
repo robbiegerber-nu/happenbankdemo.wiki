@@ -4,7 +4,7 @@
 
 **On this page:** [Why synthetic data?](#why-synthetic-data) · [The prompt (summary)](#the-prompt-summary) · [Design decisions](#design-decisions) · [What's in the database](#whats-in-the-database) · [How the data is generated](#how-the-data-is-generated) · [Calibration: checking the AI's work](#calibration-checking-the-ais-work) · [Validation](#validation) · [Stories built into the data](#stories-built-into-the-data) · [How to rebuild it](#how-to-rebuild-it) · [What I'd do differently](#what-id-do-differently)
 
-**Goal:** a realistic contact center database that can answer every question on the [Goals](0-Goals-and-Business-Questions) page, big enough to feel real, with stories in it worth finding.
+**Goal:** a realistic contact center database that can answer every question on the [Goals](0a-Goals-and-Business-Questions) page, big enough to feel real, with stories in it worth finding.
 
 ## Why synthetic data?
 I looked for public datasets first. Public contact center datasets are small (a few thousand calls), and none link contacts to **customer demographics**, **personas** and **product launches**. Generating the data myself solved that. It also let me build in known patterns (a staffing crunch, launch spikes, persona differences), so I could check that the dashboard surfaces them, the same way you'd test a system against known answers.
@@ -44,7 +44,7 @@ I used Claude (an AI assistant) running on my own computer with access to my loc
 | survey_response | 468,488 | | complaint | 271,190 |
 | customer | 400,000 | | agent_daily | 123,533 |
 
-*Counts reflect the fixes made in [2a — Data Discovery](2-Data-Discovery): 6,047 out-of-hours contacts removed, product holdings regenerated.*
+*Counts reflect the fixes made in [2a — Data Discovery](2a-Data-Discovery): 6,047 out-of-hours contacts removed, product holdings regenerated.*
 
 Full schema, every column and KPI formulas: **[Data Dictionary](Data-Dictionary)**.
 
@@ -93,7 +93,7 @@ The first build ran without errors, but **running without errors is not the same
 - All 43 foreign keys are in place.
 
 ## Stories built into the data
-These give the dashboard something real to find. [2a — Data Discovery](2-Data-Discovery) confirms them through exploration.
+These give the dashboard something real to find. [2a — Data Discovery](2a-Data-Discovery) confirms them through exploration.
 
 | Story | What the data shows |
 |---|---|
@@ -115,4 +115,4 @@ Requires PostgreSQL 18 on `localhost`. It takes about 75 minutes and drops and r
 - **Build a small sample first** (one month) to check the shape of the data in minutes before generating 34 months.
 
 ---
-← [0a — Goals & Business Questions](0-Goals-and-Business-Questions) · [Home](Home) · **Next:** [2a — Data Discovery](2-Data-Discovery) →
+← [0a — Goals & Business Questions](0a-Goals-and-Business-Questions) · [Home](Home) · **Next:** [2a — Data Discovery](2a-Data-Discovery) →

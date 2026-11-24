@@ -23,7 +23,7 @@ I built this project with **Claude**, an AI assistant, working on my own compute
 
 Asking for the data discovery plan this way let me add to it before anything ran.
 
-**2. Ask to see the prompt or the plan.** For the dataset, I asked for a full prompt I could review. Reading it, I extended the period and added agent names, queue waits, adherence and wrap-up time, all before a row was generated ([the story](1-Building-the-Dataset)).
+**2. Ask to see the prompt or the plan.** For the dataset, I asked for a full prompt I could review. Reading it, I extended the period and added agent names, queue waits, adherence and wrap-up time, all before a row was generated ([the story](1a-Building-the-Dataset)).
 
 **3. Say what not to change.** A small request can grow into a redesign.
 > "Don't make any other changes."
@@ -60,7 +60,7 @@ Running without errors isn't the same as being right. These are the checks that 
 | **Reconcile totals** | Interval totals were off by one contact: a callback requested while the center was closed |
 | **Profile the data, not just the rules** | A close-date field that was always empty, which no rule had caught |
 | **Rehearse on a copy of the database** | Three issues and a slow query in the refined checks, before any real alert was raised |
-| **Compare with a second source** | Scheduled staff counted in the wrong 15 minutes, up to 16.3 people off in one slot, while all 100 checks passed ([the fix](2-Data-Discovery#user-content-r02)) |
+| **Compare with a second source** | Scheduled staff counted in the wrong 15 minutes, up to 16.3 people off in one slot, while all 100 checks passed ([the fix](2a-Data-Discovery#user-content-r02)) |
 | **Compare dashboards with each other** | One staffing event shown with two names and two date ranges |
 | **Check the live page after publishing** | Confirms the published files are the ones that were tested |
 
@@ -94,4 +94,4 @@ The staffing error is the one I'd point to. It was an AI-written script, it pass
 5. **Keep the decisions yours.** The assistant is quick to recommend; someone still has to own the answer.
 
 ---
-← [3c — AI Chat in the Dashboard](3c-AI-Chat) · [Home](Home) · **Next:** [5a — Lessons Learned & Next Steps](5-Lessons-Learned) →
+← [3c — AI Chat in the Dashboard](3c-AI-Chat) · [Home](Home) · **Next:** [5a — Lessons Learned & Next Steps](5a-Lessons-Learned) →
