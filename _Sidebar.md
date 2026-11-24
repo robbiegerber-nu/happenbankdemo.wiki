@@ -8,7 +8,7 @@
 - [3a — Dashboard Design & First Version](3a-Dashboard-Design)
   - [Dashboard Style Guide](Dashboard-Style-Guide)
 - [3b — Iteration Log](3b-Iteration-Log)
-- 3c — AI Chat in the Dashboard *(planned)*
+- [3c — AI Chat in the Dashboard](3c-AI-Chat)
 - [4 — AI-Assisted Development](4-AI-Assisted-Development)
 - [5 — Lessons Learned & Next Steps](5-Lessons-Learned)
 
@@ -31,6 +31,7 @@
 - [Customer & Persona Insights](https://robbiegerber-nu.github.io/happenbankdemo/personas.html)
 - [Self-Service & Channel Shift](https://robbiegerber-nu.github.io/happenbankdemo/selfservice.html)
 - [Data Quality Dashboard](https://robbiegerber-nu.github.io/happenbankdemo/)
+- [Ask the Data (AI chat)](https://robbiegerber-nu.github.io/happenbankdemo/chat.html)
 
 **Reference**
 - [Repository](https://github.com/robbiegerber-nu/happenbankdemo)

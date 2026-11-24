@@ -365,4 +365,4 @@ All ten are at v1, so they are baselines and aren't in the counts above. They sh
 **Still open:** a standard automated accessibility check and a screen-reader test on all eleven pages.
 
 ---
-← [3a — Dashboard Design](3a-Dashboard-Design) · **Next:** [4 — AI-Assisted Development](4-AI-Assisted-Development) →
+← [3a — Dashboard Design](3a-Dashboard-Design) · **Next:** [3c — AI Chat](3c-AI-Chat) →

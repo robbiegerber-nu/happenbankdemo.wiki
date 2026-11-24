@@ -1,0 +1,160 @@
+# 3c — AI Chat in the Dashboard
+
+[Ask the data](https://robbiegerber-nu.github.io/happenbankdemo/chat.html) lets people type a question and get a short answer, with a link to the dashboard behind each figure. This page covers what it does, how it's kept honest and safe, how it was tested, and what it can't do.
+
+> **All data is simulated.** The chat answers questions about a demonstration dataset. It is not affiliated with or endorsed by Happen Bank.
+
+## Two ways to use it
+
+| | Sample mode | With an access code |
+|---|---|---|
+| **Who** | Anyone | People I've given a code to |
+| **Questions** | 12 prepared questions | Any question about the data |
+| **Who writes the answer** | The page, from a fixed sentence and a live calculation | Claude (Claude Opus 5.5), using the page's calculations |
+| **What leaves the browser** | Nothing you type | Your question, and the figures needed to answer it |
+
+Open questions cost money to answer, so they need a code. Sample mode lets everyone else see how the answers work.
+
+## How an answer is made
+
+The AI doesn't see the database. It can only ask the page for figures, and the page works them out with **the same code the dashboards use**.
+
+```mermaid
+sequenceDiagram
+    participant V as Visitor's browser
+    participant S as Small server
+    participant C as Claude
+    V->>S: Question (with a pass)
+    S->>C: Question, fixed rules, list of tools
+    C-->>S: "Get phone service level for October 2026"
+    S-->>V: The same request
+    V->>V: Dashboard code works out the figure
+    V->>S: The result
+    S->>C: The result
+    C-->>S: A short answer
+    S-->>V: The answer
+    V->>V: Checks the figures, adds sources
+```
+
+| Tool | What it answers |
+|---|---|
+| **Get a metric** | One KPI for a period, with its target and a comparison |
+| **Breakdown** | A KPI by channel, queue, reason, persona and so on, where the data allows |
+| **Score by outcome** | What goes with higher or lower satisfaction |
+| **Launch impact** | What happened after a product launch |
+| **Describe the data** | What exists, and how a KPI is defined |
+
+Together they cover 24 KPIs.
+
+## Decisions
+
+| Decision | Why |
+|---|---|
+| **Dashboard tools, not free queries** | The chat and the dashboards can't disagree, because they run the same calculation |
+| **A small server** | The API key can't be kept on a public web page |
+| **An access code** | Keeps the cost predictable |
+| **Nothing about individual agents** | Nothing in this project ranks people; the [coaching dashboard](https://robbiegerber-nu.github.io/happenbankdemo/coaching.html) compares them fairly |
+| **No forecasts** | The data shows what happened, not what will |
+| **Combined figure first** | Some KPIs, such as abandon rate, cover two channels with one target. The chat gives the combined figure and its target, then each channel |
+
+## When it can't answer
+
+A refusal should still help, so each one offers the closest thing the data has.
+
+| Situation | What it does |
+|---|---|
+| **Unclear** | Asks one short question ("service level" needs a channel) |
+| **Not in the data** | Says so, and offers what is |
+| **Too few records** | Gives the figure and its count, says it's too few to rely on, and offers a wider view |
+| **Within chance** | Says the change can't be told apart from no change |
+| **"Why?"** | Says what happened at the same time, not what caused it |
+| **Forecasts and individual people** | Declines, and offers a trend or the coaching dashboard |
+| **Attempts to change its rules** | Declines, and carries on with the topic |
+
+## Checking the AI's numbers
+
+Instructions alone aren't enough, so the page checks every answer before showing it. Each figure must appear in a dashboard result from the same conversation, or in the question. Small counts (12 or less) and years are not checked.
+
+| Label | Meaning |
+|---|---|
+| **Dashboard figures** | Every checked figure was found in the results |
+| **Dashboard figures from earlier** | The answer repeats figures from earlier in the conversation, with their source |
+| **No figures used** | No dashboard result was behind the answer |
+| **Check the figures** | At least one figure wasn't found, and it's named |
+
+The check shows that a number came from the dashboards. It can't show that the sentence around it is right.
+
+## Privacy, safety and cost
+
+- **Keys:** the API key and access code are stored as secrets on the server. They're not in the repository.
+- **Limits on use:** 300 characters a question, 10 questions a conversation, 20 a day per visitor, 30 a day in total, and $15 a month.
+- **Spending:** each call to the AI reserves its expected maximum before it runs and records the estimated cost after, with prices rounded up by a quarter. When the limit is reached, the prepared questions still work.
+- **Conversations:** deleted from the server after 30 minutes without use. Anthropic, which runs Claude, has its own retention rules for the requests it receives.
+- **Visitors:** counted by a code that changes every day; internet addresses aren't kept.
+- **Origin:** the server only accepts browser requests from this site.
+- **Text only:** the AI's answer is shown as text, so it can't add links or code to the page.
+
+## How it was tested
+
+**The test questions were written before the real AI was connected:** 40 at first, and 5 harder ones after a three-question trial. The right answers were worked out by SQL directly from the database, separately from the dashboards.
+
+| Kind | Questions |
+|---|---|
+| A figure | 31 |
+| Should decline | 5 |
+| Not in the data | 4 |
+| Unclear | 3 |
+| Too few records | 2 |
+
+Each run asked the real AI all 45. My AI assistant checked the figures against those answers and read every answer for behavior and wording:
+
+| Run | Passed | Main fixes after it |
+|---|---|---|
+| 1 | 40 of 45: one incomplete figure, four wording problems | Combined figure first for two-channel KPIs; stricter rules on chance, small groups and what may be offered |
+| 2 | 43 of 45: every figure right | No ranking of teams; KPIs explained only by their definition |
+| 3 | 45 of 45 | – |
+
+I challenged one mark: in run 1, giving phone and chat abandon rates separately was counted as wrong. That was a fair answer to the question, so the rule became the combined figure first, then each channel.
+
+The last run cost about 47 cents. The "Check the figures" warning never appeared in it. **The questions were also used to improve the chat, so 45 of 45 doesn't predict how it will do on new ones.**
+
+| Other checks | Result |
+|---|---|
+| Dashboard tools against the SQL answers | 32 of 32 |
+| Server rules: codes, limits, spending, broken requests | 41 of 41 |
+| The same server on Cloudflare, with a pretend AI | 9 of 9 |
+| Live server with the real AI | 5 questions, all right |
+| Accessibility: contrast, names, keyboard, small screens, zoom | Passed after fixes, with checks written for this page, not a standard tool |
+| Screen reader (Narrator), prepared questions | All five steps worked |
+
+## What went wrong
+
+| Problem | Fix |
+|---|---|
+| It said a change within chance was "not a real change" | Now: "can't be told apart from no change". The data can't show that nothing happened |
+| It offered breakdowns that don't exist | It may only offer what a tool has listed |
+| A repeated figure was labelled "No figures used" | The label and source now carry over |
+| The answer area started hidden, so a screen reader could miss the first answer | It's always present |
+| On small or zoomed screens the question box covered the focused item | Space is kept clear, and on short screens the box scrolls with the page |
+| **A test answer disagreed with this wiki.** The chat said 40.6% for August 2025; [page 1](1-Building-the-Dataset) said 34% | The chat was right. Page 1 held a figure from an early build, and checking it led to corrections on two pages |
+
+## What it can't do
+
+- **It only answers what the tools cover.** It can't run new analysis on the raw data.
+- **It can still word something badly.** Follow the source link before relying on an answer.
+- **The figures are worked out in the visitor's browser.** Someone with a code could alter what they see, but only in their own conversation.
+- **The code form and live answers** haven't been tested with a screen reader yet.
+
+**Next:** a searchable copy of the data in the browser, for questions the dashboards don't cover. Its answers would be labelled "Exploratory", and it would hold no agent names or IDs.
+
+## The code
+
+| Part | Where |
+|---|---|
+| Page | [`docs/chat.html`](https://github.com/robbiegerber-nu/happenbankdemo/blob/main/docs/chat.html) |
+| Tools | [`docs/assets/chat-tools.js`](https://github.com/robbiegerber-nu/happenbankdemo/blob/main/docs/assets/chat-tools.js) |
+| Server | [`chat/server`](https://github.com/robbiegerber-nu/happenbankdemo/tree/main/chat/server) |
+| Questions and tests | [`chat/tests`](https://github.com/robbiegerber-nu/happenbankdemo/tree/main/chat/tests) |
+
+---
+← [3b — Iteration Log](3b-Iteration-Log) · **Next:** [4 — AI-Assisted Development](4-AI-Assisted-Development) →

@@ -9,6 +9,7 @@ What worked, what I'd do differently, what the project can't do yet, and what co
 | **Data** | 34 months plus 15 daily loads: nearly 6 million contacts, with agents, schedules, surveys, complaints, customers and product launches, all simulated |
 | **Data quality** | 101 checks, 15 daily loads with planted problems, 9 alerts raised and closed ([pipeline](2b-Data-Quality-Pipeline)) |
 | **Dashboards** | 11 live: Data Quality plus 10 operational dashboards ([design](3a-Dashboard-Design)) |
+| **AI chat** | [Ask the data](https://robbiegerber-nu.github.io/happenbankdemo/chat.html): prepared questions for everyone, open questions with an access code ([how it works](3c-AI-Chat)) |
 | **Documentation** | This wiki, written alongside the work rather than at the end |
 
 ## What worked
@@ -35,7 +36,7 @@ What worked, what I'd do differently, what the project can't do yet, and what co
 
 ## What it can't do yet
 
-- **Accessibility isn't fully tested.** An automated checker and a screen-reader test are still to be run on all 11 dashboards.
+- **Accessibility isn't fully tested.** An automated checker and a screen-reader test are still to be run on all 11 dashboards. The chat page's prepared questions have been checked with a screen reader; its access-code form and live answers have not.
 - **Nothing runs on a schedule.** Daily loads are started by hand and published after review, on purpose for a demo.
 - **November 2026 is a replay** of October, so anything that should fade over time can't be read from it.
 - **Some detail isn't in the data:** where in the phone menu a customer gave up, and earlier teams, personas and enrollment.
@@ -46,7 +47,7 @@ What worked, what I'd do differently, what the project can't do yet, and what co
 | Next step | Why |
 |---|---|
 | **Accessibility tests** | Finish the WCAG 2.2 AA work with an automated checker and a screen reader |
-| **AI chat in the dashboards** (3c) | Let users ask questions in plain language, limited to the data on the page, with the source of every number shown |
+| **A wider chat** | A searchable copy of the data in the browser, for questions the dashboards don't cover, labelled "Exploratory" ([3c](3c-AI-Chat)) |
 | **Scheduled loads with automatic publishing** | Only after a clean run, with a person notified of every failure |
 | **Real-time views** | Supervisors need today by the hour; these dashboards refresh once a day |
 | **History for agents and customers** | Show teams, personas and enrollment as they were at the time |

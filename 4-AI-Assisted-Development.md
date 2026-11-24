@@ -90,4 +90,4 @@ The staffing error is the one I'd point to. It was an AI-written script, it pass
 5. **Keep the decisions yours.** The assistant is quick to recommend; someone still has to own the answer.
 
 ---
-← [3b — Iteration Log](3b-Iteration-Log) · **Next:** [5 — Lessons Learned](5-Lessons-Learned) →
+← [3c — AI Chat](3c-AI-Chat) · **Next:** [5 — Lessons Learned](5-Lessons-Learned) →
