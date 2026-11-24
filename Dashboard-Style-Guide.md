@@ -426,6 +426,7 @@ Approved chart types:
 - **Lists of categories are sorted by their main count, largest first,** usually Contacts. The order holds whatever the filters, unless the reader picks another from "Sort by", and the line under the title says what it is. When only the first rows are shown, they are the largest.
   - A list whose purpose is another order may keep it, if the page says so: worst first, largest contribution first, newest first, or by name. People and teams are never ranked on the Coaching page.
   - A table that explains a stacked chart keeps the chart's order.
+  - Ordered categories (age bands, severity) default to their own order, with the count as a choice.
   - **Offer "Sort by" where another order would lead to a different decision.** It lists only useful orders, each naming its direction ("AHT, shortest first"). The whole list is sorted before it is cut to the rows shown, rows with too few to rank come last, the line under the title and the download name the order, the link keeps it, and Reset returns to the default. Coaching doesn't offer it.
 - **Axis steps are round:** whole minutes or seconds for times.
 - **A stacked bar over time comes with a table of each part's change,** because only the bottom part has a steady baseline.

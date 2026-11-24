@@ -36,9 +36,9 @@
 | [**Landing page**](#user-content-area-landing) | **4** | 8 | Putting content first, making every click do what its name says, and keeping the pictures current |
 | [**Executive Scorecard**](#user-content-area-exec) | **4** | 13 | Comparing quarters as well as months, clearer change labels and fairer charts |
 | [**Self-Service & Channel Shift**](#user-content-area-self) | **6** | 14 | Showing how containment and the request mix fit together, month clicks that behave as expected, and lists sorted the way the reader needs |
-| [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **7** | 30 | Accessibility, correct figures, clearer wording and honest axes |
+| [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **8** | 32 | Accessibility, correct figures, clearer wording and honest axes |
 | [**AI chat**](#user-content-area-chat) | **2** | 4 | More careful answers |
-| **Total** | **33** | **131** | |
+| **Total** | **34** | **133** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run.*
 
@@ -696,7 +696,7 @@ The containment trend also starts at zero now, with [every other chart](#user-co
 
 ### Operational dashboards
 
-**7 iterations · 30 changes** · [See all ten](https://robbiegerber-nu.github.io/happenbankdemo/)
+**8 iterations · 32 changes** · [See all ten](https://robbiegerber-nu.github.io/happenbankdemo/)
 
 Ten dashboards. The [Executive Scorecard](#user-content-area-exec) and [Self-Service & Channel Shift](#user-content-area-self) have since had their own updates; the rest have had only the shared rounds below. They share one design, so each round below improved several of them at once.
 
@@ -709,6 +709,7 @@ Ten dashboards. The [Executive Scorecard](#user-content-area-exec) and [Self-Ser
 | [**Data visualization review**](#user-content-ops-viz) | Which other good practices weren't being followed? | Ten problems: four that could mislead, five hard to read, one mismatch with the Style Guide | 10 |
 | [**Month clicks**](#user-content-self-v1-3) | Clicking a month hid the later ones | The Self-Service fix, also made on Customer Experience and the Driver Explorer | 1 |
 | [**Temporary month clicks**](#user-content-self-v1-4) | A clicked month stayed on the next card | The Self-Service change, also made on Customer Experience and the Driver Explorer | 1 |
+| [**Sort by**](#user-content-ops-sort) | Self-Service's "Sort by" was useful | The same on nine tables, on six dashboards | 2 |
 
 **The pattern:** because the dashboards share one design, fixing a problem once could improve several of them.
 
@@ -733,6 +734,36 @@ Ten dashboards. The [Executive Scorecard](#user-content-area-exec) and [Self-Ser
 | **[Product Launch Impact](https://robbiegerber-nu.github.io/happenbankdemo/launch.html)** | What happens after a launch, and for how long? | 16 launches, weekly from 8 weeks before to week 12; volume against expected with seasons removed, handle time, resolution, satisfaction, repeats and service level; mix effects and overlapping launches shown; planned impact against what happened |
 | **[Customer & Persona Insights](https://robbiegerber-nu.github.io/happenbankdemo/personas.html)** | Who contacts us most, how, and who has the worst experience? | Eight measures by persona, segment, age band and digital enrollment, each group against the rest; gaps split into what they ask about and how it turned out; 13-month trends, channel mix, reasons and how often customers contact |
 | **[Self-Service & Channel Shift](https://robbiegerber-nu.github.io/happenbankdemo/selfservice.html)** | Are phone menus and digital channels absorbing demand? | Containment, requests that need no agent, channel share split into real moves and mix, menu tasks against calls for the same need, contacts before and after a menu session, phone reasons the menu doesn't cover |
+
+</details>
+
+<a name="ops-sort"></a>
+
+<details>
+<summary><b>Sort by &middot; nine tables on six dashboards</b> &nbsp;(2 changes)</summary>
+
+**Request:** add the [Self-Service "Sort by"](#user-content-self-v1-6) to the other tables where there's a business reason.
+
+| Change | Why |
+|---|---|
+| "Sort by" on nine tables (below) | Each order answers a different question |
+| Three defaults now follow the [sorting rule](Dashboard-Style-Guide): comment themes by surveys (was lowest satisfaction), persona groups by customers (was a fixed order), persona reasons by contacts even when filtered (was largest difference) | Lists start with their main count. The earlier order is still a choice, except for the fixed one |
+
+| Dashboard | Table | Default | Other orders |
+|---|---|---|---|
+| Customer Experience | Results by group | Pull on overall | Sample; score, least favorable first; change |
+| | Comment themes | Surveys | Lowest CSAT; lowest CES; change in share |
+| | Complaints | Complaints (severity: its own order) | High severity share; regulatory share; days to close; still open |
+| Customer & Persona Insights | Each group against the rest | Customers (age bands: their own order) | Contact rate; lowest CSAT; repeat contacts; complaints |
+| | Contact reasons | Contacts | Lowest CSAT; lowest FCR; when filtered, difference from all customers and times the usual rate |
+| Driver Explorer | Breakdown | Contribution | Sample; result; rate effect; mix effect |
+| Service & Access | Time slots | Past threshold | Lowest service level; longest ASA; abandon rate; staffing gap |
+| Workforce | Time slots | Gap | Short on schedule; lost on the day |
+| Product Launch Impact | All launches | Newest | Peak; extra contacts; AHT rise; FCR drop; CSAT drop; complaints |
+
+**Left out of the plan:** complaints per 1,000 and reasons per 100 customers. Within one table they give the same order as the count.
+
+**How it was checked:** 2,352 checks of the rows shown, across filters: none out of order, and rows with too few to rank always last. Saved links, Reset, clicking a row after sorting, dark mode and phone width were checked too. The "difference from all customers" and launch date orders have no single number column to compare, so each was checked in one view.
 
 </details>
 
