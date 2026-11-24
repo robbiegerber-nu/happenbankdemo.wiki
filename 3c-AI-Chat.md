@@ -124,7 +124,8 @@ The last run cost about 47 cents. The "Check the figures" warning never appeared
 | Server rules: codes, limits, spending, broken requests | 41 of 41 |
 | The same server on Cloudflare, with a pretend AI | 9 of 9 |
 | Live server with the real AI | 5 questions, all right |
-| Accessibility: contrast, names, keyboard, small screens, zoom | Passed after fixes, with checks written for this page, not a standard tool |
+| Accessibility: contrast, names, keyboard, small screens, zoom | Passed after fixes, with checks written for this page |
+| Accessibility: axe-core 4.14, with the prepared questions open | No violations after one fix shared by every page (the disclaimer is now a named region) |
 | Screen reader (Narrator), prepared questions | All five steps worked |
 | Screen reader (Narrator), code form and one live answer, on the published page | Worked |
 

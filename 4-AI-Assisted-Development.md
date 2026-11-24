@@ -76,7 +76,7 @@ The staffing error is the one I'd point to. It was an AI-written script, it pass
 
 - **Nothing was published without my yes.** Each dashboard, fix and wiki page was shown or described to me first.
 - **Nothing was deleted without being asked.** The rehearsal database was removed only after I was told exactly what would go and that it couldn't be undone. When two more temporary folders turned up, I was asked again.
-- **What wasn't tested is said.** Every report lists what was checked and what wasn't. The accessibility checker and screen-reader tests are still on that list.
+- **What wasn't tested is said.** Every report lists what was checked and what wasn't. A screen-reader test of the dashboards is still on that list.
 - **All data is synthetic,** and every dashboard says so.
 - **No logo or brand assets** were used without permission.
 - **AI help is credited.** Commit messages credit the assistant from v3.2 of the Data Quality Dashboard on; earlier ones don't.

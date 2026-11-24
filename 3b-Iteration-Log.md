@@ -362,7 +362,19 @@ All ten are at v1, so they are baselines and aren't in the counts above. They sh
 | Closed days with callbacks showed an invalid number | Handled in the workforce calculations |
 | Scheduled staff counted in the wrong 15 minutes | Corrected at the source and in the data ([R02](2-Data-Discovery#user-content-r02)), then covered by CON-018 |
 
-**Still open:** a standard automated accessibility check and a screen-reader test on all eleven pages.
+<a id="axe"></a>
+**Automated accessibility check (Nov 2026).** axe-core 4.14 was run on all 11 dashboards and the AI chat, in light and dark mode, at desktop and phone widths. It confirmed no contrast failures.
+
+| Found | Fix |
+|---|---|
+| Some scrolling tables had no keyboard stop | A table that scrolls is now reachable with Tab and has a name; one that fits is left out of the Tab order |
+| 97 spoken names on Data Quality didn't contain the visible words, which matters for voice control | Names now include the words shown |
+| The drill-down path's label might not be read | Given a role |
+| The disclaimer sat outside the page's landmarks | Now a named region |
+
+Afterwards it reported no violations in the states tested, including with tables and Data Quality's tabs open. It left some text contrast undecided (gradients, charts); at desktop width that was measured separately and passed. Header menus, tooltips and the "i" explanations weren't all tested open.
+
+**Still open:** a screen-reader test on all eleven pages.
 
 ---
 ← [3a — Dashboard Design](3a-Dashboard-Design) · **Next:** [3c — AI Chat](3c-AI-Chat) →

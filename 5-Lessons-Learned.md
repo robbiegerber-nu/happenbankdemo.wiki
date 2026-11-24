@@ -31,12 +31,12 @@ What worked, what I'd do differently, what the project can't do yet, and what co
 3. **Check summary tables against their source from the start.** The [scheduled staff error](2-Data-Discovery#user-content-r02) sat in a summary table while every check passed, because nothing compared it with the schedules.
 4. **Define shared events once.** The summer 2025 staffing gap was defined in two places, with two names and two sets of dates.
 5. **Write the style guide before the first dashboard.** Data Quality came first and had to be restyled.
-6. **Test accessibility with real tools early.** Keyboard, contrast and color-blindness checks were done; an automated checker and a screen reader were left until after the build.
+6. **Test accessibility with real tools early.** Keyboard, contrast and color-blindness checks were done; an automated checker was left until after the build, and found four kinds of problem. A screen-reader test of the dashboards is still to come.
 7. **Record history in the data.** Agents and customers carry only their current team, persona and enrollment, which limits looking back.
 
 ## What it can't do yet
 
-- **Accessibility isn't fully tested.** An automated checker and a screen-reader test are still to be run on all 11 dashboards. The chat page has been checked with one screen reader (Narrator), but not with a standard automated checker.
+- **Accessibility isn't fully tested.** All 11 dashboards and the chat page have been through an automated checker (axe-core), which finds only some kinds of problem. The chat page has been checked with one screen reader (Narrator); the dashboards have not.
 - **Nothing runs on a schedule.** Daily loads are started by hand and published after review, on purpose for a demo.
 - **November 2026 is a replay** of October, so anything that should fade over time can't be read from it.
 - **Some detail isn't in the data:** where in the phone menu a customer gave up, and earlier teams, personas and enrollment.
@@ -46,7 +46,7 @@ What worked, what I'd do differently, what the project can't do yet, and what co
 
 | Next step | Why |
 |---|---|
-| **Accessibility tests** | Finish the WCAG 2.2 AA work with an automated checker and a screen reader |
+| **Accessibility tests** | Finish the WCAG 2.2 AA work with a screen-reader test of the dashboards |
 | **A wider chat** | A searchable copy of the data in the browser, for questions the dashboards don't cover, labelled "Exploratory" ([3c](3c-AI-Chat)) |
 | **Scheduled loads with automatic publishing** | Only after a clean run, with a person notified of every failure |
 | **Real-time views** | Supervisors need today by the hour; these dashboards refresh once a day |
