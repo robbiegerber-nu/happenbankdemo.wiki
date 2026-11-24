@@ -2,7 +2,7 @@
 
 [Home](Home) › 3 — Dashboards › **3b — Iteration Log**
 
-**On this page:** [1. How I iterate](#user-content-how-i-iterate) · [2. What I've iterated on](#user-content-at-a-glance) · [3. The iterations, area by area](#user-content-areas): [Data Quality Dashboard](#user-content-area-dq) · [Landing page](#user-content-area-landing) · [Operational dashboards](#user-content-area-ops) · [AI chat](#user-content-area-chat)
+**On this page:** [1. How I iterate](#user-content-how-i-iterate) · [2. What I've iterated on](#user-content-at-a-glance) · [3. The iterations, area by area](#user-content-areas): [Data Quality Dashboard](#user-content-area-dq) · [Landing page](#user-content-area-landing) · [Executive Scorecard](#user-content-area-exec) · [Operational dashboards](#user-content-area-ops) · [AI chat](#user-content-area-chat)
 
 <a name="how-i-iterate"></a>
 
@@ -33,9 +33,10 @@
 |---|:---:|:---:|---|
 | [**Data Quality Dashboard**](#user-content-area-dq) | **10** | 62 | Making results easy to find and understand, then making every warning worth acting on |
 | [**Landing page**](#user-content-area-landing) | **3** | 7 | Putting content first, and making every click do what its name says |
+| [**Executive Scorecard**](#user-content-area-exec) | **1** | 8 | Comparing quarters as well as months |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **2** | 10 | Accessibility, and correct figures |
 | [**AI chat**](#user-content-area-chat) | **2** | 4 | More careful answers |
-| **Total** | **17** | **83** | |
+| **Total** | **18** | **91** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run.*
 
@@ -416,13 +417,63 @@ The explanations also work by keyboard and by tap, and Esc closes them. axe-core
 
 ---
 
+<a name="area-exec"></a>
+
+### Executive Scorecard
+
+**1 iteration · 8 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/executive.html)
+
+One page for leaders: 17 KPIs against target.
+
+| Version | What prompted it | What I changed | Changes |
+|---|---|---|:---:|
+| [**v1.1**](#user-content-exec-v1-1) | The scorecard could only show a month, so leaders couldn't compare one quarter with another | A Month or Quarter switch, quarter comparisons, and choices that name the period they mean | 8 |
+
+The first version is described with the [other dashboards](#user-content-ops-0). It was also part of the rounds under [Operational dashboards](#user-content-area-ops).
+
+#### Details
+
+<a name="exec-v1-1"></a>
+
+<details>
+<summary><b>v1.1 &middot; Compare quarters as well as months</b> &nbsp;(8 changes)</summary>
+
+**Request:** let users compare quarter over quarter as well as month by month, with date filters that are easy to understand.
+
+| Change | Why | Type |
+|---|---|---|
+| **"View by" switch: Month or Quarter.** The list beside it then shows only months or only quarters | One choice at a time, so a month can't be compared with a quarter by mistake | Usability |
+| **Quarter comparisons:** with the prior quarter, or the same quarter last year | Leaders often review results by quarter, and last year's quarter allows for seasons | Insight |
+| **The whole page follows the switch:** headline, tiles, findings, 8-quarter trend, drivers, table and download | Every number on the page covers the same period | Insight |
+| **Each comparison names its period,** e.g. "Prior quarter (Q2 2026)" | Nobody has to work out what "prior" means | Clarity |
+| **Quarters show their months,** e.g. "Q3 2026 (Jul–Sep)" | Makes clear these are calendar quarters | Clarity |
+| **Says when there is nothing to compare with,** and when the data starts | The earliest periods claimed a comparison that didn't exist | Clarity |
+| **Quarter results come from the three months' totals** | Averaging three monthly percentages would count a quiet month as much as a busy one | Methodology |
+| **Only complete quarters are offered,** and the page names the one left out | A part-quarter is never compared with a full one | Methodology |
+
+![Executive Scorecard v1.1: the quarter view](images/executive-v1.1.jpg)
+
+**How it was checked**
+- All 17 KPIs in all 12 quarters (204 results, including the unfinished Q4 2026) matched a separate calculation from the database, to within 0.0001.
+- The published monthly values are unchanged. In six month views, the only text that differed from v1.0 was the line naming the comparison.
+- Mouse, keyboard, shared links, reset, phone width and dark mode. axe-core found no violations in the quarter view (light and dark, desktop and phone widths); it left some text contrast and label names undecided.
+
+**Good to know**
+- Quarters are judged against the same targets as months. There are no separate quarterly targets.
+- The scorecard still opens on the last full month. Links shared before this change still work.
+- Three KPIs (staffing, adherence and occupancy) needed one more figure in the data export, so a quarter could be calculated exactly.
+
+</details>
+
+---
+
 <a name="area-ops"></a>
 
 ### Operational dashboards
 
 **2 iterations · 10 changes** · [See all ten](https://robbiegerber-nu.github.io/happenbankdemo/)
 
-Ten dashboards, all at their first version. They share one design, so each round below improved several of them at once.
+Ten dashboards. The [Executive Scorecard](#user-content-area-exec) has since had its own update; the rest are at their first version. They share one design, so each round below improved several of them at once.
 
 | Round | What prompted it | What I changed | Changes |
 |---|---|---|:---:|

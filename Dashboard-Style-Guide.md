@@ -292,7 +292,7 @@ Approved short forms (no others): **AHT** average handle time · **ASA** average
 
 | Dashboard | Opens on | Trend context |
 |---|---|---|
-| Executive Scorecard | Last full calendar month | 13-month sparkline per KPI; vs prior month and same month last year |
+| Executive Scorecard | Last full calendar month; can switch to calendar quarters | Month: 13-month sparkline per KPI, vs prior month or same month last year. Quarter: 8-quarter sparkline, vs prior quarter or same quarter last year |
 | Service & Access Operations | Last 30 days, daily, one channel at a time (Phone first), because service level targets differ by channel | Interval heatmap for the same 30 days; compared with the 30 days before |
 | Performance Driver Explorer | Last full month **vs** the month before | "What changed?" compares the two periods |
 | Process Stability Monitor | Last 6 months, weekly | Baseline defaults to the 6 months before that window, so weekly limits have at least 20 points. Daily is available, but Sundays (email and secure message only, few contacts) widen the daily limits of several KPIs |
