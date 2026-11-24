@@ -12,7 +12,7 @@ Contact center leaders need to see, in one place, whether customers are being se
 
 | If you want to… | Go to |
 |---|---|
-| See the finished dashboards | [Live dashboards](#live-dashboards), starting with the [Executive Scorecard](https://robbiegerber-nu.github.io/happenbankdemo/executive.html) |
+| See the finished dashboards | The [dashboards home page](https://robbiegerber-nu.github.io/happenbankdemo/), or the [list below](#live-dashboards) |
 | Follow the project from the start | [0a — Goals & Business Questions](0a-Goals-and-Business-Questions), then **Next** at the bottom of each page |
 | See how AI was used, and checked | [4a — AI-Assisted Development](4a-AI-Assisted-Development) and [3c — AI Chat in the Dashboard](3c-AI-Chat) |
 | Know whether the data can be trusted | [2a — Data Discovery](2a-Data-Discovery) and [2b — Data Quality Pipeline](2b-Data-Quality-Pipeline) |
@@ -35,6 +35,8 @@ Each number is a phase, and each letter is a page within it.
 | **5 — Wrap-up** | [5a — Lessons Learned & Next Steps](5a-Lessons-Learned) | What worked, what I'd do differently and what comes next | ✅ Done |
 
 ## Live dashboards
+
+**[Open the dashboards home page](https://robbiegerber-nu.github.io/happenbankdemo/)** to see what each dashboard measures, or go straight to one:
 
 | Group | Dashboard | What it shows |
 |---|---|---|

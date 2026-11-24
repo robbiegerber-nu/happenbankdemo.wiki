@@ -18,6 +18,7 @@
   - [5a — Lessons Learned & Next Steps](5a-Lessons-Learned)
 
 **Live dashboards** *(simulated data)*
+- **[Dashboards home page](https://robbiegerber-nu.github.io/happenbankdemo/)**
 - **Overview**
   - [Executive Scorecard](https://robbiegerber-nu.github.io/happenbankdemo/executive.html)
   - [Ask the Data (AI chat)](https://robbiegerber-nu.github.io/happenbankdemo/chat.html)
