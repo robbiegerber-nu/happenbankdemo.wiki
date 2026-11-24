@@ -35,10 +35,10 @@
 | [**Data Quality Dashboard**](#user-content-area-dq) | **10** | 62 | Making results easy to find and understand, then making every warning worth acting on |
 | [**Landing page**](#user-content-area-landing) | **4** | 8 | Putting content first, making every click do what its name says, and keeping the pictures current |
 | [**Executive Scorecard**](#user-content-area-exec) | **4** | 13 | Comparing quarters as well as months, clearer change labels and fairer charts |
-| [**Self-Service & Channel Shift**](#user-content-area-self) | **3** | 10 | Showing how containment and the request mix fit together, and month clicks that can be undone |
-| [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **6** | 29 | Accessibility, correct figures, clearer wording and honest axes |
+| [**Self-Service & Channel Shift**](#user-content-area-self) | **4** | 12 | Showing how containment and the request mix fit together, and month clicks that behave as expected |
+| [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **7** | 30 | Accessibility, correct figures, clearer wording and honest axes |
 | [**AI chat**](#user-content-area-chat) | **2** | 4 | More careful answers |
-| **Total** | **29** | **126** | |
+| **Total** | **31** | **129** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run.*
 
@@ -558,7 +558,7 @@ Part of a [change to every dashboard](#user-content-ops-viz).
 
 ### Self-Service & Channel Shift
 
-**3 iterations · 10 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/selfservice.html)
+**4 iterations · 12 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/selfservice.html)
 
 Follows requests from phone calls to phone menus and digital channels.
 
@@ -567,10 +567,27 @@ Follows requests from phone calls to phone menus and digital channels.
 | [**v1.1**](#user-content-self-v1-1) | Containment rose while the request mix looked stable. Wouldn't the mix change too? | The change in each part of the mix, how containment reaches it, and what the data can't show | 4 |
 | [**v1.2**](#user-content-self-v1-2) | A review against data visualization practices | Phone contacts and hours avoided per day, and a key to the events | 2 |
 | [**v1.3**](#user-content-self-v1-3) | I clicked the chart several times and couldn't get back | Month clicks that keep the chart in place and can be undone | 4 |
+| [**v1.4**](#user-content-self-v1-4) | A clicked month stayed when I moved to another card | A clicked month is temporary; one from the list stays | 2 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). It was also part of the rounds under [Operational dashboards](#user-content-area-ops).
 
 #### Details
+
+<a name="self-v1-4"></a>
+
+<details>
+<summary><b>v1.4 &middot; A clicked month is temporary</b> &nbsp;(2 changes)</summary>
+
+**Request:** if I click a month on one card's chart and then choose another card, go back to the latest month, like a reset.
+
+| Change | Why | Type |
+|---|---|---|
+| **Choosing another card ends the chart click.** The page returns to the latest month, or to the month picked from the Month list. Persona and comparison stay | A click explores one card's trend; a new card starts fresh. The list is a choice for the whole page, and lets you compare a month across cards | Usability |
+| **A clicked month isn't carried to other dashboards.** One from the list still is | Keeps it temporary everywhere | Usability |
+
+**How it was checked:** on all three dashboards that use this, with and without a month from the list: card or metric changes, clicking again, the chip, the latest month and Reset. Also at phone width and in dark mode, which led to three small fixes: the Driver Explorer's month chip now shows on phones, the selected month is always named on the Self-Service and Customer Experience phone charts, and its shading is stronger in dark mode.
+
+</details>
 
 <a name="self-v1-3"></a>
 
@@ -636,7 +653,7 @@ The containment trend also starts at zero now, with [every other chart](#user-co
 
 ### Operational dashboards
 
-**6 iterations · 29 changes** · [See all ten](https://robbiegerber-nu.github.io/happenbankdemo/)
+**7 iterations · 30 changes** · [See all ten](https://robbiegerber-nu.github.io/happenbankdemo/)
 
 Ten dashboards. The [Executive Scorecard](#user-content-area-exec) and [Self-Service & Channel Shift](#user-content-area-self) have since had their own updates; the rest have had only the shared rounds below. They share one design, so each round below improved several of them at once.
 
@@ -648,6 +665,7 @@ Ten dashboards. The [Executive Scorecard](#user-content-area-exec) and [Self-Ser
 | [**Axes that start at zero**](#user-content-ops-zero) | A cut-off axis can make a change look more dramatic than it is | Every value axis on all 11 dashboards, and a rule | 4 |
 | [**Data visualization review**](#user-content-ops-viz) | Which other good practices weren't being followed? | Ten problems: four that could mislead, five hard to read, one mismatch with the Style Guide | 10 |
 | [**Month clicks**](#user-content-self-v1-3) | Clicking a month hid the later ones | The Self-Service fix, also made on Customer Experience and the Driver Explorer | 1 |
+| [**Temporary month clicks**](#user-content-self-v1-4) | A clicked month stayed on the next card | The Self-Service change, also made on Customer Experience and the Driver Explorer | 1 |
 
 **The pattern:** because the dashboards share one design, fixing a problem once could improve several of them.
 
