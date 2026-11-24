@@ -2,7 +2,7 @@
 
 [Home](Home) › 3 — Dashboards › **3b — Iteration Log**
 
-**On this page:** [1. How I iterate](#how-i-iterate) · [2. What I've iterated on](#at-a-glance) · [3. The iterations, area by area](#areas): [Data Quality Dashboard](#area-dq) · [Landing page](#area-landing) · [Operational dashboards](#area-ops) · [AI chat](#area-chat)
+**On this page:** [1. How I iterate](#user-content-how-i-iterate) · [2. What I've iterated on](#user-content-at-a-glance) · [3. The iterations, area by area](#user-content-areas): [Data Quality Dashboard](#user-content-area-dq) · [Landing page](#user-content-area-landing) · [Operational dashboards](#user-content-area-ops) · [AI chat](#user-content-area-chat)
 
 <a name="how-i-iterate"></a>
 
@@ -31,10 +31,10 @@
 
 | Area | Iterations | Changes | What most of the work was about |
 |---|:---:|:---:|---|
-| [**Data Quality Dashboard**](#area-dq) | **10** | 62 | Making results easy to find and understand, then making every warning worth acting on |
-| [**Landing page**](#area-landing) | **3** | 7 | Putting content first, and making every click do what its name says |
-| [**Operational dashboards**](#area-ops) (ten, improved together) | **2** | 10 | Accessibility, and correct figures |
-| [**AI chat**](#area-chat) | **2** | 4 | More careful answers |
+| [**Data Quality Dashboard**](#user-content-area-dq) | **10** | 62 | Making results easy to find and understand, then making every warning worth acting on |
+| [**Landing page**](#user-content-area-landing) | **3** | 7 | Putting content first, and making every click do what its name says |
+| [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **2** | 10 | Accessibility, and correct figures |
+| [**AI chat**](#user-content-area-chat) | **2** | 4 | More careful answers |
 | **Total** | **17** | **83** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run.*
@@ -57,16 +57,16 @@ Automated checks that show whether the data can be trusted.
 
 | Version | What prompted it | What I changed | Changes |
 |---|---|---|:---:|
-| [**v2**](#v2) | v1 had no history, so it couldn't show the data improving | Health trend across runs, a "what changed" panel, and a scorecard you can click | 8 |
-| [**v2.1**](#v2-1) | Reviewers needed to see what an earlier run had found | Run picker and shareable links to any run | 5 |
-| [**v2.2**](#v2-2) | Read as a non-technical viewer, it was correct but assumed too much knowledge | Plain-language tooltips and worked examples; removed a redundant table | 6 |
-| [**v2.3**](#v2-3) | "Data Product Health" was jargon | Renamed Data Quality Dashboard everywhere | 1 |
-| [**v2.4**](#v2-4) | "Fail → Pass" said that something changed, but not what | Before-and-now detail for every changed check | 2 |
-| [**v3**](#v3) | "Can we trust it?" was answered; the follow-up questions weren't | Tabs for column profiles, daily volume with events, and rules | 8 |
-| [**v3.1**](#v3-1) | The checks needed to be shown working on live, daily data | Incidents, GitHub alerts and a daily load card | 8 |
-| [**v3.2**](#v3-2) | Five checks warned on every run about history already reviewed | Reviewed all 99 checks; a clean day now scores 100 | 10 |
-| [**v3.3**](#v3-3) | The page needed to match the new style guide | Shared header, links, downloads and table views | 10 |
-| [**v3.4**](#v3-4) | The Workforce dashboard exposed an error no check had caught | New check CON-018; clearer tooltips and phone filters | 4 |
+| [**v2**](#user-content-v2) | v1 had no history, so it couldn't show the data improving | Health trend across runs, a "what changed" panel, and a scorecard you can click | 8 |
+| [**v2.1**](#user-content-v2-1) | Reviewers needed to see what an earlier run had found | Run picker and shareable links to any run | 5 |
+| [**v2.2**](#user-content-v2-2) | Read as a non-technical viewer, it was correct but assumed too much knowledge | Plain-language tooltips and worked examples; removed a redundant table | 6 |
+| [**v2.3**](#user-content-v2-3) | "Data Product Health" was jargon | Renamed Data Quality Dashboard everywhere | 1 |
+| [**v2.4**](#user-content-v2-4) | "Fail → Pass" said that something changed, but not what | Before-and-now detail for every changed check | 2 |
+| [**v3**](#user-content-v3) | "Can we trust it?" was answered; the follow-up questions weren't | Tabs for column profiles, daily volume with events, and rules | 8 |
+| [**v3.1**](#user-content-v3-1) | The checks needed to be shown working on live, daily data | Incidents, GitHub alerts and a daily load card | 8 |
+| [**v3.2**](#user-content-v3-2) | Five checks warned on every run about history already reviewed | Reviewed all 99 checks; a clean day now scores 100 | 10 |
+| [**v3.3**](#user-content-v3-3) | The page needed to match the new style guide | Shared header, links, downloads and table views | 10 |
+| [**v3.4**](#user-content-v3-4) | The Workforce dashboard exposed an error no check had caught | New check CON-018; clearer tooltips and phone filters | 4 |
 
 **The pattern:** early versions added capability, then v2.x made it understandable. v3 and v3.1 added capability again, v3.2 changed what the checks measured, and v3.3 and v3.4 brought the page up to the standard of the newer dashboards.
 
@@ -358,9 +358,9 @@ A home page that says what each dashboard is for and what it measures. I decided
 
 | Version | What prompted it | What I changed | Changes |
 |---|---|---|:---:|
-| [**Mockup review 1**](#landing-v1) | Users care most about the content, but the picture came first | Moved the text above the picture | 1 |
-| [**Mockup review 2**](#landing-v1) | One card was laid out differently from the rest, which was confusing | Made the Data Quality card match | 1 |
-| [**v2**](#landing-v2) | A link called "Phone service level" opened the whole dashboard, not just phone service level | Metric names became hover-over explanations | 5 |
+| [**Mockup review 1**](#user-content-landing-v1) | Users care most about the content, but the picture came first | Moved the text above the picture | 1 |
+| [**Mockup review 2**](#user-content-landing-v1) | One card was laid out differently from the rest, which was confusing | Made the Data Quality card match | 1 |
+| [**v2**](#user-content-landing-v2) | A link called "Phone service level" opened the whole dashboard, not just phone service level | Metric names became hover-over explanations | 5 |
 
 **The pattern:** two rounds on a mockup before publishing (v1), then one after using the published page.
 
@@ -426,8 +426,8 @@ Ten dashboards, all at their first version. They share one design, so each round
 
 | Round | What prompted it | What I changed | Changes |
 |---|---|---|:---:|
-| [**While building the ten**](#ops-1) | Problems found along the way | Keyboard access, meaning that relied on color, and incorrect figures | 6 |
-| [**Accessibility check**](#axe) | An automated check of all 11 dashboards and the AI chat | Keyboard stops, spoken names and labels | 4 |
+| [**While building the ten**](#user-content-ops-1) | Problems found along the way | Keyboard access, meaning that relied on color, and incorrect figures | 6 |
+| [**Accessibility check**](#user-content-axe) | An automated check of all 11 dashboards and the AI chat | Keyboard stops, spoken names and labels | 4 |
 
 **The pattern:** because the dashboards share one design, fixing a problem once could improve several of them.
 
