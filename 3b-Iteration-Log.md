@@ -37,8 +37,8 @@
 | [**Executive Scorecard**](#user-content-area-exec) | **5** | 14 | Comparing quarters as well as months, clearer change labels and fairer charts |
 | [**Self-Service & Channel Shift**](#user-content-area-self) | **7** | 16 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **9** | 35 | Accessibility, correct figures, clearer wording and honest axes |
-| [**AI chat**](#user-content-area-chat) | **3** | 6 | More careful answers, and better suggested questions |
-| **Total** | **38** | **141** | |
+| [**AI chat**](#user-content-area-chat) | **5** | 13 | More careful answers, better suggested questions, and charts |
+| **Total** | **40** | **148** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -918,17 +918,19 @@ Afterwards it reported no violations in the states tested, including with tables
 
 ### AI chat
 
-**3 iterations · 6 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/chat.html)
+**5 iterations · 13 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/chat.html)
 
-Lets people ask questions in plain English. I iterated by testing it against 45 questions with known answers, then by reviewing the published page.
+Lets people ask questions in plain English. I iterated by testing it against questions with known answers (45 at first, 52 with charts), and by reviewing the published page.
 
 | Round | What prompted it | What I changed | Changes |
 |---|---|---|:---:|
 | **After test run 1** | 40 of 45 passed: one incomplete figure, four wording problems | Combined figure first for two-channel KPIs; stricter rules on chance, small groups and what may be offered | 2 |
 | **After test run 2** | 43 of 45 passed: every figure right | No ranking of teams; KPIs explained only by their definition | 2 |
 | **After publishing** | The page suggested two questions the chat can't answer: "Who is your worst agent?" and "Where in the phone menu do callers give up?" | Removed both from the suggested questions, so every suggestion gets a real answer (usability). Anyone who types them is still told why, with a link to the closest dashboard | 2 |
+| **Charts** | The chat offered to show a trend but couldn't, and answers had no charts | Line charts of a KPI by month; bar charts of groups; two suggested chart questions ([how they work](3c-AI-Chat#charts)) | 3 |
+| **After test run 4** | 46 of 52 passed: every figure right, six wording or behavior problems | Stricter words for changes that weren't tested; no chart offers the data can't meet; "last month" is named; no false warning for "13 months" | 4 |
 
-**The pattern:** run 3 passed 45 of 45. The questions were also used to improve the chat, so that doesn't predict how it will do on new ones.
+**The pattern:** run 3 passed 45 of 45, and run 5, with charts, 52 of 52. The questions were also used to improve the chat, so neither predicts how it will do on new ones.
 
 **Details:** [how it was tested and what went wrong](3c-AI-Chat#how-it-was-tested)
 

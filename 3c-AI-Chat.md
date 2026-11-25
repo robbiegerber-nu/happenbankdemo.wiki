@@ -2,9 +2,9 @@
 
 [Home](Home) › 3 — Dashboards › **3c — AI Chat in the Dashboard**
 
-**On this page:** [Two ways to use it](#two-ways-to-use-it) · [How an answer is made](#how-an-answer-is-made) · [Decisions](#decisions) · [When it can't answer](#when-it-cant-answer) · [Checking the AI's numbers](#checking-the-ais-numbers) · [Privacy, safety and cost](#privacy-safety-and-cost) · [How it was tested](#how-it-was-tested) · [What went wrong](#what-went-wrong) · [What it can't do](#what-it-cant-do) · [The code](#the-code)
+**On this page:** [Two ways to use it](#two-ways-to-use-it) · [How an answer is made](#how-an-answer-is-made) · [Charts](#charts) · [Decisions](#decisions) · [When it can't answer](#when-it-cant-answer) · [Checking the AI's numbers](#checking-the-ais-numbers) · [Privacy, safety and cost](#privacy-safety-and-cost) · [How it was tested](#how-it-was-tested) · [What went wrong](#what-went-wrong) · [What it can't do](#what-it-cant-do) · [The code](#the-code)
 
-[Ask the data](https://robbiegerber-nu.github.io/happenbankdemo/chat.html) lets people type a question and get a short answer, with a link to the dashboard behind each figure. This page covers what it does, how it's kept honest and safe, how it was tested, and what it can't do.
+[Ask the data](https://robbiegerber-nu.github.io/happenbankdemo/chat.html) lets people type a question and get a short answer, with a link to the dashboard behind each figure and a chart when it helps. This page covers what it does, how it's kept honest and safe, how it was tested, and what it can't do.
 
 > **All data is simulated.** The chat answers questions about a demonstration dataset. It is not affiliated with or endorsed by Happen Bank.
 
@@ -13,7 +13,7 @@
 | | Sample mode | With an access code |
 |---|---|---|
 | **Who** | Anyone | People I've given a code to |
-| **Questions** | 12 prepared questions | Any question about the data |
+| **Questions** | 13 prepared questions; the page suggests eight that the data can answer | Any question about the data |
 | **Who writes the answer** | The page, from a fixed sentence and a live calculation | Claude (Claude Opus 5.5), using the page's calculations |
 | **What leaves the browser** | Nothing you type | Your question, and the figures needed to answer it |
 
@@ -46,9 +46,25 @@ sequenceDiagram
 | **Breakdown** | A KPI by channel, queue, reason, persona and so on, where the data allows |
 | **Score by outcome** | What goes with higher or lower satisfaction |
 | **Launch impact** | What happened after a product launch |
+| **Trend** | A KPI month by month, drawn as a line chart |
 | **Describe the data** | What exists, and how a KPI is defined |
 
 Together they cover 24 KPIs.
+
+## Charts
+
+Asked how something has changed, or for a chart, the chat can show one. **The AI chooses what to chart; the page draws it.** The AI never supplies a value, and can't change one.
+
+| Chart | Use | Built to the same rules as the dashboards |
+|---|---|---|
+| **Line** | A KPI by month | Zoomed in, says so, and can start at zero; target line; numbered events; totals drawn per day |
+| **Bars** | A KPI by channel, reason, persona and so on | Starts at zero, with every value shown beside its bar |
+
+- Every chart has a table view and a CSV download.
+- **A trend tests one change for chance: the first month against the last,** where the KPI allows it. The AI may not call any other rise or fall real, or explain it.
+- Months or groups with too few records aren't drawn, and the chart says so.
+- **Not available:** charts of agents or teams, pie charts, scatter plots, and daily or hourly charts. Forecasts are declined, and a line is never extended past its last month.
+- Service level, speed of answer, abandon rate, contacts, handle time and digital share show at most 13 months at a time, because their data files are large.
 
 ## Decisions
 
@@ -59,6 +75,7 @@ Together they cover 24 KPIs.
 | **An access code** | Keeps the cost predictable |
 | **Nothing about individual agents** | Nothing in this project ranks people; the [coaching dashboard](https://robbiegerber-nu.github.io/happenbankdemo/coaching.html) compares them fairly |
 | **No forecasts** | The data shows what happened, not what will |
+| **The page draws the charts, not the AI** | A chart can't show a number the dashboards don't have |
 | **Combined figure first** | Some KPIs, such as abandon rate, cover two channels with one target. The chat gives the combined figure and its target, then each channel |
 
 ## When it can't answer
@@ -77,7 +94,7 @@ A refusal should still help, so each one offers the closest thing the data has.
 
 ## Checking the AI's numbers
 
-Instructions alone aren't enough, so the page checks every answer before showing it. Each figure must appear in a dashboard result from the same conversation, or in the question. Small counts (12 or less) and years are not checked.
+Instructions alone aren't enough, so the page checks every answer before showing it. Each figure must appear in a dashboard result from the same conversation, or in the question. Small counts (12 or less), years and the phrase "13 months" (the chat's own limit) are not checked.
 
 | Label | Meaning |
 |---|---|
@@ -86,7 +103,7 @@ Instructions alone aren't enough, so the page checks every answer before showing
 | **No figures used** | No dashboard result was behind the answer |
 | **Check the figures** | At least one figure wasn't found, and it's named |
 
-The check shows that a number came from the dashboards. It can't show that the sentence around it is right.
+The check shows that a number came from the dashboards. It can't show that the sentence around it is right. A trend puts more figures in the conversation, so a wrong figure is more likely to match one by accident.
 
 ## Privacy, safety and cost
 
@@ -120,16 +137,27 @@ Each run asked the real AI all 45. My AI assistant checked the figures against t
 
 I challenged one mark: in run 1, giving phone and chat abandon rates separately was counted as wrong. That was a fair answer to the question, so the rule became the combined figure first, then each channel.
 
-The last run cost about 47 cents. The "Check the figures" warning never appeared in it. **The questions were also used to improve the chat, so 45 of 45 doesn't predict how it will do on new ones.**
+The last run cost about 47 cents. The "Check the figures" warning never appeared in it.
+
+**Charts were tested the same way.** I added 7 questions, with the plotted values worked out by SQL, and asked all 52:
+
+| Run | Passed | Main fixes after it |
+|---|---|---|
+| 4 | 46 of 52: every figure right, six wording or behavior problems | No words such as "dip" or "link" for changes that weren't tested; no chart offers the data can't meet; "last month" is named |
+| 5 | 52 of 52 | – |
+
+My AI assistant marked both runs. Two of the six problems were on earlier questions and may not have come from the charts. **The questions were also used to improve the chat, so 52 of 52 doesn't predict how it will do on new ones.** Each question had its own conversation, so follow-up questions about a chart weren't part of the test.
 
 | Other checks | Result |
 |---|---|
-| Dashboard tools against the SQL answers | 32 of 32 |
+| Dashboard tools against the SQL answers, including the charts' values | 37 of 37 |
 | Server rules: codes, limits, spending, broken requests | 41 of 41 |
 | The same server on Cloudflare, with a pretend AI | 9 of 9 |
 | Live server with the real AI | 5 questions, all right |
 | Accessibility: contrast, names, keyboard, small screens, zoom | Passed after fixes, with checks written for this page |
 | Accessibility: axe-core 4.14, with the prepared questions open | No violations after one fix shared by every page (the disclaimer is now a named region) |
+| The same, with the two chart questions open, light and dark, desktop and phone | No violations |
+| Screen reader on the charts | Not yet done |
 | Screen reader (Narrator), prepared questions | All five steps worked |
 | Screen reader (Narrator), code form and one live answer, on the published page | Worked |
 
@@ -142,6 +170,8 @@ The last run cost about 47 cents. The "Check the figures" warning never appeared
 | A repeated figure was labelled "No figures used" | The label and source now carry over |
 | The answer area started hidden, so a screen reader could miss the first answer | It's always present |
 | On small or zoomed screens the question box covered the focused item | Space is kept clear, and on short screens the box scrolls with the page |
+| **A chart test disagreed with the dashboards.** February 2026 satisfaction was 78.1% in my SQL and 78.2% in the chart | The test was wrong: it used the month of the contact, and the dashboards use the month of the survey |
+| The chat offered to show a trend, but had no way to | The trend chart |
 | **A test answer disagreed with this wiki.** The chat said 40.6% for August 2025; [page 1](1a-Building-the-Dataset) said 34% | The chat was right. Page 1 held a figure from an early build, and checking it led to corrections on two pages |
 
 ## What it can't do
@@ -158,6 +188,7 @@ The last run cost about 47 cents. The "Check the figures" warning never appeared
 |---|---|
 | Page | [`docs/chat.html`](https://github.com/robbiegerber-nu/happenbankdemo/blob/main/docs/chat.html) |
 | Tools | [`docs/assets/chat-tools.js`](https://github.com/robbiegerber-nu/happenbankdemo/blob/main/docs/assets/chat-tools.js) |
+| Charts | [`docs/assets/chat-charts.js`](https://github.com/robbiegerber-nu/happenbankdemo/blob/main/docs/assets/chat-charts.js) |
 | Server | [`chat/server`](https://github.com/robbiegerber-nu/happenbankdemo/tree/main/chat/server) |
 | Questions and tests | [`chat/tests`](https://github.com/robbiegerber-nu/happenbankdemo/tree/main/chat/tests) |
 
