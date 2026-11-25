@@ -34,11 +34,11 @@
 |---|:---:|:---:|---|
 | [**Data Quality Dashboard**](#user-content-area-dq) | **10** | 62 | Making results easy to find and understand, then making every warning worth acting on |
 | [**Landing page**](#user-content-area-landing) | **4** | 8 | Putting content first, making every click do what its name says, and keeping the pictures current |
-| [**Executive Scorecard**](#user-content-area-exec) | **4** | 13 | Comparing quarters as well as months, clearer change labels and fairer charts |
-| [**Self-Service & Channel Shift**](#user-content-area-self) | **6** | 14 | Showing how containment and the request mix fit together, month clicks that behave as expected, and lists sorted the way the reader needs |
-| [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **8** | 32 | Accessibility, correct figures, clearer wording and honest axes |
+| [**Executive Scorecard**](#user-content-area-exec) | **5** | 14 | Comparing quarters as well as months, clearer change labels and fairer charts |
+| [**Self-Service & Channel Shift**](#user-content-area-self) | **7** | 16 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
+| [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **9** | 35 | Accessibility, correct figures, clearer wording and honest axes |
 | [**AI chat**](#user-content-area-chat) | **2** | 4 | More careful answers |
-| **Total** | **34** | **133** | |
+| **Total** | **37** | **139** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run.*
 
@@ -53,7 +53,7 @@ Some fixes solve one problem. The best ones also make it harder for the problem 
 | **A list looked unsorted** because it was ordered by a column far to the right | I noticed on the channel shift list | Lists are sorted by their main count, largest first, and say so ([details](#user-content-self-v1-5)) |
 | **Clicking a month hid the later ones,** with no way back from the chart | I got stuck using it | Every click can be undone where it was made, and the later months stay in view ([details](#user-content-self-v1-3)) |
 | **A longer month looked like growth:** phone contacts "rose" 3.3% from September to October 2026, but fell 0.1% a day | A review against data visualization practices | Totals are drawn per day, and the change per day is shown ([details](#user-content-ops-viz)) |
-| **Cut-off axes made small changes look large** on line charts | I noticed on the containment chart | Every value axis starts at zero, set in one shared place; control charts are the exception ([details](#user-content-ops-zero)) |
+| **Cut-off axes made small changes look large** on line charts | I noticed on the containment chart | First, every axis started at zero, but many trends became straight lines. Now trends are zoomed in, say so in plain words and can be switched to start at zero; bars always start at zero ([details](#user-content-ops-zoom)) |
 | **The landing page pictures still showed "better" and "worse"** after the labels changed on the dashboards | I noticed on the landing page | Any change that affects a landing page picture also regenerates it; a script keeps the framing the same ([details](#user-content-landing-v2-1)) |
 | **Scheduled staff were counted in the wrong 15 minutes** while all 100 checks passed | Building the Workforce dashboard | Check CON-018 compares the summary with agent schedules ([v3.4](#user-content-v3-4)) |
 | **Five warnings appeared on every run** about history already reviewed | I asked why they were there every day | Every check follows one standard for what counts as a failure or a warning ([v3.2](#user-content-v3-2)) |
@@ -463,7 +463,7 @@ The other six showed no old labels, so they were left alone.
 
 ### Executive Scorecard
 
-**4 iterations · 13 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/executive.html)
+**5 iterations · 14 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/executive.html)
 
 One page for leaders: 17 KPIs against target.
 
@@ -473,10 +473,22 @@ One page for leaders: 17 KPIs against target.
 | [**v1.2**](#user-content-exec-v1-2) | "Better" and "worse" felt harsh, and wrapped awkwardly on the cards | "Improved" and "Slipped", shown first with the amount below | 2 |
 | [**v1.3**](#user-content-exec-v1-3) | Cut-off axes can make a change look more dramatic than it is | The trend chart and the small trends on the tiles start at zero | 1 |
 | [**v1.4**](#user-content-exec-v1-4) | A review against data visualization practices | Contacts drawn per day, and a key to the events | 2 |
+| [**v1.5**](#user-content-exec-v1-5) | Starting at zero made trends look like straight lines | Trends are zoomed in, say so, and can start at zero | 1 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). It was also part of the rounds under [Operational dashboards](#user-content-area-ops).
 
 #### Details
+
+<a name="exec-v1-5"></a>
+
+<details>
+<summary><b>v1.5 &middot; Zoomed trends that say so</b> &nbsp;(1 change)</summary>
+
+| Change | Why | Type |
+|---|---|---|
+| **The trend chart and the tiles' small trends are zoomed in,** with a line that says so and a "Start at zero" button. One choice controls both | Replaces [v1.3](#user-content-exec-v1-3): small changes can be seen, and nobody is misled. Part of a [change to every dashboard](#user-content-ops-zoom) | Insight |
+
+</details>
 
 <a name="exec-v1-4"></a>
 
@@ -559,7 +571,7 @@ Part of a [change to every dashboard](#user-content-ops-viz).
 
 ### Self-Service & Channel Shift
 
-**6 iterations · 14 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/selfservice.html)
+**7 iterations · 16 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/selfservice.html)
 
 Follows requests from phone calls to phone menus and digital channels.
 
@@ -571,10 +583,29 @@ Follows requests from phone calls to phone menus and digital channels.
 | [**v1.4**](#user-content-self-v1-4) | A clicked month stayed when I moved to another card | A clicked month is temporary; one from the list stays | 2 |
 | [**v1.5**](#user-content-self-v1-5) | The channel shift list wasn't in order of contacts | Every list of categories is sorted by its count, largest first | 1 |
 | [**v1.6**](#user-content-self-v1-6) | Could readers choose the order? | "Sort by" on three tables, where another order answers another question | 1 |
+| [**v1.7**](#user-content-self-v1-7) | Starting every axis at zero made many trends look like straight lines | The trend is zoomed in, says so in plain words, and can be switched to start at zero | 2 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). It was also part of the rounds under [Operational dashboards](#user-content-area-ops).
 
 #### Details
+
+<a name="self-v1-7"></a>
+
+<details>
+<summary><b>v1.7 &middot; A zoomed trend that says so</b> &nbsp;(2 changes)</summary>
+
+**What I noticed:** after [every axis started at zero](#user-content-ops-zero), many trends looked like straight lines. This dashboard tried a new approach before [the others changed](#user-content-ops-zoom).
+
+| Change | Why | Type |
+|---|---|---|
+| **The trend is zoomed in to its values.** Its range is at least 5% of the measure's typical value, and a percentage never goes above 100 | Small changes can be seen, without random noise filling the chart | Insight |
+| **A line above the chart** says where the scale starts and that changes look bigger, with a "Start at zero" button | Nobody has to notice the axis to read the chart fairly, and the full scale is one click away | Trust |
+
+The choice stays for other cards, filters and months, and in a copied link. Reset returns to the zoomed view. The request mix keeps its full 0–100% scale.
+
+**How it was checked:** all six measures with every persona choice, in both views: 108 checks. Each note matched its axis, full scales started at zero and no point was off the chart. The link, Reset, table view, keyboard focus after switching, and phone width in dark mode were checked too.
+
+</details>
 
 <a name="self-v1-6"></a>
 
@@ -696,7 +727,7 @@ The containment trend also starts at zero now, with [every other chart](#user-co
 
 ### Operational dashboards
 
-**8 iterations · 32 changes** · [See all ten](https://robbiegerber-nu.github.io/happenbankdemo/)
+**9 iterations · 35 changes** · [See all ten](https://robbiegerber-nu.github.io/happenbankdemo/)
 
 Ten dashboards. The [Executive Scorecard](#user-content-area-exec) and [Self-Service & Channel Shift](#user-content-area-self) have since had their own updates; the rest have had only the shared rounds below. They share one design, so each round below improved several of them at once.
 
@@ -710,6 +741,7 @@ Ten dashboards. The [Executive Scorecard](#user-content-area-exec) and [Self-Ser
 | [**Month clicks**](#user-content-self-v1-3) | Clicking a month hid the later ones | The Self-Service fix, also made on Customer Experience and the Driver Explorer | 1 |
 | [**Temporary month clicks**](#user-content-self-v1-4) | A clicked month stayed on the next card | The Self-Service change, also made on Customer Experience and the Driver Explorer | 1 |
 | [**Sort by**](#user-content-ops-sort) | Self-Service's "Sort by" was useful | The same on nine tables, on six dashboards | 2 |
+| [**Zoomed trends**](#user-content-ops-zoom) | Starting at zero made many trends look like straight lines | Zoomed trends with a plain note and a "Start at zero" button, and a new rule | 3 |
 
 **The pattern:** because the dashboards share one design, fixing a problem once could improve several of them.
 
@@ -734,6 +766,25 @@ Ten dashboards. The [Executive Scorecard](#user-content-area-exec) and [Self-Ser
 | **[Product Launch Impact](https://robbiegerber-nu.github.io/happenbankdemo/launch.html)** | What happens after a launch, and for how long? | 16 launches, weekly from 8 weeks before to week 12; volume against expected with seasons removed, handle time, resolution, satisfaction, repeats and service level; mix effects and overlapping launches shown; planned impact against what happened |
 | **[Customer & Persona Insights](https://robbiegerber-nu.github.io/happenbankdemo/personas.html)** | Who contacts us most, how, and who has the worst experience? | Eight measures by persona, segment, age band and digital enrollment, each group against the rest; gaps split into what they ask about and how it turned out; 13-month trends, channel mix, reasons and how often customers contact |
 | **[Self-Service & Channel Shift](https://robbiegerber-nu.github.io/happenbankdemo/selfservice.html)** | Are phone menus and digital channels absorbing demand? | Containment, requests that need no agent, channel share split into real moves and mix, menu tasks against calls for the same need, contacts before and after a menu session, phone reasons the menu doesn't cover |
+
+</details>
+
+<a name="ops-zoom"></a>
+
+<details>
+<summary><b>Zoomed trends that say so &middot; every dashboard with a trend</b> &nbsp;(3 changes)</summary>
+
+**What I noticed:** after [every axis started at zero](#user-content-ops-zero), many charts looked like straight lines. I tried the new approach on [Self-Service](#user-content-self-v1-7) first, then approved it for the rest.
+
+| Change | Why |
+|---|---|
+| Trends are zoomed in again, with a line saying where the scale starts and a "Start at zero" button: Customer Experience, Driver Explorer, Service & Access, Workforce, Product Launch Impact, Coaching, Personas and Data quality | Small changes can be seen, and the reader knows they look bigger. The full scale is one click away |
+| Process Stability's charts keep their limit-based scale and now say it doesn't start at zero | The same honesty, where a full scale wouldn't help |
+| The [rule](Dashboard-Style-Guide) was rewritten. Bars, stacked bars and gap charts still start at zero | One rule for new charts |
+
+**What I learned:** a zero axis is right for bars, where length is the value. For a line it can hide the change the chart exists to show. Saying what the scale does works better than one fixed rule.
+
+**How it was checked:** every measure in both views, with the main filters, on 11 dashboards: 482 checks of the axis, the note and the points, with no problems left. The copied link, Reset, table view, keyboard focus, dark mode and phone width were checked too. Two things were fixed on the way: the button did nothing on Product Launch Impact, and some scales started lower than they needed to.
 
 </details>
 

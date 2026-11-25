@@ -411,13 +411,16 @@ Approved chart types:
 | Small multiples | The same chart repeated per category |
 | Table | Exact values and rankings |
 
-- **Every value axis starts at zero,** except on control charts. This covers lines, bars, sparklines and small multiples. A cut-off axis makes a small change look large.
-  - **Control charts are the exception:** they are scaled to their limits, because the limits are what the reader compares with. This applies only to the Process Stability Monitor's charts.
-  - Measures that can go below zero (NPS, forecast error, staffing gap) extend below it, and zero stays on the axis.
-  - Charts of a gap or change put zero, meaning no difference, on the axis.
+- **Trend lines are zoomed in to their values, and say so.** Starting every axis at zero turned many trends into straight lines. A zoomed axis makes changes look bigger, so the reader is always told and can switch.
+  - **A line above the chart** says where the scale starts, in plain words ("Zoomed in to show detail. This scale starts at 36%, not 0%, so changes look bigger than they would on a full scale."), with a **"Start at zero"** button. It is never only a tooltip or an icon. It is part of the chart's spoken description, and is hidden in the table view.
+  - Small trends in a set share one line and one button: the Executive tiles, the Coaching agent charts and the Persona groups.
+  - The choice applies to the whole dashboard and stays for other cards and filters. A copied link keeps it and Reset returns to zoomed, except on the Data quality dashboard, where it lasts until the page is reloaded.
+  - The scale includes every point, the target, the watch range and any normal range. Its range is at least 5% of the measure's typical value, so noise doesn't fill the chart, and it starts on a labelled round number.
+  - If the zoomed scale would reach zero, or nearly, the chart starts at zero with no line and no button. Measures that cross zero keep zero on the axis.
   - Percentages stop at 100%, unless a value is higher.
-  - New charts use the shared `Site.zeroAxis`, so no page sets its own starting point. No chart is zoomed in to make a change easier to see: show the change as a number or in a table instead.
-  - Time axes and heatmap colors aren't value axes, so this doesn't apply to them.
+  - **Control charts** are scaled to their limits, because the limits are what the reader compares with. They show the line, without a button.
+  - New trends use the shared `Site.trendAxis` and `Site.axisNote`, so the wording and behavior match.
+- **Bars, stacked bars, areas and profiles always start at zero,** with no button. A bar's length is its value, so cutting it off would mislead. Charts of a gap or change put zero, meaning no difference, on the axis. Time axes and heatmap colors aren't value axes.
 - Waterfall charts show the change since the comparison period, starting at zero. The two totals are drawn as points, with their values beside them. Raised is brand blue and lowered is purple **hatching**, because solid blue and purple look alike in red-green color blindness. Status colors are not used.
 - **Totals over months or quarters are drawn per day,** because periods differ in length. Cards still show the total, and add the change per day when the two periods have different lengths.
 - **Lines break where a period is missing, closed or too small to rate.** A gap is never joined as if it had been measured.
