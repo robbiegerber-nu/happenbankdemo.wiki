@@ -37,8 +37,8 @@
 | [**Executive Scorecard**](#user-content-area-exec) | **5** | 14 | Comparing quarters as well as months, clearer change labels and fairer charts |
 | [**Self-Service & Channel Shift**](#user-content-area-self) | **7** | 16 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **10** | 36 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
-| [**AI chat**](#user-content-area-chat) | **14** | 44 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **50** | **180** | |
+| [**AI chat**](#user-content-area-chat) | **15** | 45 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
+| **Total** | **51** | **181** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -939,6 +939,7 @@ Lets people ask questions in plain English. I iterated by testing it against que
 | **Full tickets** | I opened the GitHub ticket and saw that nobody could work from it: the comment, question and answer weren't there, because the repository is public | A full ticket in a private repository, deleted after 90 days; trend months, which were missing; a clearer public response; a guard after my AI assistant's test posted a stray issue, so a test database can't reach the real GitHub | 4 |
 | **Check before ticket** | The second test ticket said "not checked", because the copy ran without the check | Answers are checked before a full ticket is created, and a ticket can be refreshed | 1 |
 | **Respond from the ticket** | I couldn't follow how to answer a ticket: it was read on GitHub and answered with commands on my computer | A response is a comment on the private ticket that starts with a set word; instructions on every ticket; a check that the reader's words aren't repeated | 3 |
+| **Misspelled words** | My first live response started with "RESOND", and was silently treated as a private comment | A misspelled or incomplete word gets a reply saying what's wrong | 1 |
 
 **The pattern:** run 3 passed 45 of 45; run 5, with charts, 52 of 52; and run 6, with personas, 58 of 58. Most of the questions were also used to improve the chat, so none of these predicts how it will do on new ones.
 
