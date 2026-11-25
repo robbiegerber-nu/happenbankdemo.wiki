@@ -2,7 +2,7 @@
 
 [Home](Home) › 3 — Dashboards › **3c — AI Chat in the Dashboard**
 
-**On this page:** [Two ways to use it](#two-ways-to-use-it) · [How an answer is made](#how-an-answer-is-made) · [Charts](#charts) · [Decisions](#decisions) · [When it can't answer](#when-it-cant-answer) · [Checking the AI's numbers](#checking-the-ais-numbers) · [Privacy, safety and cost](#privacy-safety-and-cost) · [Question log](#question-log) · [Checking logged answers](#checking-logged-answers) · [How it was tested](#how-it-was-tested) · [What went wrong](#what-went-wrong) · [What it can't do](#what-it-cant-do) · [The code](#the-code)
+**On this page:** [Two ways to use it](#two-ways-to-use-it) · [How an answer is made](#how-an-answer-is-made) · [Charts](#charts) · [Decisions](#decisions) · [When it can't answer](#when-it-cant-answer) · [Checking the AI's numbers](#checking-the-ais-numbers) · [Privacy, safety and cost](#privacy-safety-and-cost) · [Question log](#question-log) · [Checking logged answers](#checking-logged-answers) · [Reporting a problem](#reporting-a-problem) · [How it was tested](#how-it-was-tested) · [What went wrong](#what-went-wrong) · [What it can't do](#what-it-cant-do) · [The code](#the-code)
 
 [Ask the data](https://robbiegerber-nu.github.io/happenbankdemo/chat.html) lets people type a question and get a short answer, with a link to the dashboard behind each figure and a chart when it helps. This page covers what it does, how it's kept honest and safe, how it was tested, and what it can't do.
 
@@ -150,6 +150,22 @@ A script works out every logged figure again and compares. **The SQL comes from 
 
 **Limit:** a match means the figures are right for what the AI *asked for*. A person still judges whether it asked for the right thing and worded the answer fairly. The checker uses the dashboards' own rounding and target rules, so it wouldn't find a mistake in those.
 
+## Reporting a problem
+
+Every logged answer, including "can't answer" and failed ones, has a link to report a problem or ask for more information.
+
+| Step | What happens |
+|---|---|
+| **Report** | The reader picks a reason and can add a comment. No name or email is asked for |
+| **Ticket** | They get a number, such as QA-0001. One ticket per answer |
+| **Review** | I see the question, answer, comment, result of the check and SQL. All of it stays private |
+| **Issue** | If it's useful to others, I publish a [GitHub issue](https://github.com/robbiegerber-nu/happenbankdemo/issues?q=label%3Achat-report). It has the ticket number, reason, KPI, months, filters, result of the check and my finding, never the question, answer or comment |
+
+- **Kept** up to 90 days, like the log. A published issue stays.
+- **Limits:** 10 reports a day per visitor and 30 in total. Each report needs a key that comes with the answer, so nobody can report one they never saw.
+- **No replies by email:** readers look for their number on GitHub.
+- A daily script tells me about new tickets and figures that differ. It has to be switched on.
+
 ## How it was tested
 
 **The test questions were written before the real AI was connected:** 40 at first, and 5 harder ones after a three-question trial. The right answers were worked out by SQL directly from the database, separately from the dashboards.
@@ -194,12 +210,13 @@ Run 6 was asked in two parts, because it reached its $1 spending limit after 54 
 | Other checks | Result |
 |---|---|
 | Dashboard tools against the SQL answers, including the charts' values and the persona profiles | 40 of 40 |
-| Server rules: codes, limits, spending, broken requests and the question log | 55 of 55 |
+| Server rules: codes, limits, spending, broken requests, the question log and reports | 68 of 68 |
 | The same server on Cloudflare, with a pretend AI | 9 of 9 |
 | Live server with the real AI | 5 questions, all right |
 | Accessibility: contrast, names, keyboard, small screens, zoom | Passed after fixes, with checks written for this page |
 | Accessibility: axe-core 4.14, with the prepared questions open | No violations after one fix shared by every page (the disclaimer is now a named region) |
 | The same, with the two chart questions open, light and dark, desktop and phone | No violations |
+| The same, with a persona answer and the report form open, desktop in light and phone in dark | No violations; some text contrast was left undecided |
 | Screen reader on the charts | Not yet done |
 | Screen reader (Narrator), prepared questions | All five steps worked |
 | Screen reader (Narrator), code form and one live answer, on the published page | Worked |
