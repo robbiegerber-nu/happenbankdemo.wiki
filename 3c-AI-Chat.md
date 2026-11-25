@@ -2,7 +2,7 @@
 
 [Home](Home) › 3 — Dashboards › **3c — AI Chat in the Dashboard**
 
-**On this page:** [Two ways to use it](#two-ways-to-use-it) · [How an answer is made](#how-an-answer-is-made) · [Charts](#charts) · [Decisions](#decisions) · [When it can't answer](#when-it-cant-answer) · [Checking the AI's numbers](#checking-the-ais-numbers) · [Privacy, safety and cost](#privacy-safety-and-cost) · [Question log](#question-log) · [How it was tested](#how-it-was-tested) · [What went wrong](#what-went-wrong) · [What it can't do](#what-it-cant-do) · [The code](#the-code)
+**On this page:** [Two ways to use it](#two-ways-to-use-it) · [How an answer is made](#how-an-answer-is-made) · [Charts](#charts) · [Decisions](#decisions) · [When it can't answer](#when-it-cant-answer) · [Checking the AI's numbers](#checking-the-ais-numbers) · [Privacy, safety and cost](#privacy-safety-and-cost) · [Question log](#question-log) · [Checking logged answers](#checking-logged-answers) · [How it was tested](#how-it-was-tested) · [What went wrong](#what-went-wrong) · [What it can't do](#what-it-cant-do) · [The code](#the-code)
 
 [Ask the data](https://robbiegerber-nu.github.io/happenbankdemo/chat.html) lets people type a question and get a short answer, with a link to the dashboard behind each figure and a chart when it helps. This page covers what it does, how it's kept honest and safe, how it was tested, and what it can't do.
 
@@ -133,7 +133,22 @@ Questions asked with an access code are logged, so answers can be checked later.
 
 Each logged answer shows a short reference, such as `3f59a73f`, to find it in the log. If logging fails, the answer still appears.
 
-**Limit:** the results come from the visitor's browser, so the log shows what the AI was given. Checking it against the database is the next step.
+**Limit:** the results come from the visitor's browser, so the log shows what the AI was given. That's why it's [checked against the database](#checking-logged-answers).
+
+## Checking logged answers
+
+A script works out every logged figure again and compares. **The SQL comes from fixed templates, not from the AI,** which could repeat its own mistake. It reads the source tables, not the exports the dashboards and chat use.
+
+| | |
+|---|---|
+| **Covered** | Single figures, comparisons, breakdowns and trends, for all 24 KPIs and every filter |
+| **Compared** | Values and how they're shown, record counts, "too few", targets, changes and chance readings, shares, the groups and their order, months, filters |
+| **Not yet covered** | Product launches, satisfaction by outcome, persona profiles |
+| **Result** | Match or mismatch for each question, what differs, and the SQL to run it yourself |
+
+**How the checker was tested:** 520 results from the page's own code, across every KPI and filter, all matched the source tables. Then 3,265 results with one value changed were all caught. The first run missed 14, all trends with a wrong period label; that check was added.
+
+**Limit:** a match means the figures are right for what the AI *asked for*. A person still judges whether it asked for the right thing and worded the answer fairly. The checker uses the dashboards' own rounding and target rules, so it wouldn't find a mistake in those.
 
 ## How it was tested
 
@@ -218,7 +233,7 @@ Run 6 was asked in two parts, because it reached its $1 spending limit after 54 
 | Page | [`docs/chat.html`](https://github.com/robbiegerber-nu/happenbankdemo/blob/main/docs/chat.html) |
 | Tools | [`docs/assets/chat-tools.js`](https://github.com/robbiegerber-nu/happenbankdemo/blob/main/docs/assets/chat-tools.js) |
 | Charts | [`docs/assets/chat-charts.js`](https://github.com/robbiegerber-nu/happenbankdemo/blob/main/docs/assets/chat-charts.js) |
-| Question log copy | [`chat/qa`](https://github.com/robbiegerber-nu/happenbankdemo/tree/main/chat/qa) |
+| Question log copy and checks | [`chat/qa`](https://github.com/robbiegerber-nu/happenbankdemo/tree/main/chat/qa) |
 | Server | [`chat/server`](https://github.com/robbiegerber-nu/happenbankdemo/tree/main/chat/server) |
 | Questions and tests | [`chat/tests`](https://github.com/robbiegerber-nu/happenbankdemo/tree/main/chat/tests) |
 
