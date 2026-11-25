@@ -37,8 +37,8 @@
 | [**Executive Scorecard**](#user-content-area-exec) | **5** | 14 | Comparing quarters as well as months, clearer change labels and fairer charts |
 | [**Self-Service & Channel Shift**](#user-content-area-self) | **7** | 16 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **10** | 36 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
-| [**AI chat**](#user-content-area-chat) | **18** | 52 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **54** | **188** | |
+| [**AI chat**](#user-content-area-chat) | **19** | 56 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
+| **Total** | **55** | **192** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -943,6 +943,7 @@ Lets people ask questions in plain English. I iterated by testing it against que
 | **Question in the response** | A reader who forgot their question couldn't recognize their public ticket by its number | The question is published with the response; a notice that shows it before sending, with a clear button; earlier reports stay private; questions that look personal are held | 4 |
 | **Comment in the response** | Without their comment, readers couldn't tell whether the response answered it | The comment is published with the question; the comment box, notice and button say so | 2 |
 | **Comment required** | A report without a comment says nothing about what the reader is asking | The form and the server require a comment of at least 10 letters | 1 |
+| **Conversation in the ticket** | A report on a follow-up, such as "A monthly line chart will be great", made no sense without the question before it | The whole conversation in the private ticket, each answer checked; the reader chooses which earlier questions are public; the chat's answers in the public response; questions that weren't logged are named | 4 |
 
 **The pattern:** run 3 passed 45 of 45; run 5, with charts, 52 of 52; and run 6, with personas, 58 of 58. Most of the questions were also used to improve the chat, so none of these predicts how it will do on new ones.
 
