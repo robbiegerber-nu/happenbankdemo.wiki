@@ -159,13 +159,14 @@ Every logged answer, including "can't answer" and failed ones, has a button to r
 | **Report** | The reader picks a reason and can add a comment. No name or email is asked for |
 | **Ticket** | They get a number, such as QA-0001, and are told what happens next. One ticket per answer |
 | **Full ticket** | Whoever handles it gets everything in a private repository: the reason, comment, question, answer, result of the check, SQL, due date and a checklist. It's deleted after 90 days |
-| **Response** | Within 5 business days, I post a response to every report as a [GitHub issue](https://github.com/robbiegerber-nu/happenbankdemo/issues?q=label%3Achat-report). It has the ticket number, reason, KPI, months, filters, result of the check and my finding, never the question, answer or comment |
+| **Response** | Whoever handles it writes the response as a comment on the private ticket, starting with a set word such as `RESPOND no problem:`. Within 5 business days, every report gets one, posted as a [GitHub issue](https://github.com/robbiegerber-nu/happenbankdemo/issues?q=label%3Achat-report). It has the ticket number, reason, KPI, months, filters, result of the check and my finding, never the question, answer or comment |
 
 - **Kept** up to 90 days, like the log. A public response stays.
+- **Only marked comments become public,** and only from approved people. A response that repeats the reader's words is refused.
 - **Private means checked:** the script asks GitHub each time and sends nothing unless the repository is private.
 - **Limits:** 10 reports a day per visitor and 30 in total. Each report needs a key that comes with the answer, so nobody can report one they never saw.
 - **No replies by email:** readers look for their number on GitHub. Nothing is listed there until the review is finished.
-- A daily script tells me about new tickets, responses that are due and figures that differ. It has to be switched on.
+- A daily script posts the responses, and tells me about new tickets, responses that are due and figures that differ. It has to be switched on.
 
 ## How it was tested
 
