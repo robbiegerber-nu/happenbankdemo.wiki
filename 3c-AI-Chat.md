@@ -141,12 +141,12 @@ A script works out every logged figure again and compares. **The SQL comes from 
 
 | | |
 |---|---|
-| **Covered** | Single figures, comparisons, breakdowns and trends, for all 24 KPIs and every filter |
+| **Covered** | Single figures, comparisons, breakdowns and trends, for all 24 KPIs and every filter; product launches; satisfaction by outcome; persona profiles |
 | **Compared** | Values and how they're shown, record counts, "too few", targets, changes and chance readings, shares, the groups and their order, months, filters |
-| **Not yet covered** | Product launches, satisfaction by outcome, persona profiles |
+| **Not compared** | Events listed beside a result, such as the summer 2025 staffing gap, and fixed notes |
 | **Result** | Match or mismatch for each question, what differs, and the SQL to run it yourself |
 
-**How the checker was tested:** 520 results from the page's own code, across every KPI and filter, all matched the source tables. Then 3,265 results with one value changed were all caught. The first run missed 14, all trends with a wrong period label; that check was added.
+**How the checker was tested:** 547 results from the page's own code, across every KPI, filter and launch, all matched the source tables. Then 4,685 results with one value changed were all caught. Earlier runs of that test missed 28 in all: wrong period labels, target labels and one definition. Checks for those were added.
 
 **Limit:** a match means the figures are right for what the AI *asked for*. A person still judges whether it asked for the right thing and worded the answer fairly. The checker uses the dashboards' own rounding and target rules, so it wouldn't find a mistake in those.
 
