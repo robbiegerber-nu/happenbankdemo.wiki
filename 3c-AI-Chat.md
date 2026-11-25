@@ -2,7 +2,7 @@
 
 [Home](Home) › 3 — Dashboards › **3c — AI Chat in the Dashboard**
 
-**On this page:** [Two ways to use it](#two-ways-to-use-it) · [How an answer is made](#how-an-answer-is-made) · [Charts](#charts) · [Decisions](#decisions) · [When it can't answer](#when-it-cant-answer) · [Checking the AI's numbers](#checking-the-ais-numbers) · [Privacy, safety and cost](#privacy-safety-and-cost) · [How it was tested](#how-it-was-tested) · [What went wrong](#what-went-wrong) · [What it can't do](#what-it-cant-do) · [The code](#the-code)
+**On this page:** [Two ways to use it](#two-ways-to-use-it) · [How an answer is made](#how-an-answer-is-made) · [Charts](#charts) · [Decisions](#decisions) · [When it can't answer](#when-it-cant-answer) · [Checking the AI's numbers](#checking-the-ais-numbers) · [Privacy, safety and cost](#privacy-safety-and-cost) · [Question log](#question-log) · [How it was tested](#how-it-was-tested) · [What went wrong](#what-went-wrong) · [What it can't do](#what-it-cant-do) · [The code](#the-code)
 
 [Ask the data](https://robbiegerber-nu.github.io/happenbankdemo/chat.html) lets people type a question and get a short answer, with a link to the dashboard behind each figure and a chart when it helps. This page covers what it does, how it's kept honest and safe, how it was tested, and what it can't do.
 
@@ -114,10 +114,26 @@ The check shows that a number came from the dashboards. It can't show that the s
 - **Keys:** the API key and access code are stored as secrets on the server. They're not in the repository.
 - **Limits on use:** 300 characters a question, 10 questions a conversation, 20 a day per visitor, 30 a day in total, and $15 a month.
 - **Spending:** each call to the AI reserves its expected maximum before it runs and records the estimated cost after, with prices rounded up by a quarter. When the limit is reached, the prepared questions still work.
-- **Conversations:** deleted from the server after 30 minutes without use. Anthropic, which runs Claude, has its own retention rules for the requests it receives.
+- **Conversations:** the working copy is deleted after 30 minutes without use. Questions and answers are also [kept for quality checks](#question-log). Anthropic, which runs Claude, has its own retention rules for the requests it receives.
 - **Visitors:** counted by a code that changes every day; internet addresses aren't kept.
 - **Origin:** the server only accepts browser requests from this site.
 - **Text only:** the AI's answer is shown as text, so it can't add links or code to the page.
+
+## Question log
+
+Questions asked with an access code are logged, so answers can be checked later. Sample mode isn't logged.
+
+| | |
+|---|---|
+| **Kept** | The question and answer, what the AI requested, the results the page sent back, the label shown, the data date, versions, cost and time |
+| **Not kept** | Names, internet addresses, access codes |
+| **Where** | A private Cloudflare database, copied by a script to my own Postgres (schema `qa`). Neither is public |
+| **How long** | Up to 90 days. The cloud copy is deleted after 80, because its backups last another 7; the Postgres copy is cleared each time the script runs |
+| **Notice** | Shown before the code is entered and beside the question box. The server only logs questions from a page that has the notice, so one opened earlier isn't logged |
+
+Each logged answer shows a short reference, such as `3f59a73f`, to find it in the log. If logging fails, the answer still appears.
+
+**Limit:** the results come from the visitor's browser, so the log shows what the AI was given. Checking it against the database is the next step.
 
 ## How it was tested
 
@@ -163,7 +179,7 @@ Run 6 was asked in two parts, because it reached its $1 spending limit after 54 
 | Other checks | Result |
 |---|---|
 | Dashboard tools against the SQL answers, including the charts' values and the persona profiles | 40 of 40 |
-| Server rules: codes, limits, spending, broken requests | 41 of 41 |
+| Server rules: codes, limits, spending, broken requests and the question log | 55 of 55 |
 | The same server on Cloudflare, with a pretend AI | 9 of 9 |
 | Live server with the real AI | 5 questions, all right |
 | Accessibility: contrast, names, keyboard, small screens, zoom | Passed after fixes, with checks written for this page |
@@ -202,6 +218,7 @@ Run 6 was asked in two parts, because it reached its $1 spending limit after 54 
 | Page | [`docs/chat.html`](https://github.com/robbiegerber-nu/happenbankdemo/blob/main/docs/chat.html) |
 | Tools | [`docs/assets/chat-tools.js`](https://github.com/robbiegerber-nu/happenbankdemo/blob/main/docs/assets/chat-tools.js) |
 | Charts | [`docs/assets/chat-charts.js`](https://github.com/robbiegerber-nu/happenbankdemo/blob/main/docs/assets/chat-charts.js) |
+| Question log copy | [`chat/qa`](https://github.com/robbiegerber-nu/happenbankdemo/tree/main/chat/qa) |
 | Server | [`chat/server`](https://github.com/robbiegerber-nu/happenbankdemo/tree/main/chat/server) |
 | Questions and tests | [`chat/tests`](https://github.com/robbiegerber-nu/happenbankdemo/tree/main/chat/tests) |
 
