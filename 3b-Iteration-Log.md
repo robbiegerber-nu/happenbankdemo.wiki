@@ -36,9 +36,9 @@
 | [**Landing page**](#user-content-area-landing) | **4** | 8 | Putting content first, making every click do what its name says, and keeping the pictures current |
 | [**Executive Scorecard**](#user-content-area-exec) | **5** | 14 | Comparing quarters as well as months, clearer change labels and fairer charts |
 | [**Self-Service & Channel Shift**](#user-content-area-self) | **7** | 16 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
-| [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **9** | 35 | Accessibility, correct figures, clearer wording and honest axes |
+| [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **10** | 36 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **6** | 18 | More careful answers, better suggested questions, charts, and persona profiles |
-| **Total** | **41** | **153** | |
+| **Total** | **42** | **154** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -727,9 +727,9 @@ The containment trend also starts at zero now, with [every other chart](#user-co
 
 ### Operational dashboards
 
-**9 iterations · 35 changes** · [See all ten](https://robbiegerber-nu.github.io/happenbankdemo/)
+**10 iterations · 36 changes** · [See all ten](https://robbiegerber-nu.github.io/happenbankdemo/)
 
-Ten dashboards. The [Executive Scorecard](#user-content-area-exec) and [Self-Service & Channel Shift](#user-content-area-self) have since had their own updates; the rest have had only the shared rounds below. They share one design, so each round below improved several of them at once.
+Ten dashboards. The [Executive Scorecard](#user-content-area-exec) and [Self-Service & Channel Shift](#user-content-area-self) have since had their own updates; the rest have had only the rounds below, all shared except the last. They share one design, so each round below improved several of them at once.
 
 | Round | What prompted it | What I changed | Changes |
 |---|---|---|:---:|
@@ -742,6 +742,7 @@ Ten dashboards. The [Executive Scorecard](#user-content-area-exec) and [Self-Ser
 | [**Temporary month clicks**](#user-content-self-v1-4) | A clicked month stayed on the next card | The Self-Service change, also made on Customer Experience and the Driver Explorer | 1 |
 | [**Sort by**](#user-content-ops-sort) | Self-Service's "Sort by" was useful | The same on nine tables, on six dashboards | 2 |
 | [**Zoomed trends**](#user-content-ops-zoom) | Starting at zero made many trends look like straight lines | Zoomed trends with a plain note and a "Start at zero" button, and a new rule | 3 |
+| **Persona line** | The [AI chat](#user-content-area-chat) now gives each persona's digital comfort, price sensitivity and typical ages, but readers couldn't check them on Customer & Persona Insights | Added all three to the line shown when you filter to one persona, and said that it's a definition, not a measured result | 1 |
 
 **The pattern:** because the dashboards share one design, fixing a problem once could improve several of them.
 
