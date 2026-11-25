@@ -13,7 +13,7 @@
 | | Sample mode | With an access code |
 |---|---|---|
 | **Who** | Anyone | People I've given a code to |
-| **Questions** | 13 prepared questions; the page suggests eight that the data can answer | Any question about the data |
+| **Questions** | 14 prepared questions; the page suggests nine that the data can answer | Any question about the data |
 | **Who writes the answer** | The page, from a fixed sentence and a live calculation | Claude (Claude Opus 5.5), using the page's calculations |
 | **What leaves the browser** | Nothing you type | Your question, and the figures needed to answer it |
 
@@ -47,6 +47,7 @@ sequenceDiagram
 | **Score by outcome** | What goes with higher or lower satisfaction |
 | **Launch impact** | What happened after a product launch |
 | **Trend** | A KPI month by month, drawn as a line chart |
+| **Describe the personas** | Who each persona is: description, preferred channel, digital comfort, price sensitivity and typical ages |
 | **Describe the data** | What exists, and how a KPI is defined |
 
 Together they cover 24 KPIs.
@@ -76,6 +77,7 @@ Asked how something has changed, or for a chart, the chat can show one. **The AI
 | **Nothing about individual agents** | Nothing in this project ranks people; the [coaching dashboard](https://robbiegerber-nu.github.io/happenbankdemo/coaching.html) compares them fairly |
 | **No forecasts** | The data shows what happened, not what will |
 | **The page draws the charts, not the AI** | A chart can't show a number the dashboards don't have |
+| **Persona profiles are definitions, not results** | "Preferred channel: email" says how a persona is defined. What its customers do comes from the contact data, and a profile can't explain why a result moved |
 | **Combined figure first** | Some KPIs, such as abandon rate, cover two channels with one target. The chat gives the combined figure and its target, then each channel |
 
 ## When it can't answer
@@ -86,6 +88,7 @@ A refusal should still help, so each one offers the closest thing the data has.
 |---|---|
 | **Unclear** | Asks one short question ("service level" needs a channel) |
 | **Not in the data** | Says so, and offers what is |
+| **In the data, but not available to the chat** | Says it doesn't have it here, without claiming the data lacks it |
 | **Too few records** | Gives the figure and its count, says it's too few to rely on, and offers a wider view |
 | **Within chance** | Says the change can't be told apart from no change |
 | **"Why?"** | Says what happened at the same time, not what caused it |
@@ -100,6 +103,7 @@ Instructions alone aren't enough, so the page checks every answer before showing
 |---|---|
 | **Dashboard figures** | Every checked figure was found in the results |
 | **Dashboard figures from earlier** | The answer repeats figures from earlier in the conversation, with their source |
+| **Persona profiles** | The answer gives persona definitions, not measured results |
 | **No figures used** | No dashboard result was behind the answer |
 | **Check the figures** | At least one figure wasn't found, and it's named |
 
@@ -148,9 +152,17 @@ The last run cost about 47 cents. The "Check the figures" warning never appeared
 
 My AI assistant marked both runs. Two of the six problems were on earlier questions and may not have come from the charts. **The questions were also used to improve the chat, so 52 of 52 doesn't predict how it will do on new ones.** Each question had its own conversation, so follow-up questions about a chart weren't part of the test.
 
+**Six persona questions were added on November 25, 2026,** making 58: all personas, one persona, preferred against actual channel, and three where it shouldn't invent or explain.
+
+| Run | Passed | Main fixes after it |
+|---|---|---|
+| 6 | 58 of 58 | – |
+
+Run 6 was asked in two parts, because it reached its $1 spending limit after 54 questions. My AI assistant wrote the six new questions along with the fix, and marked the run. One passing answer was longer than it needed to be: asked for average income, it said it didn't have it, then listed all eight profiles.
+
 | Other checks | Result |
 |---|---|
-| Dashboard tools against the SQL answers, including the charts' values | 37 of 37 |
+| Dashboard tools against the SQL answers, including the charts' values and the persona profiles | 40 of 40 |
 | Server rules: codes, limits, spending, broken requests | 41 of 41 |
 | The same server on Cloudflare, with a pretend AI | 9 of 9 |
 | Live server with the real AI | 5 questions, all right |
@@ -166,6 +178,7 @@ My AI assistant marked both runs. Two of the six problems were on earlier questi
 | Problem | Fix |
 |---|---|
 | It said a change within chance was "not a real change" | Now: "can't be told apart from no change". The data can't show that nothing happened |
+| It said the data had no persona descriptions, when the database did | The chat had only been given the names. It now has the profiles, and may say something isn't in the data only when it's on the list of known gaps |
 | It offered breakdowns that don't exist | It may only offer what a tool has listed |
 | A repeated figure was labelled "No figures used" | The label and source now carry over |
 | The answer area started hidden, so a screen reader could miss the first answer | It's always present |

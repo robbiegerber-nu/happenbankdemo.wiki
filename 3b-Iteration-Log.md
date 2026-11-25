@@ -37,8 +37,8 @@
 | [**Executive Scorecard**](#user-content-area-exec) | **5** | 14 | Comparing quarters as well as months, clearer change labels and fairer charts |
 | [**Self-Service & Channel Shift**](#user-content-area-self) | **7** | 16 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **9** | 35 | Accessibility, correct figures, clearer wording and honest axes |
-| [**AI chat**](#user-content-area-chat) | **5** | 13 | More careful answers, better suggested questions, and charts |
-| **Total** | **40** | **148** | |
+| [**AI chat**](#user-content-area-chat) | **6** | 18 | More careful answers, better suggested questions, charts, and persona profiles |
+| **Total** | **41** | **153** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -920,7 +920,7 @@ Afterwards it reported no violations in the states tested, including with tables
 
 **5 iterations · 13 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/chat.html)
 
-Lets people ask questions in plain English. I iterated by testing it against questions with known answers (45 at first, 52 with charts), and by reviewing the published page.
+Lets people ask questions in plain English. I iterated by testing it against questions with known answers (45 at first, 52 with charts, 58 with personas), and by reviewing the published page.
 
 | Round | What prompted it | What I changed | Changes |
 |---|---|---|:---:|
@@ -929,8 +929,9 @@ Lets people ask questions in plain English. I iterated by testing it against que
 | **After publishing** | The page suggested two questions the chat can't answer: "Who is your worst agent?" and "Where in the phone menu do callers give up?" | Removed both from the suggested questions, so every suggestion gets a real answer (usability). Anyone who types them is still told why, with a link to the closest dashboard | 2 |
 | **Charts** | The chat offered to show a trend but couldn't, and answers had no charts | Line charts of a KPI by month; bar charts of groups; two suggested chart questions ([how they work](3c-AI-Chat#charts)) | 3 |
 | **After test run 4** | 46 of 52 passed: every figure right, six wording or behavior problems | Stricter words for changes that weren't tested; no chart offers the data can't meet; "last month" is named; no false warning for "13 months" | 4 |
+| **Persona profiles** | I asked for persona descriptions, which matter for business analysis. The chat said the data didn't have them, but the database and the persona dashboard did: the chat had only been given the names | Gave the chat each persona's description and preferred channel; added digital comfort, price sensitivity and typical ages; kept definitions apart from results; stopped it saying the data lacks something when only the chat does; added a suggested question that works without a code | 5 |
 
-**The pattern:** run 3 passed 45 of 45, and run 5, with charts, 52 of 52. The questions were also used to improve the chat, so neither predicts how it will do on new ones.
+**The pattern:** run 3 passed 45 of 45; run 5, with charts, 52 of 52; and run 6, with personas, 58 of 58. Most of the questions were also used to improve the chat, so none of these predicts how it will do on new ones.
 
 **Details:** [how it was tested and what went wrong](3c-AI-Chat#how-it-was-tested)
 
