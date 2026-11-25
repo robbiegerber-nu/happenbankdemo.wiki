@@ -156,15 +156,15 @@ Every logged answer, including "can't answer" and failed ones, has a button to r
 
 | Step | What happens |
 |---|---|
-| **Report** | The reader picks a reason and can add a comment. No name or email is asked for |
+| **Report** | The reader picks a reason and must add a comment. No name or email is asked for |
 | **Ticket** | They get a number, such as QA-0001, and are told what happens next. One ticket per answer |
 | **Full ticket** | Whoever handles it gets everything in a private repository: the reason, comment, question, answer, result of the check, SQL, due date and a checklist. It's deleted after 90 days |
-| **Response** | Whoever handles it writes the response as a comment on the private ticket, starting with a set word such as `RESPOND no problem:`. Within 5 business days, every report gets one, posted as a [GitHub issue](https://github.com/robbiegerber-nu/happenbankdemo/issues?q=label%3Achat-report). It has the ticket number, reason, **question**, response, KPI, months, filters and result of the check, never the answer or comment |
+| **Response** | Whoever handles it writes the response as a comment on the private ticket, starting with a set word such as `RESPOND no problem:`. Within 5 business days, every report gets one, posted as a [GitHub issue](https://github.com/robbiegerber-nu/happenbankdemo/issues?q=label%3Achat-report). It has the ticket number, reason, **question**, **comment**, response, KPI, months, filters and result of the check, never the answer |
 
 - **Kept** up to 90 days, like the log. A public response stays.
-- **The question becomes public, and the form shows it before it's sent.** Reports sent before that notice keep theirs private. The comment always stays private.
-- **A question that looks like it holds an email, phone, ID or account number is held** until a person decides. The check can't spot names. Anyone can ask for their question to be removed; copies elsewhere may remain.
-- **Only marked comments become public,** and only from approved people. A response that repeats the reader's comment is refused.
+- **The question and comment become public, and the form says so before they're sent.** Earlier reports keep what they were promised.
+- **Text that looks like it holds an email, phone, ID or account number is held** until a person decides. The check can't spot names. Anyone can ask for their words to be removed; copies elsewhere may remain.
+- **Only marked comments become public,** and only from approved people. A response can't repeat words that are private or hidden.
 - **Private means checked:** the script asks GitHub each time and sends nothing unless the repository is private.
 - **Limits:** 10 reports a day per visitor and 30 in total. Each report needs a key that comes with the answer, so nobody can report one they never saw.
 - **No replies by email:** readers look for their number on GitHub. Nothing is listed there until the review is finished.
@@ -214,7 +214,7 @@ Run 6 was asked in two parts, because it reached its $1 spending limit after 54 
 | Other checks | Result |
 |---|---|
 | Dashboard tools against the SQL answers, including the charts' values and the persona profiles | 40 of 40 |
-| Server rules: codes, limits, spending, broken requests, the question log and reports | 69 of 69 |
+| Server rules: codes, limits, spending, broken requests, the question log and reports | 74 of 74 |
 | The same server on Cloudflare, with a pretend AI | 9 of 9 |
 | Live server with the real AI | 5 questions, all right |
 | Accessibility: contrast, names, keyboard, small screens, zoom | Passed after fixes, with checks written for this page |

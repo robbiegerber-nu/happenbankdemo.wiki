@@ -37,8 +37,8 @@
 | [**Executive Scorecard**](#user-content-area-exec) | **5** | 14 | Comparing quarters as well as months, clearer change labels and fairer charts |
 | [**Self-Service & Channel Shift**](#user-content-area-self) | **7** | 16 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **10** | 36 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
-| [**AI chat**](#user-content-area-chat) | **16** | 49 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **52** | **185** | |
+| [**AI chat**](#user-content-area-chat) | **18** | 52 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
+| **Total** | **54** | **188** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -941,6 +941,8 @@ Lets people ask questions in plain English. I iterated by testing it against que
 | **Respond from the ticket** | I couldn't follow how to answer a ticket: it was read on GitHub and answered with commands on my computer | A response is a comment on the private ticket that starts with a set word; instructions on every ticket; a check that the reader's words aren't repeated | 3 |
 | **Misspelled words** | My first live response started with "RESOND", and was silently treated as a private comment | A misspelled or incomplete word gets a reply saying what's wrong | 1 |
 | **Question in the response** | A reader who forgot their question couldn't recognize their public ticket by its number | The question is published with the response; a notice that shows it before sending, with a clear button; earlier reports stay private; questions that look personal are held | 4 |
+| **Comment in the response** | Without their comment, readers couldn't tell whether the response answered it | The comment is published with the question; the comment box, notice and button say so | 2 |
+| **Comment required** | A report without a comment says nothing about what the reader is asking | The form and the server require a comment of at least 10 letters | 1 |
 
 **The pattern:** run 3 passed 45 of 45; run 5, with charts, 52 of 52; and run 6, with personas, 58 of 58. Most of the questions were also used to improve the chat, so none of these predicts how it will do on new ones.
 
