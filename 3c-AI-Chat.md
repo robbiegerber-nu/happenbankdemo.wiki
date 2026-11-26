@@ -25,26 +25,27 @@ The AI doesn't see the database. It can only ask the page for figures, and the p
 
 ```mermaid
 sequenceDiagram
-    participant V as Visitor's browser
-    participant S as Small server
-    participant L as Question log (private)
+    participant B as Browser
+    participant S as Server
     participant C as Claude
-    V->>S: Question (with a pass)
-    S->>L: Saves the question
-    S->>C: Question, fixed rules, list of tools
-    loop Up to 6 rounds, as the AI needs figures
-        C-->>S: "Get phone service level for October 2026"
-        S-->>V: The same request
-        V->>V: Dashboard code works out the figure
-        V->>S: The result
-        S->>C: The result
+    participant L as Log
+    B->>S: Question
+    S->>L: Saves it
+    S->>C: Question, rules,<br/>tools
+    loop Up to 6 times
+        C-->>S: Asks for a figure
+        S-->>B: Passes it on
+        B->>B: Works it out with<br/>the dashboards' code
+        B->>S: Result
+        S->>C: Result
     end
-    C-->>S: A short answer
-    S->>L: Saves the answer, the requests and results, and the label
-    S-->>V: The answer, a reference and a key to report it
-    V->>V: Checks the figures, adds sources
+    C-->>S: Answer
+    S->>L: Saves the answer<br/>and what was used
+    S-->>B: Answer, reference,<br/>report key
+    B->>B: Checks the figures,<br/>adds sources
 ```
 
+- **In words:** the browser sends the question, with a pass from the access code. Claude asks for figures, such as phone service level for October 2026, and the browser works them out with the dashboards' own code. The log is private.
 - **Every step is saved as it happens,** so a question the page never finished is still in the log.
 - **Sample mode never reaches the server:** the prepared questions are answered in the browser, and nothing is logged.
 - **The key** lets only the person who saw an answer report it. What happens next is under [Reporting a problem](#reporting-a-problem).
