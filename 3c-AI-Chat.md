@@ -27,18 +27,27 @@ The AI doesn't see the database. It can only ask the page for figures, and the p
 sequenceDiagram
     participant V as Visitor's browser
     participant S as Small server
+    participant L as Question log (private)
     participant C as Claude
     V->>S: Question (with a pass)
+    S->>L: Saves the question
     S->>C: Question, fixed rules, list of tools
-    C-->>S: "Get phone service level for October 2026"
-    S-->>V: The same request
-    V->>V: Dashboard code works out the figure
-    V->>S: The result
-    S->>C: The result
+    loop Up to 6 rounds, as the AI needs figures
+        C-->>S: "Get phone service level for October 2026"
+        S-->>V: The same request
+        V->>V: Dashboard code works out the figure
+        V->>S: The result
+        S->>C: The result
+    end
     C-->>S: A short answer
-    S-->>V: The answer
+    S->>L: Saves the answer, the requests and results, and the label
+    S-->>V: The answer, a reference and a key to report it
     V->>V: Checks the figures, adds sources
 ```
+
+- **Every step is saved as it happens,** so a question the page never finished is still in the log.
+- **Sample mode never reaches the server:** the prepared questions are answered in the browser, and nothing is logged.
+- **The key** lets only the person who saw an answer report it. What happens next is under [Reporting a problem](#reporting-a-problem).
 
 | Tool | What it answers |
 |---|---|
@@ -153,6 +162,28 @@ A script works out every logged figure again and compares. **The SQL comes from 
 ## Reporting a problem
 
 Every logged answer, including "can't answer" and failed ones, has a button to report a problem or ask for more information.
+
+```mermaid
+sequenceDiagram
+    participant R as Reader
+    participant A as Ask the data (page, server, log)
+    participant D as Daily check (my computer)
+    participant P as Private ticket
+    participant H as Person handling it
+    participant G as Public GitHub issue
+    R->>A: Reason, comment, which earlier questions to show
+    A-->>R: Report number, such as QA-0003
+    D->>A: 9 a.m.: copies the log, checks every figure
+    D->>P: Full ticket: conversation, comment, check, SQL
+    H->>P: Comments "RESPOND no problem: ..."
+    D->>G: Next run: the response, with what the reader agreed to show
+    D->>P: Link to the response, and a rocket
+    R->>G: Finds the response by its number
+    H->>P: Comments "CLOSE: ..."
+    D->>G: Next run: posts the note, closes both
+```
+
+The daily check runs on my computer at 9 a.m., or when it's next switched on. A response written in the private ticket goes out on the next run, so it should be written at least a day before it's due.
 
 | Step | What happens |
 |---|---|
