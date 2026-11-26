@@ -36,10 +36,10 @@
 | [**Landing page**](#user-content-area-landing) | **4** | 8 | Putting content first, making every click do what its name says, and keeping the pictures current |
 | [**Executive Scorecard**](#user-content-area-exec) | **5** | 14 | Comparing quarters as well as months, clearer change labels and fairer charts |
 | [**Self-Service & Channel Shift**](#user-content-area-self) | **7** | 16 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
-| [**Service & Access Operations**](#user-content-area-service) | **2** | 4 | Explaining the gaps and spikes on the daily chart, and showing the trend beneath them |
+| [**Service & Access Operations**](#user-content-area-service) | **3** | 5 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **10** | 36 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **22** | 67 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **60** | **207** | |
+| **Total** | **61** | **208** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -728,7 +728,7 @@ The containment trend also starts at zero now, with [every other chart](#user-co
 
 ### Service & Access Operations
 
-**2 iterations · 4 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/service.html)
+**3 iterations · 5 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/service.html)
 
 Shows when and where customers wait, one channel at a time.
 
@@ -736,10 +736,28 @@ Shows when and where customers wait, one channel at a time.
 |---|---|---|:---:|
 | [**v1.3**](#user-content-service-v1-3) | The daily line looked broken, and only a line of small print said why | Closed days are shaded gray, named in the key, and listed in the table | 1 |
 | [**v1.4**](#user-content-service-v1-4) | Saturdays still jumped up, holidays looked like odd days, and the weekly pattern hid the trend | Short-hours days striped, open holidays marked, and an optional weekly average | 3 |
+| [**v1.5**](#user-content-service-v1-5) | I clicked a heatmap square and the table below didn't change | The table follows the picked day and outlines the picked time | 1 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 and 1.2 came from the shared rounds under [Operational dashboards](#user-content-area-ops), so this dashboard's own changes start at v1.3.
 
 #### Details
+
+<a name="service-v1-5"></a>
+
+<details>
+<summary><b>v1.5 &middot; A heatmap click the table answers</b> &nbsp;(1 change)</summary>
+
+**What I noticed:** clicking a square in the heatmap did filter the page, but the cards, the daily chart and the queue table are above or further down. The table right under the heatmap, the one I was looking at, stayed the same. It ignored the click on purpose, like the heatmap, so it would keep listing every day.
+
+| Change | Why | Type |
+|---|---|---|
+| **The time slot table follows the picked day and outlines the picked time.** Its title and note name the day and say the heatmap still shows every day. A picked time outside the top 10 is added last with its rank, such as "(51st)". Clicking a row picks it, and clicking it again clears it, like the heatmap. The heatmap's own note now says the click filters the page and that the table follows | A click should change what you're looking at, and the list should still say how far it is narrowed | Clarity |
+
+"Share of all" still compares with all days, so the shares stay comparable after a day is picked. The CSV downloads the rows for the picked day.
+
+**How it was checked:** a picked cell in the top 10 (Tuesday 11:45 am) and outside it (Tuesday 7:30 pm, 51st); clicking a row, and clicking it again to clear; no console errors. The landing page picture was updated.
+
+</details>
 
 <a name="service-v1-4"></a>
 
