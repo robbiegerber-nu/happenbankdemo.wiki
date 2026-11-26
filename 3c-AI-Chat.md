@@ -45,7 +45,7 @@ sequenceDiagram
 | **Get a metric** | One KPI for a period, with its target and a comparison |
 | **Breakdown** | A KPI by channel, queue, reason, persona and so on, where the data allows |
 | **Score by outcome** | What goes with higher or lower satisfaction |
-| **Launch impact** | What happened after a product launch |
+| **Launch impact** | What happened after a product launch, including service level |
 | **Trend** | A KPI month by month, drawn as a line chart |
 | **Describe the personas** | Who each persona is: description, preferred channel, digital comfort, price sensitivity and typical ages |
 | **Describe the data** | What exists, and how a KPI is defined |
@@ -146,7 +146,7 @@ A script works out every logged figure again and compares. **The SQL comes from 
 | **Not compared** | Events listed beside a result, such as the summer 2025 staffing gap, and fixed notes |
 | **Result** | Match or mismatch for each question, what differs, and the SQL to run it yourself |
 
-**How the checker was tested:** 547 results from the page's own code, across every KPI, filter and launch, all matched the source tables. Then 4,685 results with one value changed were all caught. Earlier runs of that test missed 28 in all: wrong period labels, target labels and one definition. Checks for those were added.
+**How the checker was tested:** 547 results from the page's own code, across every KPI, filter and launch, all matched the source tables. Then 4,730 results with one value changed were all caught. Earlier runs of that test missed 28 in all: wrong period labels, target labels and one definition. Checks for those were added.
 
 **Limit:** a match means the figures are right for what the AI *asked for*. A person still judges whether it asked for the right thing and worded the answer fairly. The checker uses the dashboards' own rounding and target rules, so it wouldn't find a mistake in those.
 
@@ -211,9 +211,16 @@ My AI assistant marked both runs. Two of the six problems were on earlier questi
 
 Run 6 was asked in two parts, because it reached its $1 spending limit after 54 questions. My AI assistant wrote the six new questions along with the fix, and marked the run. One passing answer was longer than it needed to be: asked for average income, it said it didn't have it, then listed all eight profiles.
 
+**Three launch questions were added the same day,** making 61, after a reader's report showed that the chat couldn't give service level after a launch, though the dashboard could.
+
+| Run | Passed | Main fixes after it |
+|---|---|---|
+| 7 | 55 of 61: every figure right, six wording or behavior problems | No overlap claimed unless the data lists one; no staffing split offered; "what happened after" a launch, never "affected"; a chart's values not repeated; times of day "not available here" |
+| 8 | 61 of 61 | – |
+
 | Other checks | Result |
 |---|---|
-| Dashboard tools against the SQL answers, including the charts' values and the persona profiles | 40 of 40 |
+| Dashboard tools against the SQL answers, including the charts' values and the persona profiles | 42 of 42 |
 | Server rules: codes, limits, spending, broken requests, the question log and reports | 78 of 78 |
 | The same server on Cloudflare, with a pretend AI | 9 of 9 |
 | Live server with the real AI | 5 questions, all right |

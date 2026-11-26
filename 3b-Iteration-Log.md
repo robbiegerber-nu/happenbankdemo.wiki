@@ -37,8 +37,8 @@
 | [**Executive Scorecard**](#user-content-area-exec) | **5** | 14 | Comparing quarters as well as months, clearer change labels and fairer charts |
 | [**Self-Service & Channel Shift**](#user-content-area-self) | **7** | 16 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **10** | 36 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
-| [**AI chat**](#user-content-area-chat) | **19** | 56 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **55** | **192** | |
+| [**AI chat**](#user-content-area-chat) | **21** | 64 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
+| **Total** | **57** | **200** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -921,7 +921,7 @@ Afterwards it reported no violations in the states tested, including with tables
 
 **5 iterations · 13 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/chat.html)
 
-Lets people ask questions in plain English. I iterated by testing it against questions with known answers (45 at first, 52 with charts, 58 with personas), and by reviewing the published page.
+Lets people ask questions in plain English. I iterated by testing it against questions with known answers (45 at first, 52 with charts, 58 with personas, 61 with launches), and by reviewing the published page.
 
 | Round | What prompted it | What I changed | Changes |
 |---|---|---|:---:|
@@ -944,8 +944,10 @@ Lets people ask questions in plain English. I iterated by testing it against que
 | **Comment in the response** | Without their comment, readers couldn't tell whether the response answered it | The comment is published with the question; the comment box, notice and button say so | 2 |
 | **Comment required** | A report without a comment says nothing about what the reader is asking | The form and the server require a comment of at least 10 letters | 1 |
 | **Conversation in the ticket** | A report on a follow-up, such as "A monthly line chart will be great", made no sense without the question before it | The whole conversation in the private ticket, each answer checked; the reader chooses which earlier questions are public; the chat's answers in the public response; questions that weren't logged are named | 4 |
+| **Service level after a launch** | Testing reports, I asked which launch had the biggest impact on service level. The chat said it had no such measure, but the launch dashboard does | Service level in launch answers; launches compared, without claiming a cause; a launch that isn't in the data is said not to be there | 3 |
+| **After test run 7** | 55 of 61 passed: every figure right, six wording or behavior problems | No overlap claimed unless the data lists one; no staffing split offered; "what happened after", never "affected"; a chart's values not repeated; times of day are "not available here", with the dashboards that have them | 5 |
 
-**The pattern:** run 3 passed 45 of 45; run 5, with charts, 52 of 52; and run 6, with personas, 58 of 58. Most of the questions were also used to improve the chat, so none of these predicts how it will do on new ones.
+**The pattern:** run 3 passed 45 of 45; run 5, with charts, 52 of 52; run 6, with personas, 58 of 58; and run 8, with launches, 61 of 61. Most of the questions were also used to improve the chat, so none of these predicts how it will do on new ones.
 
 **Details:** [how it was tested and what went wrong](3c-AI-Chat#how-it-was-tested)
 
