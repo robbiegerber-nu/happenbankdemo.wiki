@@ -2,7 +2,7 @@
 
 [Home](Home) › 3 — Dashboards › **3b — Iteration Log**
 
-**On this page:** [1. How I iterate](#user-content-how-i-iterate) · [2. What I've iterated on](#user-content-at-a-glance) · [3. Lessons that became rules](#user-content-rules) · [4. The iterations, area by area](#user-content-areas): [Data Quality Dashboard](#user-content-area-dq) · [Landing page](#user-content-area-landing) · [Executive Scorecard](#user-content-area-exec) · [Self-Service & Channel Shift](#user-content-area-self) · [Operational dashboards](#user-content-area-ops) · [AI chat](#user-content-area-chat)
+**On this page:** [1. How I iterate](#user-content-how-i-iterate) · [2. What I've iterated on](#user-content-at-a-glance) · [3. Lessons that became rules](#user-content-rules) · [4. The iterations, area by area](#user-content-areas): [Data Quality Dashboard](#user-content-area-dq) · [Landing page](#user-content-area-landing) · [Executive Scorecard](#user-content-area-exec) · [Self-Service & Channel Shift](#user-content-area-self) · [Service & Access Operations](#user-content-area-service) · [Operational dashboards](#user-content-area-ops) · [AI chat](#user-content-area-chat)
 
 <a name="how-i-iterate"></a>
 
@@ -36,9 +36,10 @@
 | [**Landing page**](#user-content-area-landing) | **4** | 8 | Putting content first, making every click do what its name says, and keeping the pictures current |
 | [**Executive Scorecard**](#user-content-area-exec) | **5** | 14 | Comparing quarters as well as months, clearer change labels and fairer charts |
 | [**Self-Service & Channel Shift**](#user-content-area-self) | **7** | 16 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
+| [**Service & Access Operations**](#user-content-area-service) | **2** | 4 | Explaining the gaps and spikes on the daily chart, and showing the trend beneath them |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **10** | 36 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **22** | 67 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **58** | **203** | |
+| **Total** | **60** | **207** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -723,13 +724,70 @@ The containment trend also starts at zero now, with [every other chart](#user-co
 
 ---
 
+<a name="area-service"></a>
+
+### Service & Access Operations
+
+**2 iterations · 4 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/service.html)
+
+Shows when and where customers wait, one channel at a time.
+
+| Version | What prompted it | What I changed | Changes |
+|---|---|---|:---:|
+| [**v1.3**](#user-content-service-v1-3) | The daily line looked broken, and only a line of small print said why | Closed days are shaded gray, named in the key, and listed in the table | 1 |
+| [**v1.4**](#user-content-service-v1-4) | Saturdays still jumped up, holidays looked like odd days, and the weekly pattern hid the trend | Short-hours days striped, open holidays marked, and an optional weekly average | 3 |
+
+The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 and 1.2 came from the shared rounds under [Operational dashboards](#user-content-area-ops), so this dashboard's own changes start at v1.3.
+
+#### Details
+
+<a name="service-v1-4"></a>
+
+<details>
+<summary><b>v1.4 &middot; Short days, holidays and the trend beneath them</b> &nbsp;(3 changes)</summary>
+
+**What I noticed:** after closed days were shaded, the line still looked jumpy. Every Saturday reached about 95%, Veterans Day had half the usual calls, and the weekly pattern made it hard to see whether service level was improving.
+
+| Change | Why | Type |
+|---|---|---|
+| **Short-hours days are striped,** with "Short hours" in the key. Hovering says when the center was open and when it usually is (Saturday 8:00 am – 5:00 pm, weekdays 7:00 am – 9:00 pm), and the table has a Note column | A Saturday at 95% is a shorter, quieter day, not a better one | Clarity |
+| **Holidays the center stays open are marked** with a dotted line and "Holiday, open" in the key. The hover text and table give the holiday's name; closed holidays are named too, such as "Closed: Christmas Day" | A lighter day has a reason on the page, so it isn't mistaken for a problem | Clarity |
+| **An optional "Weekly average",** off by default and kept in a copied link. Each Monday-to-Sunday week is one flat line across its open days, so it breaks on Sundays like the daily line, which fades behind it. It counts every contact that week, so a short Saturday weighs less than a full weekday. For contacts offered it is the average per open day. Hovering gives the week's dates and says when only part of the week is loaded | Shows the direction under the weekly up-and-down | Insight |
+
+**First try, changed:** the average was first a rolling 7-day line. It moved every day and ran straight across closed Sundays, which read as a second, confusing trend. A flat line per week answers the question more directly: was this week better than last?
+
+Opening hours come from the data: the first and last 15 minutes with contacts on the channel. A day counts as short when it is open less than 80% as long as the most common day. Holiday names come from the date table the Data Quality Dashboard already uses.
+
+**How it was checked:** phone and chat; 7, 30 and 90 days; November 2026 (Veterans Day), November 2025 (Thanksgiving, a closed Thursday inside one week) and December 2025 (Christmas Day); service level and contacts offered; table view and CSV columns; average on and off, and kept in the link; light and dark mode; no console errors. The landing page picture was updated.
+
+</details>
+
+<a name="service-v1-3"></a>
+
+<details>
+<summary><b>v1.3 &middot; Closed days you can see</b> &nbsp;(1 change)</summary>
+
+**What I noticed:** on the "by day" chart, the line stopped every Sunday and on holidays. The only explanation was "the line breaks on closed days" at the end of the subtitle, so the gaps looked like missing data.
+
+| Change | Why | Type |
+|---|---|---|
+| **Closed days are shaded light gray,** with "Closed" in the key. Hovering a band names the day, and on wide charts the band is labeled. The table view lists closed days as "Closed", and the subtitle says "gray days are closed, so the line breaks there" | Readers can see at a glance that a gap is a closed day, not a problem with the data | Clarity |
+
+A day counts as closed when the channel had no contacts at all that day, whatever queue, day or time is selected. Phone is closed on Sundays and on Christmas Day. Chat follows its own hours.
+
+**How it was checked:** phone and chat; 7-day, 30-day and December 2025 views (Christmas Day is shaded); table view; light and dark mode; no console errors. The landing page picture was updated.
+
+</details>
+
+---
+
 <a name="area-ops"></a>
 
 ### Operational dashboards
 
 **10 iterations · 36 changes** · [See all ten](https://robbiegerber-nu.github.io/happenbankdemo/)
 
-Ten dashboards. The [Executive Scorecard](#user-content-area-exec) and [Self-Service & Channel Shift](#user-content-area-self) have since had their own updates; the rest have had only the rounds below, all shared except the last. They share one design, so each round below improved several of them at once.
+Ten dashboards. The [Executive Scorecard](#user-content-area-exec), [Self-Service & Channel Shift](#user-content-area-self) and [Service & Access Operations](#user-content-area-service) have since had their own updates; the rest have had only the rounds below, all shared except the last. They share one design, so each round below improved several of them at once.
 
 | Round | What prompted it | What I changed | Changes |
 |---|---|---|:---:|
