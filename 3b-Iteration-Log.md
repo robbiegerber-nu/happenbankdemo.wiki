@@ -37,10 +37,10 @@
 | [**Executive Scorecard**](#user-content-area-exec) | **6** | 15 | Comparing quarters as well as months, clearer change labels and fairer charts |
 | [**Self-Service & Channel Shift**](#user-content-area-self) | **8** | 17 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
 | [**Service & Access Operations**](#user-content-area-service) | **7** | 9 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
-| [**Workforce Management**](#user-content-area-workforce) | **1** | 1 | Making it clear how far each day was from target |
+| [**Workforce Management**](#user-content-area-workforce) | **2** | 2 | Making it clear how far each day was from target, and clicks that undo cleanly |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **13** | 42 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **23** | 68 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **72** | **222** | |
+| **Total** | **73** | **223** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -882,17 +882,37 @@ A day counts as closed when the channel had no contacts at all that day, whateve
 
 ### Workforce Management
 
-**1 iteration · 1 change** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/workforce.html)
+**2 iterations · 2 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/workforce.html)
 
 Shows whether we have the right people at the right time: adherence, shrinkage, occupancy and staffing.
 
 | Version | What prompted it | What I changed | Changes |
 |---|---|---|:---:|
+| [**v1.2**](#user-content-workforce-v1-2) | I clicked a day again to clear it, and a black box stayed around it | Only keyboard focus draws an outline on chart marks, on every dashboard | 1 |
 | [**v1.1**](#user-content-workforce-v1-1) | The amber "watch range" under the adherence line was hard to read | The daily chart shows bars above or below the target, with the watch range kept | 1 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Its earlier changes came from the shared rounds under [Operational dashboards](#user-content-area-ops), so this dashboard's own changes start at v1.1.
 
 #### Details
+
+<a name="workforce-v1-2"></a>
+
+<details>
+<summary><b>v1.2 &middot; A click that clears leaves nothing behind</b> &nbsp;(1 change)</summary>
+
+**What I noticed:** clicking a day on the daily chart filtered the page and drew a black box around the day. Clicking it again cleared the filter, but the box stayed.
+
+**What was wrong:** the box wasn't the selection. The selected day is shown by an outline on its bar, and that did clear. The box was the browser's own focus outline. After each click the chart redraws and puts focus back on the day you clicked, so keyboard users don't lose their place. The site styles the outline for keyboard focus only, so after a mouse click the browser drew its default black one.
+
+| Change | Why | Type |
+|---|---|---|
+| **Chart marks show a focus outline only when you're using the keyboard.** A mouse click leaves just the selection outline on the bar, which goes away when the day is cleared. Moving with the arrow keys still shows the blue outline | What's on the chart should match what's selected | Correctness |
+
+The fix is in the shared stylesheet, so it applies to clickable chart marks on every dashboard, not just this one.
+
+**How it was checked:** clicking a day and clicking it again (the box no longer appears, and the bar's selection outline comes and goes); the arrow keys and Enter (blue outline, and Enter still picks the day); no console errors.
+
+</details>
 
 <a name="workforce-v1-1"></a>
 
