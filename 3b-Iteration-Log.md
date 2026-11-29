@@ -37,10 +37,10 @@
 | [**Executive Scorecard**](#user-content-area-exec) | **6** | 15 | Comparing quarters as well as months, clearer change labels and fairer charts |
 | [**Self-Service & Channel Shift**](#user-content-area-self) | **8** | 17 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
 | [**Service & Access Operations**](#user-content-area-service) | **7** | 9 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
-| [**Workforce Management**](#user-content-area-workforce) | **3** | 3 | Making it clear how far each day was from target, and showing which day the page is filtered to |
+| [**Workforce Management**](#user-content-area-workforce) | **4** | 4 | Making it clear how far each day was from target, showing which day the page is filtered to, and giving tiles only to metrics that move |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **13** | 42 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **23** | 68 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **74** | **224** | |
+| **Total** | **75** | **225** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -882,12 +882,13 @@ A day counts as closed when the channel had no contacts at all that day, whateve
 
 ### Workforce Management
 
-**3 iterations · 3 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/workforce.html)
+**4 iterations · 4 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/workforce.html)
 
 Shows whether we have the right people at the right time: adherence, shrinkage, occupancy and staffing.
 
 | Version | What prompted it | What I changed | Changes |
 |---|---|---|:---:|
+| [**v1.4**](#user-content-workforce-v1-4) | I couldn't see the value of the conformance tile | Conformance moved under the adherence tile as "Hours worked", where it helps explain adherence | 1 |
 | [**v1.3**](#user-content-workforce-v1-3) | After v1.2 there was no box at all, and I wanted it to show which day the page is filtered to | A box around the picked day, there while the filter is on and gone when it's cleared | 1 |
 | [**v1.2**](#user-content-workforce-v1-2) | I clicked a day again to clear it, and a black box stayed around it | Only keyboard focus draws an outline on chart marks, on every dashboard | 1 |
 | [**v1.1**](#user-content-workforce-v1-1) | The amber "watch range" under the adherence line was hard to read | The daily chart shows bars above or below the target, with the watch range kept | 1 |
@@ -895,6 +896,23 @@ Shows whether we have the right people at the right time: adherence, shrinkage, 
 The first version is described with the [other dashboards](#user-content-ops-0). Its earlier changes came from the shared rounds under [Operational dashboards](#user-content-area-ops), so this dashboard's own changes start at v1.1.
 
 #### Details
+
+<a name="workforce-v1-4"></a>
+
+<details>
+<summary><b>v1.4 &middot; Conformance helps explain adherence</b> &nbsp;(1 change)</summary>
+
+**Question:** what does the conformance tile add?
+
+**What I found:** conformance is logged-in time as a share of scheduled time, at any hour. In principle it shows *why* adherence is low. About 100% means people worked their hours but at the wrong times, below 100% means hours were missed, and above 100% means unplanned extra time. In this data it never moves: every day in October 2026 was 100.0–100.4%, every team 100.0–100.5%, and every month since January 2024 100.1–100.3%. It had no target, always said "No change vs prior month", and took a headline tile beside metrics that do change.
+
+| Change | Why | Type |
+|---|---|---|
+| **The Conformance tile is gone. The adherence tile now has a line, "Hours worked: 100.3% of scheduled".** Its info popover explains how to read the two together. Conformance stays a column in the team table and the team CSV. An older link that opens the daily chart on conformance now opens on adherence | The figure now sits where it helps explain adherence, and the tile row holds only metrics that move or have a target | Clarity |
+
+**How it was checked:** phone and chat; a week and a month; a phone-width screen; light and dark mode; the info popover; a link naming conformance; no console errors. The landing page picture shows the "Average day" chart, so it didn't change.
+
+</details>
 
 <a name="workforce-v1-3"></a>
 
