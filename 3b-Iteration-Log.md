@@ -2,7 +2,7 @@
 
 [Home](Home) › 3 — Dashboards › **3b — Iteration Log**
 
-**On this page:** [1. How I iterate](#user-content-how-i-iterate) · [2. What I've iterated on](#user-content-at-a-glance) · [3. Lessons that became rules](#user-content-rules) · [4. The iterations, area by area](#user-content-areas): [Data Quality Dashboard](#user-content-area-dq) · [Landing page](#user-content-area-landing) · [Executive Scorecard](#user-content-area-exec) · [Self-Service & Channel Shift](#user-content-area-self) · [Service & Access Operations](#user-content-area-service) · [Operational dashboards](#user-content-area-ops) · [AI chat](#user-content-area-chat)
+**On this page:** [1. How I iterate](#user-content-how-i-iterate) · [2. What I've iterated on](#user-content-at-a-glance) · [3. Lessons that became rules](#user-content-rules) · [4. The iterations, area by area](#user-content-areas): [Data Quality Dashboard](#user-content-area-dq) · [Landing page](#user-content-area-landing) · [Executive Scorecard](#user-content-area-exec) · [Self-Service & Channel Shift](#user-content-area-self) · [Service & Access Operations](#user-content-area-service) · [Workforce Management](#user-content-area-workforce) · [Operational dashboards](#user-content-area-ops) · [AI chat](#user-content-area-chat)
 
 <a name="how-i-iterate"></a>
 
@@ -37,9 +37,10 @@
 | [**Executive Scorecard**](#user-content-area-exec) | **6** | 15 | Comparing quarters as well as months, clearer change labels and fairer charts |
 | [**Self-Service & Channel Shift**](#user-content-area-self) | **8** | 17 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
 | [**Service & Access Operations**](#user-content-area-service) | **7** | 9 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
+| [**Workforce Management**](#user-content-area-workforce) | **1** | 1 | Making it clear how far each day was from target |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **13** | 42 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **23** | 68 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **71** | **221** | |
+| **Total** | **72** | **222** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -877,13 +878,48 @@ A day counts as closed when the channel had no contacts at all that day, whateve
 
 ---
 
+<a name="area-workforce"></a>
+
+### Workforce Management
+
+**1 iteration · 1 change** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/workforce.html)
+
+Shows whether we have the right people at the right time: adherence, shrinkage, occupancy and staffing.
+
+| Version | What prompted it | What I changed | Changes |
+|---|---|---|:---:|
+| [**v1.1**](#user-content-workforce-v1-1) | The amber "watch range" under the adherence line was hard to read | The daily chart shows bars above or below the target, with the watch range kept | 1 |
+
+The first version is described with the [other dashboards](#user-content-ops-0). Its earlier changes came from the shared rounds under [Operational dashboards](#user-content-area-ops), so this dashboard's own changes start at v1.1.
+
+#### Details
+
+<a name="workforce-v1-1"></a>
+
+<details>
+<summary><b>v1.1 &middot; Bars that measure each day against the target</b> &nbsp;(1 change)</summary>
+
+**What I noticed:** the daily adherence chart was a zoomed-in line with a dashed target at 90% and an amber band below it. I had to ask what the band meant. The question the chart answers is "how far from target was each day?", and a line around a dashed target made me work that out.
+
+| Change | Why | Type |
+|---|---|---|
+| **Metrics with one target (adherence, and staffing vs required) are drawn as bars from the target line.** Days above target are blue bars going up. Days below go down: dark amber inside the watch range (88.0–89.9% for adherence), red-orange below it. The amber watch band is kept between the target line and the watch edge. The left axis reads in points from target (+2 pts, −2 pts); the right axis gives the matching adherence (92%, 88%). The key names each status and the watch range's values. The tooltip and spoken label add the gap, such as "3.6 pts above target" | How far each day was from target, and in which direction, can be read straight off the chart. Being below target and being off target look different | Clarity |
+
+The bars start at the target line, which is the zero of the gap, so the zoomed-axis note and its "Start at zero" button aren't needed for these metrics. Occupancy (a target range with a watch band on each side) and forecast accuracy (within ±10%) keep the line, because a gap from a range would hide where in the range each day landed. Conformance and shrinkage have no target and keep the line too. Days with no one scheduled have no bar. Days with too few agents are drawn as hollow bars, as the dots were. Before building it, I mocked up two versions: bars both ways, and dots above with bars below. I picked bars both ways.
+
+**How it was checked:** adherence for a week, a month and 3 months; staffing; occupancy and shrinkage still drawn as lines; a phone-width screen; light and dark mode; tooltips and spoken labels; no console errors. The landing page picture shows the "Average day" chart, so it didn't change.
+
+</details>
+
+---
+
 <a name="area-ops"></a>
 
 ### Operational dashboards
 
 **13 iterations · 42 changes** · [See all ten](https://robbiegerber-nu.github.io/happenbankdemo/)
 
-Ten dashboards. The [Executive Scorecard](#user-content-area-exec), [Self-Service & Channel Shift](#user-content-area-self) and [Service & Access Operations](#user-content-area-service) have since had their own updates; the rest have had only the rounds below, all shared except the last. They share one design, so each round below improved several of them at once.
+Ten dashboards. The [Executive Scorecard](#user-content-area-exec), [Self-Service & Channel Shift](#user-content-area-self), [Service & Access Operations](#user-content-area-service) and [Workforce Management](#user-content-area-workforce) have since had their own updates; the rest have had only the rounds below, all shared except the last. They share one design, so each round below improved several of them at once.
 
 | Round | What prompted it | What I changed | Changes |
 |---|---|---|:---:|
