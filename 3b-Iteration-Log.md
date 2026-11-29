@@ -36,10 +36,10 @@
 | [**Landing page**](#user-content-area-landing) | **4** | 8 | Putting content first, making every click do what its name says, and keeping the pictures current |
 | [**Executive Scorecard**](#user-content-area-exec) | **6** | 15 | Comparing quarters as well as months, clearer change labels and fairer charts |
 | [**Self-Service & Channel Shift**](#user-content-area-self) | **8** | 17 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
-| [**Service & Access Operations**](#user-content-area-service) | **5** | 7 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
-| [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **11** | 38 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
+| [**Service & Access Operations**](#user-content-area-service) | **6** | 8 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
+| [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **12** | 41 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **23** | 68 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **67** | **215** | |
+| **Total** | **69** | **219** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -57,6 +57,7 @@ Some fixes solve one problem. The best ones also make it harder for the problem 
 | **A trend crossing into a new year hid the year** on most marks ("Nov, Dec, Jan '26"), and month names took space | I asked for it | Every date axis mark shows the year in the shortest form: 11/15/26 for days and weeks, 1/26 for months ([details](#user-content-ops-dates)) |
 | **Cut-off axes made small changes look large** on line charts | I noticed on the containment chart | First, every axis started at zero, but many trends became straight lines. Now trends are zoomed in, say so in plain words and can be switched to start at zero; bars always start at zero ([details](#user-content-ops-zoom)) |
 | **The landing page pictures still showed "better" and "worse"** after the labels changed on the dashboards | I noticed on the landing page | Any change that affects a landing page picture also regenerates it; a script keeps the framing the same ([details](#user-content-landing-v2-1)) |
+| **A period could end part-way through a week or month,** so a half-month was compared with a full one | I asked for complete weeks and months only | Only complete Sunday-to-Saturday weeks and calendar months can be chosen ([details](#user-content-ops-periods)) |
 | **Scheduled staff were counted in the wrong 15 minutes** while all 100 checks passed | Building the Workforce dashboard | Check CON-018 compares the summary with agent schedules ([v3.4](#user-content-v3-4)) |
 | **Five warnings appeared on every run** about history already reviewed | I asked why they were there every day | Every check follows one standard for what counts as a failure or a warning ([v3.2](#user-content-v3-2)) |
 | **Alert titles named a symptom, not the cause** | A dry run with alerts off | Problems are grouped by cause, and rule changes are rehearsed on a copy first ([v3.1](#user-content-v3-1), [v3.2](#user-content-v3-2)) |
@@ -749,7 +750,7 @@ The containment trend also starts at zero now, with [every other chart](#user-co
 
 ### Service & Access Operations
 
-**5 iterations · 7 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/service.html)
+**6 iterations · 8 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/service.html)
 
 Shows when and where customers wait, one channel at a time.
 
@@ -760,10 +761,20 @@ Shows when and where customers wait, one channel at a time.
 | [**v1.5**](#user-content-service-v1-5) | I clicked a heatmap square and the table below didn't change | The table follows the picked day and outlines the picked time | 1 |
 | [**v1.6**](#user-content-service-v1-6) | A reminder that weeks run Sunday to Saturday | The weekly average uses Sunday-to-Saturday weeks | 1 |
 | [**v1.7**](#user-content-service-v1-7) | I asked that every axis mark show the year, as briefly as possible | Short numeric dates with the year on the trend axis (10/18/26, 10/25/26; the 7-day view labels every day the same way) | 1 |
+| [**v1.8**](#user-content-service-v1-8) | I wanted the latest completed performance by week, and only complete periods | Opens on the latest complete week; 1 week, 1 month or 3 months, all complete | 1 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 and 1.2 came from the shared rounds under [Operational dashboards](#user-content-area-ops), so this dashboard's own changes start at v1.3.
 
 #### Details
+
+<a name="service-v1-8"></a>
+
+<details>
+<summary><b>v1.8 &middot; The latest complete week</b> &nbsp;(1 change)</summary>
+
+**What I changed:** the dashboard opened on "last 30 days" ending Nov 15, part-way through a week and a month. It now opens on the latest complete week, Sunday to Saturday (Nov 8–14, 2026), compared with the week before. "7 / 30 / 90 days" became "1 week / 1 month / 3 months": the Ending menu lists the last 52 weeks, or complete months only, and the cards, tables and notes say "vs prior week" (or month, or 3 months). Part of the shared [complete periods](#user-content-ops-periods) round.
+
+</details>
 
 <a name="service-v1-7"></a>
 
@@ -852,7 +863,7 @@ A day counts as closed when the channel had no contacts at all that day, whateve
 
 ### Operational dashboards
 
-**11 iterations · 38 changes** · [See all ten](https://robbiegerber-nu.github.io/happenbankdemo/)
+**12 iterations · 41 changes** · [See all ten](https://robbiegerber-nu.github.io/happenbankdemo/)
 
 Ten dashboards. The [Executive Scorecard](#user-content-area-exec), [Self-Service & Channel Shift](#user-content-area-self) and [Service & Access Operations](#user-content-area-service) have since had their own updates; the rest have had only the rounds below, all shared except the last. They share one design, so each round below improved several of them at once.
 
@@ -868,6 +879,7 @@ Ten dashboards. The [Executive Scorecard](#user-content-area-exec), [Self-Servic
 | [**Sort by**](#user-content-ops-sort) | Self-Service's "Sort by" was useful | The same on nine tables, on six dashboards | 2 |
 | [**Zoomed trends**](#user-content-ops-zoom) | Starting at zero made many trends look like straight lines | Zoomed trends with a plain note and a "Start at zero" button, and a new rule | 3 |
 | [**Dates on axes**](#user-content-ops-dates) | Trends that crossed into a new year hid the year on most marks | Every date axis shows the year in the shortest form (11/15/26, 1/26), on ten dashboards and the AI chat's charts, and a Style Guide rule | 2 |
+| [**Complete periods**](#user-content-ops-periods) | A period could end part-way through a week or month | Complete weeks and months only, on four dashboards, and a Style Guide rule | 3 |
 | **Persona line** | The [AI chat](#user-content-area-chat) now gives each persona's digital comfort, price sensitivity and typical ages, but readers couldn't check them on Customer & Persona Insights | Added all three to the line shown when you filter to one persona, and said that it's a definition, not a measured result | 1 |
 
 **The pattern:** because the dashboards share one design, fixing a problem once could improve several of them.
@@ -893,6 +905,25 @@ Ten dashboards. The [Executive Scorecard](#user-content-area-exec), [Self-Servic
 | **[Product Launch Impact](https://robbiegerber-nu.github.io/happenbankdemo/launch.html)** | What happens after a launch, and for how long? | 16 launches, weekly from 8 weeks before to week 12; volume against expected with seasons removed, handle time, resolution, satisfaction, repeats and service level; mix effects and overlapping launches shown; planned impact against what happened |
 | **[Customer & Persona Insights](https://robbiegerber-nu.github.io/happenbankdemo/personas.html)** | Who contacts us most, how, and who has the worst experience? | Eight measures by persona, segment, age band and digital enrollment, each group against the rest; gaps split into what they ask about and how it turned out; 13-month trends, channel mix, reasons and how often customers contact |
 | **[Self-Service & Channel Shift](https://robbiegerber-nu.github.io/happenbankdemo/selfservice.html)** | Are phone menus and digital channels absorbing demand? | Containment, requests that need no agent, channel share split into real moves and mix, menu tasks against calls for the same need, contacts before and after a menu session, phone reasons the menu doesn't cover |
+
+</details>
+
+<a name="ops-periods"></a>
+
+<details>
+<summary><b>Complete periods &middot; whole weeks and months only</b> &nbsp;(3 changes)</summary>
+
+**Request:** choosing 7 days should mean one complete retail week (Sunday to Saturday), with an Ending menu of Saturdays; choosing 30 or 90 days should mean complete months, so a part-month such as Nov 1–15 can't be picked.
+
+| Change | Why | Type |
+|---|---|---|
+| **Service & Access and Workforce:** "1 week / 1 month / 3 months". Weeks run Sunday to Saturday and the Ending menu lists the last 52, newest first ("Nov 8–14, 2026"); months list complete months only ("Oct 2026", "Aug – Oct 2026"). Both open on the latest complete week. Comparisons are the week, month or 3 months before | A part-period compared with a full one looks like a drop, and a retail week is how the business reads performance | Correctness |
+| **Process Stability Monitor and Agent & Team Coaching:** the partial November ("Latest (Nov 15)", "Nov 2026 (to Nov 15)") is gone; the newest choice is October 2026 | Same rule on every dashboard | Consistency |
+| **Moving between lengths and dashboards keeps your place:** a month becomes the last week ending in it; a week becomes the month its Saturday is in; a chosen week carries between Service & Access and Workforce; older links that name a month or a day still open the nearest complete period | Changing one setting shouldn't send the reader somewhere else | Usability |
+
+The Executive Scorecard, Customer Experience, Self-Service and Driver Explorer already offered complete months only. Product Launch Impact counts weeks from launch day, so it is unchanged. The date-range menu mocked up earlier is kept for a later decision.
+
+**How it was checked:** the period logic on its own (latest week, 52 weeks, 1 and 3 months, the earliest choices, and moving between them); both dashboards switching week to month and back; links naming a month, a day or the latest period; carrying a week from Service & Access to Workforce; Stability and Coaching menus; no console errors. Two landing page pictures were updated.
 
 </details>
 

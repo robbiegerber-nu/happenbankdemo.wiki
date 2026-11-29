@@ -293,22 +293,23 @@ Approved short forms (no others): **AHT** average handle time · **ASA** average
 
 ### Default time windows
 
-**Decision:** each dashboard opens on the period that suits its job. Periods are measured back from the latest data date, and users can change them with the date filter.
+**Decision:** each dashboard opens on the period that suits its job, and **only complete periods can be chosen**: a week runs Sunday to Saturday, and months are calendar months. A week or month still in progress is never offered.
 
 | Dashboard | Opens on | Trend context |
 |---|---|---|
 | Executive Scorecard | Last full calendar month; can switch to calendar quarters | Month: 13-month sparkline per KPI, vs prior month or same month last year. Quarter: 8-quarter sparkline, vs prior quarter or same quarter last year |
-| Service & Access Operations | Last 30 days, daily, one channel at a time (Phone first), because service level targets differ by channel | Interval heatmap for the same 30 days; compared with the 30 days before |
+| Service & Access Operations | Latest complete week (Sunday to Saturday), daily, one channel at a time (Phone first), because service level targets differ by channel. Can switch to 1 or 3 complete months | Interval heatmap for the same period; compared with the week, month or 3 months before. The Ending menu lists the last 52 weeks, or complete months |
 | Performance Driver Explorer | Last full month **vs** the month before | "What changed?" compares the two periods |
-| Process Stability Monitor | Last 6 months, weekly | Baseline defaults to the 6 months before that window, so weekly limits have at least 20 points. Daily is available, but Sundays (email and secure message only, few contacts) widen the daily limits of several KPIs |
-| Workforce Management | Last 30 days, daily, one agent group at a time (Phone first) | Average day by 15 minutes; compared with the 30 days before |
+| Process Stability Monitor | 6 months ending with the last complete month, weekly | Baseline defaults to the 6 months before that window, so weekly limits have at least 20 points. Daily is available, but Sundays (email and secure message only, few contacts) widen the daily limits of several KPIs |
+| Workforce Management | Latest complete week, daily, one agent group at a time (Phone first); can switch to 1 or 3 complete months | Average day by 15 minutes; compared with the week, month or 3 months before |
 | Agent & Team Coaching | Last full month | 6-month trend per agent; quality over 3 months |
 | Customer Experience | Last full month, compared with the month before | 13-month trend. Changes within chance (under 3 standard errors) are neutral, not improved or slipped |
 | Product Launch Impact | Most recent launch, 8 weeks before to week 12 after | Weeks are counted from launch day, not Sunday. Baseline is weeks −8 to −3, before the announcement. Data from November 2026 is left out, because its simulated days repeat October's |
 | Customer & Persona Insights | Last full quarter, compared with the quarter before | 13-month trend per group, all on one scale. Gender, income and language are left out on purpose |
 | Self-Service & Channel Shift | Last 13 months, monthly, ending with the last full month | Compared with the same month last year, because channel use is seasonal |
 
-- "Last full month" means the most recent month with complete data. A partial current month is never the default, so a half-month is never compared with a full one.
+- "Last full month" means the most recent month with complete data. A partial week or month is never offered, so a part-period is never compared with a full one.
+- Choosing a different length keeps your place: a month becomes the last week ending in it, and a week becomes the month its Saturday falls in. A chosen week carries between Service & Access and Workforce; month-only dashboards take the month.
 - The selected period is always printed in the chart subtitle.
 
 ## Layout and navigation
