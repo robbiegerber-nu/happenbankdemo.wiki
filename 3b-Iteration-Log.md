@@ -36,10 +36,10 @@
 | [**Landing page**](#user-content-area-landing) | **4** | 8 | Putting content first, making every click do what its name says, and keeping the pictures current |
 | [**Executive Scorecard**](#user-content-area-exec) | **6** | 15 | Comparing quarters as well as months, clearer change labels and fairer charts |
 | [**Self-Service & Channel Shift**](#user-content-area-self) | **8** | 17 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
-| [**Service & Access Operations**](#user-content-area-service) | **6** | 8 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
-| [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **12** | 41 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
+| [**Service & Access Operations**](#user-content-area-service) | **7** | 9 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
+| [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **13** | 42 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **23** | 68 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **69** | **219** | |
+| **Total** | **71** | **221** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -750,7 +750,7 @@ The containment trend also starts at zero now, with [every other chart](#user-co
 
 ### Service & Access Operations
 
-**6 iterations · 8 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/service.html)
+**7 iterations · 9 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/service.html)
 
 Shows when and where customers wait, one channel at a time.
 
@@ -762,10 +762,28 @@ Shows when and where customers wait, one channel at a time.
 | [**v1.6**](#user-content-service-v1-6) | A reminder that weeks run Sunday to Saturday | The weekly average uses Sunday-to-Saturday weeks | 1 |
 | [**v1.7**](#user-content-service-v1-7) | I asked that every axis mark show the year, as briefly as possible | Short numeric dates with the year on the trend axis (10/18/26, 10/25/26; the 7-day view labels every day the same way) | 1 |
 | [**v1.8**](#user-content-service-v1-8) | I wanted the latest completed performance by week, and only complete periods | Opens on the latest complete week; 1 week, 1 month or 3 months, all complete | 1 |
+| [**v1.9**](#user-content-service-v1-9) | "Compared with the month before" didn't say which month | The comparison is named, with its dates | 1 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 and 1.2 came from the shared rounds under [Operational dashboards](#user-content-area-ops), so this dashboard's own changes start at v1.3.
 
 #### Details
+
+<a name="service-v1-9"></a>
+
+<details>
+<summary><b>v1.9 &middot; Naming the comparison</b> &nbsp;(1 change)</summary>
+
+**Request:** say "compared to the previous month" or "compared to the previous week", and name it with its dates.
+
+| Change | Why | Type |
+|---|---|---|
+| **The page subtitle names the earlier period:** "compared to the previous week, Nov 1–7, 2026", "compared to the previous month, Sep 2026 (Sep 1–30)", "compared to the previous 3 months, May – Jul 2026 (May 1 – Jul 31)" | Readers can see exactly what every "vs prior" figure on the page is measured against, without working it out | Clarity |
+
+The same wording is on Workforce Management and Agent & Team Coaching, which build their subtitle the same way. The Workforce shrinkage note says "the tick marks the previous week" (or month).
+
+**How it was checked:** week, month and 3 months, including a period that crosses a year (Nov 2025 – Jan 2026), on all three dashboards; no console errors.
+
+</details>
 
 <a name="service-v1-8"></a>
 
@@ -863,7 +881,7 @@ A day counts as closed when the channel had no contacts at all that day, whateve
 
 ### Operational dashboards
 
-**12 iterations · 41 changes** · [See all ten](https://robbiegerber-nu.github.io/happenbankdemo/)
+**13 iterations · 42 changes** · [See all ten](https://robbiegerber-nu.github.io/happenbankdemo/)
 
 Ten dashboards. The [Executive Scorecard](#user-content-area-exec), [Self-Service & Channel Shift](#user-content-area-self) and [Service & Access Operations](#user-content-area-service) have since had their own updates; the rest have had only the rounds below, all shared except the last. They share one design, so each round below improved several of them at once.
 
@@ -880,6 +898,7 @@ Ten dashboards. The [Executive Scorecard](#user-content-area-exec), [Self-Servic
 | [**Zoomed trends**](#user-content-ops-zoom) | Starting at zero made many trends look like straight lines | Zoomed trends with a plain note and a "Start at zero" button, and a new rule | 3 |
 | [**Dates on axes**](#user-content-ops-dates) | Trends that crossed into a new year hid the year on most marks | Every date axis shows the year in the shortest form (11/15/26, 1/26), on ten dashboards and the AI chat's charts, and a Style Guide rule | 2 |
 | [**Complete periods**](#user-content-ops-periods) | A period could end part-way through a week or month | Complete weeks and months only, on four dashboards, and a Style Guide rule | 3 |
+| [**Named comparisons**](#user-content-service-v1-9) | "Compared with the month before" didn't say which month | The subtitle names the earlier period and its dates, on three dashboards | 1 |
 | **Persona line** | The [AI chat](#user-content-area-chat) now gives each persona's digital comfort, price sensitivity and typical ages, but readers couldn't check them on Customer & Persona Insights | Added all three to the line shown when you filter to one persona, and said that it's a definition, not a measured result | 1 |
 
 **The pattern:** because the dashboards share one design, fixing a problem once could improve several of them.
