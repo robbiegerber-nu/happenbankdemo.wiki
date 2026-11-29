@@ -354,7 +354,8 @@ The disclaimer banner sits directly under the header on every page, followed by 
 **Decision:** each dashboard's filters sit in a **sticky bar** directly under the disclaimer, which stays visible while scrolling.
 
 - **Order, left to right:** date range first, then the dashboard's filters from broadest to narrowest (channel → queue → site → team), then "Reset to default".
-- **Active filters** show as removable chips with their value ("Channel: Chat ×"). A filter left at its default shows no chip.
+- **Active filters** show as removable chips with their value ("Channel: Chat ×"), under the page title. A filter left at its default shows no chip.
+- **A picked date is the exception:** a day or month clicked on a chart gets its chip in the sticky bar instead, so it stays in view while scrolling (see [Picking a date on a chart](#picking-a-date-on-a-chart)).
 - **Up to about 6 filters** in the bar. A dashboard that needs more (the Performance Driver Explorer) adds a "More filters" dropdown in the same bar rather than a side panel.
 - **Phones:** the bar collapses into a single "Filters (2)" button showing the number of active filters, which opens a full-screen sheet.
 - The bar uses `--surface` with a bottom border, so charts scroll underneath it cleanly in both themes.
@@ -458,12 +459,23 @@ Approved chart types:
 - **Hover (tap on phones):** a tooltip with the exact value, the period, the counts behind a rate ("412 of 5,190 offered"), and the target and status where relevant.
 - **Click a bar, point, cell or legend item:** filters every chart on the dashboard to that value. A chip appears in the filter bar ("Channel: Chat ×").
   - Click the same element again, or remove the chip, to clear it.
-  - **Clicking a month** on a monthly trend shows that month on the whole page. The trend keeps its later months in view, the month is shaded, and a chip shows it. Clicking it again undoes it; removing the chip or clicking the latest month returns to the latest.
+  - **Clicking a month** on a monthly trend shows that month on the whole page. The trend keeps its later months in view, and the month is shown as in [Picking a date on a chart](#picking-a-date-on-a-chart). Clicking it again undoes it; removing the chip or clicking the latest month returns to the latest.
   - **A clicked month is temporary.** Choosing another card or metric returns to the month in the Month list (the latest, unless one was picked), and it isn't carried to other dashboards. A month picked from the list stays, and is carried.
   - Ctrl/Cmd + click adds a second value to the same filter.
   - The clicked element stays fully colored and the others' marks fade to 30% (text turns muted instead, so it keeps its contrast), so the selection is visible on its own chart.
 - **Drill-down is only in the Performance Driver Explorer**, which adds it on top of click-to-filter through its own breadcrumb ("All channels › Phone › Fraud"). Other dashboards never change a chart's level on click.
-- Clickable elements show a pointer cursor and a focus outline, and can be selected with the keyboard.
+- Clickable elements show a pointer cursor and can be selected with the keyboard. The focus outline shows when using the keyboard, not after a mouse click, so a click never leaves a box behind.
+
+### Picking a date on a chart
+
+**Decision:** a day or month clicked on a chart filters the whole page, and it's marked the same way on every dashboard. Today that's a day on Workforce Management and Service & Access Operations, and a month on Customer Experience, Self-Service & Channel Shift and the Performance Driver Explorer.
+
+- **On the chart:** a black box (2px, `--text-primary`) frames the picked day's or month's whole column. It's drawn from the filter itself, so it shows only while the date is picked. Clicking the same date again clears it.
+- **In the sticky filter bar:** a blue chip names it in full: "Day picked: Thursday, Oct 8, 2026 ×" or "Month picked: Aug 2026 ×". It has a 2px brand-blue border and brand-blue text on a 12% brand-blue tint. It isn't a status color, because amber, green and red mean Watch, On target and Off target. Clicking anywhere on the chip clears the date. The date isn't repeated in the chips under the title.
+- **Beside the chip,** a line says where × goes back to, naming it as the filter bar does: "Click × to see all of Nov 8–14, 2026 again" for a picked day, "Click × to go back to the latest month, Oct 2026" for a picked month. On phones the chip and the line each take their own row of the sticky bar.
+- **On every pane the date filters,** the title or subtitle names it in the same full form, and wording made for a period fits one date: "Thursday, Oct 8, 2026: required, scheduled and available staff", not "Average day … averaged over 1 day". A note under the tiles says why there's no comparison: "Showing Thursday, Oct 8, 2026 only, so there's no comparison with the previous month." Monthly pages already name the shown month on each pane.
+- **A date with no data,** reachable only by a link, says so on each pane ("No one was scheduled on Sunday, Oct 18, 2026."), instead of showing empty charts.
+- **One implementation:** pages use `Site.pickChip` and the `.selbox` and `.chip.pick` styles in the shared files, so the pattern can't drift between dashboards.
 
 ### Export and sharing
 
@@ -554,7 +566,7 @@ Before each dashboard ships, its screens are checked with protanopia, deuteranop
 ### Keyboard, screen readers and motion
 
 - Everything works by keyboard: Tab order follows the visual order, Esc closes popovers and sheets, Enter or Space activates.
-- Visible focus outline on every interactive element: 2px brand blue with a 2px offset.
+- Visible focus outline on every interactive element when using the keyboard: 2px brand blue with a 2px offset. It isn't drawn after a mouse click.
 - Every chart has a text alternative: a one-sentence summary in its `aria-label` and a "View as table" toggle.
 - Tooltips appear on keyboard focus as well as hover, and don't disappear while the pointer is over them.
 - A "Skip to content" link comes first, focus stays on the same item when a chart redraws, and borders of form controls meet 3 : 1.

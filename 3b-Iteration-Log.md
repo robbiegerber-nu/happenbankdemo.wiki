@@ -35,12 +35,12 @@
 | [**Data Quality Dashboard**](#user-content-area-dq) | **10** | 62 | Making results easy to find and understand, then making every warning worth acting on |
 | [**Landing page**](#user-content-area-landing) | **4** | 8 | Putting content first, making every click do what its name says, and keeping the pictures current |
 | [**Executive Scorecard**](#user-content-area-exec) | **6** | 15 | Comparing quarters as well as months, clearer change labels and fairer charts |
-| [**Self-Service & Channel Shift**](#user-content-area-self) | **8** | 17 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
-| [**Service & Access Operations**](#user-content-area-service) | **7** | 9 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
-| [**Workforce Management**](#user-content-area-workforce) | **7** | 7 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
-| [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **13** | 42 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
+| [**Self-Service & Channel Shift**](#user-content-area-self) | **9** | 18 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
+| [**Service & Access Operations**](#user-content-area-service) | **8** | 10 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
+| [**Workforce Management**](#user-content-area-workforce) | **8** | 8 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
+| [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **14** | 43 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **23** | 68 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **78** | **228** | |
+| **Total** | **82** | **232** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -58,6 +58,7 @@ Some fixes solve one problem. The best ones also make it harder for the problem 
 | **A trend crossing into a new year hid the year** on most marks ("Nov, Dec, Jan '26"), and month names took space | I asked for it | Every date axis mark shows the year in the shortest form: 11/15/26 for days and weeks, 1/26 for months ([details](#user-content-ops-dates)) |
 | **Cut-off axes made small changes look large** on line charts | I noticed on the containment chart | First, every axis started at zero, but many trends became straight lines. Now trends are zoomed in, say so in plain words and can be switched to start at zero; bars always start at zero ([details](#user-content-ops-zoom)) |
 | **The landing page pictures still showed "better" and "worse"** after the labels changed on the dashboards | I noticed on the landing page | Any change that affects a landing page picture also regenerates it; a script keeps the framing the same ([details](#user-content-landing-v2-1)) |
+| **A picked date scrolled out of view,** and each dashboard marked it differently | I lost track of the picked day on Workforce, then asked for it everywhere | A picked day or month gets the same box, sticky blue chip and "Click × to…" line on five dashboards, from shared code and a Style Guide rule ([details](#user-content-ops-picked)) |
 | **A period could end part-way through a week or month,** so a half-month was compared with a full one | I asked for complete weeks and months only | Only complete Sunday-to-Saturday weeks and calendar months can be chosen ([details](#user-content-ops-periods)) |
 | **Scheduled staff were counted in the wrong 15 minutes** while all 100 checks passed | Building the Workforce dashboard | Check CON-018 compares the summary with agent schedules ([v3.4](#user-content-v3-4)) |
 | **Five warnings appeared on every run** about history already reviewed | I asked why they were there every day | Every check follows one standard for what counts as a failure or a warning ([v3.2](#user-content-v3-2)) |
@@ -585,7 +586,7 @@ Part of a [change to every dashboard](#user-content-ops-viz).
 
 ### Self-Service & Channel Shift
 
-**8 iterations · 17 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/selfservice.html)
+**9 iterations · 18 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/selfservice.html)
 
 Follows requests from phone calls to phone menus and digital channels.
 
@@ -599,10 +600,20 @@ Follows requests from phone calls to phone menus and digital channels.
 | [**v1.6**](#user-content-self-v1-6) | Could readers choose the order? | "Sort by" on three tables, where another order answers another question | 1 |
 | [**v1.7**](#user-content-self-v1-7) | Starting every axis at zero made many trends look like straight lines | The trend is zoomed in, says so in plain words, and can be switched to start at zero | 2 |
 | [**v1.8**](#user-content-self-v1-8) | I asked that every axis mark show the year, as briefly as possible | Short numeric dates with the year on the trend axis (both monthly charts: 10/25 … 10/26) | 1 |
+| [**v1.9**](#user-content-self-v1-9) | I asked for a picked date to behave the same on every dashboard | A picked month is boxed on the trend, with a blue "Month picked" chip in the sticky bar | 1 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). It was also part of the rounds under [Operational dashboards](#user-content-area-ops).
 
 #### Details
+
+<a name="self-v1-9"></a>
+
+<details>
+<summary><b>v1.9 &middot; A picked month you can't lose</b> &nbsp;(1 change)</summary>
+
+**What I changed:** a month clicked on the trend now gets the same treatment as a picked day on Workforce. It's boxed on the trend, over the existing shading. A blue "Month picked: Aug 2026 ×" chip sits in the sticky filter bar, and beside it a line reads "Click × to go back to the latest month, Oct 2026". The "Month:" chip under the title is gone, since the sticky one replaces it. Part of the shared [picked dates](#user-content-ops-picked) round.
+
+</details>
 
 <a name="self-v1-8"></a>
 
@@ -751,7 +762,7 @@ The containment trend also starts at zero now, with [every other chart](#user-co
 
 ### Service & Access Operations
 
-**7 iterations · 9 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/service.html)
+**8 iterations · 10 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/service.html)
 
 Shows when and where customers wait, one channel at a time.
 
@@ -764,10 +775,27 @@ Shows when and where customers wait, one channel at a time.
 | [**v1.7**](#user-content-service-v1-7) | I asked that every axis mark show the year, as briefly as possible | Short numeric dates with the year on the trend axis (10/18/26, 10/25/26; the 7-day view labels every day the same way) | 1 |
 | [**v1.8**](#user-content-service-v1-8) | I wanted the latest completed performance by week, and only complete periods | Opens on the latest complete week; 1 week, 1 month or 3 months, all complete | 1 |
 | [**v1.9**](#user-content-service-v1-9) | "Compared with the month before" didn't say which month | The comparison is named, with its dates | 1 |
+| [**v1.10**](#user-content-service-v1-10) | I asked for a picked date to behave the same on every dashboard | A picked day is boxed, gets a blue chip in the sticky bar, and is named on every pane | 1 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 and 1.2 came from the shared rounds under [Operational dashboards](#user-content-area-ops), so this dashboard's own changes start at v1.3.
 
 #### Details
+
+<a name="service-v1-10"></a>
+
+<details>
+<summary><b>v1.10 &middot; The picked day stays in view</b> &nbsp;(1 change)</summary>
+
+**What I changed:** a day clicked on the daily chart now works as it does on Workforce Management:
+- **On the chart:** a black box frames the day.
+- **In the sticky filter bar:** a blue "Day picked: Thursday, Oct 8, 2026 ×" chip, with "Click × to see all of Oct 2026 again" beside it.
+- **Under the tiles:** a note explains that there's no comparison for a single day.
+- **On the panes:** the day is named on the heatmap, the time-slot list, the forecast-and-staffing chart (instead of "Average day … averaged over 1 open day") and the queue table.
+- **A day with no contacts,** such as a Sunday, says "No contacts on Sunday, Oct 18, 2026." instead of showing empty charts.
+
+Part of the shared [picked dates](#user-content-ops-picked) round.
+
+</details>
 
 <a name="service-v1-9"></a>
 
@@ -882,23 +910,33 @@ A day counts as closed when the channel had no contacts at all that day, whateve
 
 ### Workforce Management
 
-**7 iterations · 7 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/workforce.html)
+**8 iterations · 8 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/workforce.html)
 
 Shows whether we have the right people at the right time: adherence, shrinkage, occupancy and staffing.
 
 | Version | What prompted it | What I changed | Changes |
 |---|---|---|:---:|
-| [**v1.7**](#user-content-workforce-v1-7) | The black-and-white "Day picked" chip was easy to miss | A blue chip: brand-blue border and text on a pale blue fill | 1 |
-| [**v1.6**](#user-content-workforce-v1-6) | The "Day picked" chip didn't say how to get back to the whole period | A line beside it: "Click × to see all of Nov 8–14, 2026 again" | 1 |
-| [**v1.5**](#user-content-workforce-v1-5) | After scrolling past the daily chart I lost track of the picked day that filters everything below | A "Day picked" chip in the sticky filter bar, and the day and date named on every pane | 1 |
-| [**v1.4**](#user-content-workforce-v1-4) | I couldn't see the value of the conformance tile | Conformance moved under the adherence tile as "Hours worked", where it helps explain adherence | 1 |
-| [**v1.3**](#user-content-workforce-v1-3) | After v1.2 there was no box at all, and I wanted it to show which day the page is filtered to | A box around the picked day, there while the filter is on and gone when it's cleared | 1 |
-| [**v1.2**](#user-content-workforce-v1-2) | I clicked a day again to clear it, and a black box stayed around it | Only keyboard focus draws an outline on chart marks, on every dashboard | 1 |
 | [**v1.1**](#user-content-workforce-v1-1) | The amber "watch range" under the adherence line was hard to read | The daily chart shows bars above or below the target, with the watch range kept | 1 |
+| [**v1.2**](#user-content-workforce-v1-2) | I clicked a day again to clear it, and a black box stayed around it | Only keyboard focus draws an outline on chart marks, on every dashboard | 1 |
+| [**v1.3**](#user-content-workforce-v1-3) | After v1.2 there was no box at all, and I wanted it to show which day the page is filtered to | A box around the picked day, there while the filter is on and gone when it's cleared | 1 |
+| [**v1.4**](#user-content-workforce-v1-4) | I couldn't see the value of the conformance tile | Conformance moved under the adherence tile as "Hours worked", where it helps explain adherence | 1 |
+| [**v1.5**](#user-content-workforce-v1-5) | After scrolling past the daily chart I lost track of the picked day that filters everything below | A "Day picked" chip in the sticky filter bar, and the day and date named on every pane | 1 |
+| [**v1.6**](#user-content-workforce-v1-6) | The "Day picked" chip didn't say how to get back to the whole period | A line beside it: "Click × to see all of Nov 8–14, 2026 again" | 1 |
+| [**v1.7**](#user-content-workforce-v1-7) | The black-and-white "Day picked" chip was easy to miss | A blue chip: brand-blue border and text on a pale blue fill | 1 |
+| [**v1.8**](#user-content-workforce-v1-8) | I asked for a picked date to behave the same on every dashboard | The chip and box moved into shared code used by five dashboards; the "Date:" chip under the title is gone | 1 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Its earlier changes came from the shared rounds under [Operational dashboards](#user-content-area-ops), so this dashboard's own changes start at v1.1.
 
 #### Details
+
+<a name="workforce-v1-8"></a>
+
+<details>
+<summary><b>v1.8 &middot; The same everywhere</b> &nbsp;(1 change)</summary>
+
+**What I changed:** the picked-day pattern from v1.3–v1.7 moved into the shared files, so four other dashboards use exactly the same code: the box, the blue sticky chip and the "Click × to…" line. The "Date:" chip under the page title is gone, since the sticky chip says the same and stays in view. Part of the shared [picked dates](#user-content-ops-picked) round.
+
+</details>
 
 <a name="workforce-v1-7"></a>
 
@@ -1025,7 +1063,7 @@ The bars start at the target line, which is the zero of the gap, so the zoomed-a
 
 ### Operational dashboards
 
-**13 iterations · 42 changes** · [See all ten](https://robbiegerber-nu.github.io/happenbankdemo/)
+**14 iterations · 43 changes** · [See all ten](https://robbiegerber-nu.github.io/happenbankdemo/)
 
 Ten dashboards. The [Executive Scorecard](#user-content-area-exec), [Self-Service & Channel Shift](#user-content-area-self), [Service & Access Operations](#user-content-area-service) and [Workforce Management](#user-content-area-workforce) have since had their own updates; the rest have had only the rounds below, all shared except the last. They share one design, so each round below improved several of them at once.
 
@@ -1044,6 +1082,7 @@ Ten dashboards. The [Executive Scorecard](#user-content-area-exec), [Self-Servic
 | [**Complete periods**](#user-content-ops-periods) | A period could end part-way through a week or month | Complete weeks and months only, on four dashboards, and a Style Guide rule | 3 |
 | [**Named comparisons**](#user-content-service-v1-9) | "Compared with the month before" didn't say which month | The subtitle names the earlier period and its dates, on three dashboards | 1 |
 | **Persona line** | The [AI chat](#user-content-area-chat) now gives each persona's digital comfort, price sensitivity and typical ages, but readers couldn't check them on Customer & Persona Insights | Added all three to the line shown when you filter to one persona, and said that it's a definition, not a measured result | 1 |
+| [**Picked dates**](#user-content-ops-picked) | Workforce marked a picked day clearly, but other dashboards that let you pick a date didn't | One shared pattern on five dashboards: a box on the chart, a blue sticky chip and a "Click × to…" line, and a Style Guide rule | 1 |
 
 **The pattern:** because the dashboards share one design, fixing a problem once could improve several of them.
 
@@ -1068,6 +1107,23 @@ Ten dashboards. The [Executive Scorecard](#user-content-area-exec), [Self-Servic
 | **[Product Launch Impact](https://robbiegerber-nu.github.io/happenbankdemo/launch.html)** | What happens after a launch, and for how long? | 16 launches, weekly from 8 weeks before to week 12; volume against expected with seasons removed, handle time, resolution, satisfaction, repeats and service level; mix effects and overlapping launches shown; planned impact against what happened |
 | **[Customer & Persona Insights](https://robbiegerber-nu.github.io/happenbankdemo/personas.html)** | Who contacts us most, how, and who has the worst experience? | Eight measures by persona, segment, age band and digital enrollment, each group against the rest; gaps split into what they ask about and how it turned out; 13-month trends, channel mix, reasons and how often customers contact |
 | **[Self-Service & Channel Shift](https://robbiegerber-nu.github.io/happenbankdemo/selfservice.html)** | Are phone menus and digital channels absorbing demand? | Containment, requests that need no agent, channel share split into real moves and mix, menu tasks against calls for the same need, contacts before and after a menu session, phone reasons the menu doesn't cover |
+
+</details>
+
+<a name="ops-picked"></a>
+
+<details>
+<summary><b>Picked dates &middot; One way to show a picked day or month</b> &nbsp;(1 change)</summary>
+
+**Request:** make picking a date on a chart, and the chip that shows it, behave the same anywhere it's available.
+
+**What I found:** five dashboards let you click a date to filter the page. Workforce Management and Service & Access Operations pick a day. Customer Experience, Self-Service & Channel Shift and the Performance Driver Explorer pick a month. Only Workforce had the box, the sticky chip and the "Click × to…" line. The others put a "Date:" or "Month:" chip under the page title, where it scrolls away. The Executive Scorecard, Process Stability, Product Launch Impact, Customer & Persona Insights and Agent & Team Coaching don't filter by a clicked date. The Data Quality Dashboard switches runs, with its own "Back to latest" banner, so it was left as it is.
+
+| Change | Why | Type |
+|---|---|---|
+| **The same marks for a picked date on all five dashboards, from shared code (`Site.pickChip`, `.selbox`, `.chip.pick`).** A black box frames the picked day or month on the chart. A blue chip in the sticky filter bar names it in full ("Day picked: Thursday, Oct 8, 2026 ×", "Month picked: Aug 2026 ×"). A line beside it says where × goes back to: "Click × to see all of Oct 2026 again" for a day, "Click × to go back to the latest month, Oct 2026" for a month. The date chip under the title is gone. On the Driver Explorer's phone view, where most chips are hidden, the picked-month chip still shows. The Style Guide gains a "Picking a date on a chart" rule, and its filter bar and focus outline rules were brought up to date | Whichever dashboard you're on, a picked date looks and clears the same way, and stays in view while you scroll | Consistency |
+
+**How it was checked:** each of the five with a date picked and cleared from the chip; a Service & Access Sunday with no contacts; the Driver Explorer and Service & Access on a phone-width screen; Customer Experience in dark mode; all 13 pages loading without errors. Two bugs were caught along the way, one where a new name clashed with an existing one and one where a comment hid the rest of a line, and both were fixed before release. The landing page pictures show no picked date, so they didn't change.
 
 </details>
 
