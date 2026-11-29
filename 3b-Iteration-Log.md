@@ -37,10 +37,10 @@
 | [**Executive Scorecard**](#user-content-area-exec) | **6** | 15 | Comparing quarters as well as months, clearer change labels and fairer charts |
 | [**Self-Service & Channel Shift**](#user-content-area-self) | **8** | 17 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
 | [**Service & Access Operations**](#user-content-area-service) | **7** | 9 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
-| [**Workforce Management**](#user-content-area-workforce) | **5** | 5 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
+| [**Workforce Management**](#user-content-area-workforce) | **6** | 6 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **13** | 42 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **23** | 68 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **76** | **226** | |
+| **Total** | **77** | **227** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -882,12 +882,13 @@ A day counts as closed when the channel had no contacts at all that day, whateve
 
 ### Workforce Management
 
-**5 iterations · 5 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/workforce.html)
+**6 iterations · 6 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/workforce.html)
 
 Shows whether we have the right people at the right time: adherence, shrinkage, occupancy and staffing.
 
 | Version | What prompted it | What I changed | Changes |
 |---|---|---|:---:|
+| [**v1.6**](#user-content-workforce-v1-6) | The "Day picked" chip didn't say how to get back to the whole period | A line beside it: "Click × to see all of Nov 8–14, 2026 again" | 1 |
 | [**v1.5**](#user-content-workforce-v1-5) | After scrolling past the daily chart I lost track of the picked day that filters everything below | A "Day picked" chip in the sticky filter bar, and the day and date named on every pane | 1 |
 | [**v1.4**](#user-content-workforce-v1-4) | I couldn't see the value of the conformance tile | Conformance moved under the adherence tile as "Hours worked", where it helps explain adherence | 1 |
 | [**v1.3**](#user-content-workforce-v1-3) | After v1.2 there was no box at all, and I wanted it to show which day the page is filtered to | A box around the picked day, there while the filter is on and gone when it's cleared | 1 |
@@ -897,6 +898,21 @@ Shows whether we have the right people at the right time: adherence, shrinkage, 
 The first version is described with the [other dashboards](#user-content-ops-0). Its earlier changes came from the shared rounds under [Operational dashboards](#user-content-area-ops), so this dashboard's own changes start at v1.1.
 
 #### Details
+
+<a name="workforce-v1-6"></a>
+
+<details>
+<summary><b>v1.6 &middot; How to get back to the whole period</b> &nbsp;(1 change)</summary>
+
+**Request:** next to the "Day picked" chip, say that clicking × returns to the whole period. I chose from four wordings. The one I picked names the period, so it says exactly where you'll land.
+
+| Change | Why | Type |
+|---|---|---|
+| **A line beside the chip reads "Click × to see all of Nov 8–14, 2026 again".** It names the period as the Ending menu does: "Nov 8–14, 2026" for a week, "Oct 2026" for a month, "Aug – Oct 2026" for 3 months. The chip's spoken label says the same. On a phone the line sits under the chip | Readers know the chip is the way back, and what they'll see when they use it | Clarity |
+
+**How it was checked:** a week, a month and 3 months; no day picked (no line); a phone-width screen; no console errors.
+
+</details>
 
 <a name="workforce-v1-5"></a>
 
