@@ -34,13 +34,13 @@
 |---|:---:|:---:|---|
 | [**Data Quality Dashboard**](#user-content-area-dq) | **10** | 62 | Making results easy to find and understand, then making every warning worth acting on |
 | [**Landing page**](#user-content-area-landing) | **4** | 8 | Putting content first, making every click do what its name says, and keeping the pictures current |
-| [**Executive Scorecard**](#user-content-area-exec) | **6** | 15 | Comparing quarters as well as months, clearer change labels and fairer charts |
+| [**Executive Scorecard**](#user-content-area-exec) | **7** | 19 | Comparing quarters as well as months, clearer change labels and fairer, labelled charts |
 | [**Self-Service & Channel Shift**](#user-content-area-self) | **9** | 18 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
 | [**Service & Access Operations**](#user-content-area-service) | **8** | 10 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
 | [**Workforce Management**](#user-content-area-workforce) | **10** | 10 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **14** | 43 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **23** | 68 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **84** | **234** | |
+| **Total** | **85** | **238** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -468,7 +468,7 @@ The other six showed no old labels, so they were left alone.
 
 ### Executive Scorecard
 
-**6 iterations · 15 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/executive.html)
+**7 iterations · 19 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/executive.html)
 
 One page for leaders: 17 KPIs against target.
 
@@ -480,10 +480,33 @@ One page for leaders: 17 KPIs against target.
 | [**v1.4**](#user-content-exec-v1-4) | A review against data visualization practices | Contacts drawn per day, and a key to the events | 2 |
 | [**v1.5**](#user-content-exec-v1-5) | Starting at zero made trends look like straight lines | Trends are zoomed in, say so, and can start at zero | 1 |
 | [**v1.6**](#user-content-exec-v1-6) | I asked that every axis mark show the year, as briefly as possible | Short numeric dates with the year on the trend axis (12/25, 1/26; quarters stay Q1 '26) | 1 |
+| [**v1.7**](#user-content-exec-v1-7) | I found the breakdown under each trend confusing: dashed lines with no explanation, no axis and no headings | Column headings, a value axis, a named target, and a gap-to-target column | 4 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). It was also part of the rounds under [Operational dashboards](#user-content-area-ops).
 
 #### Details
+
+<a name="exec-v1-7"></a>
+
+<details>
+<summary><b>v1.7 &middot; A breakdown that explains itself</b> &nbsp;(4 changes)</summary>
+
+**Request:** make the breakdown under each KPI's trend (for example, occupancy by site) easier to read, with an axis and column headings where they help. I chose labelled bars from three options; the others were a zoomed dot plot and a table only.
+
+| Change | Why | Type |
+|---|---|---|
+| **Column headings** (site, queue, reason or category; the KPI; Value; Gap to target; Status) **and a value axis** above the bars | Nothing said what each column or bar length meant | Clarity |
+| **The target is named:** a shaded band for a target range, a dashed line for a single target, both explained in the line under the title and in a key | Two unlabelled dashed lines looked like gridlines | Clarity |
+| **Gap to target column,** e.g. "4.5 pts under", or "Met" | Bars start at zero, so a 2-point miss is hard to see; the number says it | Insight |
+| **Status in full words** ("✕ Off target", "! Watch"). **On phones,** the name, value and status share a line, with a full-width bar under it | "✕ off" was terse, and the columns overlapped at phone width | Usability |
+
+Applies to every KPI's breakdown, by queue, contact reason, complaint category or site. Bars still start at zero, and the order is unchanged: the weakest first.
+
+![Executive Scorecard v1.7: occupancy by site, with headings, an axis, the target range and gap to target](images/executive-v1.7.png)
+
+**How it was checked:** occupancy, phone service level, NPS (which goes below zero), complaints (no target), customer satisfaction and first contact resolution, at desktop and phone widths, in light and dark mode. No labels overlap. axe-core found no violations in the breakdown and left some text contrast undecided. The Home page picture shows only the tiles, so it didn't need regenerating.
+
+</details>
 
 <a name="exec-v1-6"></a>
 
