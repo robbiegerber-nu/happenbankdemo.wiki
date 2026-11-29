@@ -37,10 +37,10 @@
 | [**Executive Scorecard**](#user-content-area-exec) | **6** | 15 | Comparing quarters as well as months, clearer change labels and fairer charts |
 | [**Self-Service & Channel Shift**](#user-content-area-self) | **9** | 18 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
 | [**Service & Access Operations**](#user-content-area-service) | **8** | 10 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
-| [**Workforce Management**](#user-content-area-workforce) | **9** | 9 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
+| [**Workforce Management**](#user-content-area-workforce) | **10** | 10 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **14** | 43 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **23** | 68 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **83** | **233** | |
+| **Total** | **84** | **234** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -910,7 +910,7 @@ A day counts as closed when the channel had no contacts at all that day, whateve
 
 ### Workforce Management
 
-**9 iterations · 9 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/workforce.html)
+**10 iterations · 10 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/workforce.html)
 
 Shows whether we have the right people at the right time: adherence, shrinkage, occupancy and staffing.
 
@@ -925,10 +925,26 @@ Shows whether we have the right people at the right time: adherence, shrinkage, 
 | [**v1.7**](#user-content-workforce-v1-7) | The black-and-white "Day picked" chip was easy to miss | A blue chip: brand-blue border and text on a pale blue fill | 1 |
 | [**v1.8**](#user-content-workforce-v1-8) | I asked for a picked date to behave the same on every dashboard | The chip and box moved into shared code used by five dashboards; the "Date:" chip under the title is gone | 1 |
 | [**v1.9**](#user-content-workforce-v1-9) | The shrinkage chart had no axis, and I couldn't tell how different the reasons were or what the tick meant | An axis, a key for the tick, each change in points, and unplanned and planned grouped with subtotals | 1 |
+| [**v1.10**](#user-content-workforce-v1-10) | The shrinkage chart's two number columns had no headers | Two-line headers: "Share / Nov 8–14" and "Change vs / Nov 1–7" | 1 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Its earlier changes came from the shared rounds under [Operational dashboards](#user-content-area-ops), so this dashboard's own changes start at v1.1.
 
 #### Details
+
+<a name="workforce-v1-10"></a>
+
+<details>
+<summary><b>v1.10 &middot; Headers on the number columns</b> &nbsp;(1 change)</summary>
+
+**Request:** label the two number columns so it's clear the first is the period shown and the second compares it with the earlier period. I chose from four wordings and looked at a mockup. The one-line headers ran too long, so they were split onto two lines.
+
+| Change | Why | Type |
+|---|---|---|
+| **Two-line headers over the number columns:** "Share" above the period shown, and "Change vs" above the comparison period, with a thin rule underneath. The dates use their short form and follow the period: "Nov 8–14" and "Nov 1–7" for a week, "Aug 30–Sep 5" for a week that crosses months, "Oct 2026" for a month, "Aug–Oct 2026" for 3 months (the year is dropped on phones). With a day picked, only "Share / Thu, Nov 12" shows. The shares are now right-aligned under their header | Each column says what it is and which period it covers, without long lines | Clarity |
+
+**How it was checked:** a week, a week crossing months, a month, 3 months, a picked day, a phone-width screen (week and 3 months) and dark mode; no console errors.
+
+</details>
 
 <a name="workforce-v1-9"></a>
 
