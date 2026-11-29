@@ -37,10 +37,10 @@
 | [**Executive Scorecard**](#user-content-area-exec) | **6** | 15 | Comparing quarters as well as months, clearer change labels and fairer charts |
 | [**Self-Service & Channel Shift**](#user-content-area-self) | **8** | 17 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
 | [**Service & Access Operations**](#user-content-area-service) | **7** | 9 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
-| [**Workforce Management**](#user-content-area-workforce) | **2** | 2 | Making it clear how far each day was from target, and clicks that undo cleanly |
+| [**Workforce Management**](#user-content-area-workforce) | **3** | 3 | Making it clear how far each day was from target, and showing which day the page is filtered to |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **13** | 42 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **23** | 68 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **73** | **223** | |
+| **Total** | **74** | **224** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -882,18 +882,36 @@ A day counts as closed when the channel had no contacts at all that day, whateve
 
 ### Workforce Management
 
-**2 iterations · 2 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/workforce.html)
+**3 iterations · 3 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/workforce.html)
 
 Shows whether we have the right people at the right time: adherence, shrinkage, occupancy and staffing.
 
 | Version | What prompted it | What I changed | Changes |
 |---|---|---|:---:|
+| [**v1.3**](#user-content-workforce-v1-3) | After v1.2 there was no box at all, and I wanted it to show which day the page is filtered to | A box around the picked day, there while the filter is on and gone when it's cleared | 1 |
 | [**v1.2**](#user-content-workforce-v1-2) | I clicked a day again to clear it, and a black box stayed around it | Only keyboard focus draws an outline on chart marks, on every dashboard | 1 |
 | [**v1.1**](#user-content-workforce-v1-1) | The amber "watch range" under the adherence line was hard to read | The daily chart shows bars above or below the target, with the watch range kept | 1 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Its earlier changes came from the shared rounds under [Operational dashboards](#user-content-area-ops), so this dashboard's own changes start at v1.1.
 
 #### Details
+
+<a name="workforce-v1-3"></a>
+
+<details>
+<summary><b>v1.3 &middot; A box that means "filtered to this day"</b> &nbsp;(1 change)</summary>
+
+**What I noticed:** v1.2 removed the stuck box, but then nothing on the chart said the page was filtered. I wanted the box back while a day is picked. Before v1.2 it only showed by accident, as the browser's focus outline.
+
+| Change | Why | Type |
+|---|---|---|
+| **The picked day gets a black box around its whole column,** drawn from the filter itself. It appears when you pick a day, by click or with Enter, and goes away when you clear it, by clicking again, pressing Enter again, removing the "Date" chip or pressing Reset. Keyboard focus keeps its own blue outline | Readers can see that the whole page now shows one day, and which day it is | Clarity |
+
+This is on the Workforce daily chart only, for every metric (bars and lines).
+
+**How it was checked:** picking and clearing a day with the mouse, and with the arrow keys and Enter (the box is there only while the day is picked; the blue focus outline shows only with the keyboard); no console errors.
+
+</details>
 
 <a name="workforce-v1-2"></a>
 
