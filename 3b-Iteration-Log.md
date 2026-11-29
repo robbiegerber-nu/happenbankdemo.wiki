@@ -37,10 +37,10 @@
 | [**Executive Scorecard**](#user-content-area-exec) | **6** | 15 | Comparing quarters as well as months, clearer change labels and fairer charts |
 | [**Self-Service & Channel Shift**](#user-content-area-self) | **8** | 17 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
 | [**Service & Access Operations**](#user-content-area-service) | **7** | 9 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
-| [**Workforce Management**](#user-content-area-workforce) | **6** | 6 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
+| [**Workforce Management**](#user-content-area-workforce) | **7** | 7 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **13** | 42 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **23** | 68 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **77** | **227** | |
+| **Total** | **78** | **228** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -882,12 +882,13 @@ A day counts as closed when the channel had no contacts at all that day, whateve
 
 ### Workforce Management
 
-**6 iterations · 6 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/workforce.html)
+**7 iterations · 7 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/workforce.html)
 
 Shows whether we have the right people at the right time: adherence, shrinkage, occupancy and staffing.
 
 | Version | What prompted it | What I changed | Changes |
 |---|---|---|:---:|
+| [**v1.7**](#user-content-workforce-v1-7) | The black-and-white "Day picked" chip was easy to miss | A blue chip: brand-blue border and text on a pale blue fill | 1 |
 | [**v1.6**](#user-content-workforce-v1-6) | The "Day picked" chip didn't say how to get back to the whole period | A line beside it: "Click × to see all of Nov 8–14, 2026 again" | 1 |
 | [**v1.5**](#user-content-workforce-v1-5) | After scrolling past the daily chart I lost track of the picked day that filters everything below | A "Day picked" chip in the sticky filter bar, and the day and date named on every pane | 1 |
 | [**v1.4**](#user-content-workforce-v1-4) | I couldn't see the value of the conformance tile | Conformance moved under the adherence tile as "Hours worked", where it helps explain adherence | 1 |
@@ -898,6 +899,21 @@ Shows whether we have the right people at the right time: adherence, shrinkage, 
 The first version is described with the [other dashboards](#user-content-ops-0). Its earlier changes came from the shared rounds under [Operational dashboards](#user-content-area-ops), so this dashboard's own changes start at v1.1.
 
 #### Details
+
+<a name="workforce-v1-7"></a>
+
+<details>
+<summary><b>v1.7 &middot; A chip you notice</b> &nbsp;(1 change)</summary>
+
+**Request:** make the "Day picked" chip brighter so it's easier to see. I picked from four mocked-up options: solid blue, a blue tint, solid black, and solid blue with a filter icon. Amber, green and red weren't offered, because on this dashboard they mean Watch, On target and Off target.
+
+| Change | Why | Type |
+|---|---|---|
+| **The chip has a brand-blue border and blue text on a pale blue fill,** a little stronger on hover. Its text contrast is 8.1:1 in light mode and 5.7:1 in dark | It stands out from the gray filter controls without looking like a status | Clarity |
+
+**How it was checked:** light and dark mode, a phone-width screen, and text contrast measured in both modes.
+
+</details>
 
 <a name="workforce-v1-6"></a>
 
