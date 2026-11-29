@@ -37,10 +37,10 @@
 | [**Executive Scorecard**](#user-content-area-exec) | **6** | 15 | Comparing quarters as well as months, clearer change labels and fairer charts |
 | [**Self-Service & Channel Shift**](#user-content-area-self) | **8** | 17 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
 | [**Service & Access Operations**](#user-content-area-service) | **7** | 9 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
-| [**Workforce Management**](#user-content-area-workforce) | **4** | 4 | Making it clear how far each day was from target, showing which day the page is filtered to, and giving tiles only to metrics that move |
+| [**Workforce Management**](#user-content-area-workforce) | **5** | 5 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **13** | 42 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **23** | 68 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **75** | **225** | |
+| **Total** | **76** | **226** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -882,12 +882,13 @@ A day counts as closed when the channel had no contacts at all that day, whateve
 
 ### Workforce Management
 
-**4 iterations · 4 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/workforce.html)
+**5 iterations · 5 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/workforce.html)
 
 Shows whether we have the right people at the right time: adherence, shrinkage, occupancy and staffing.
 
 | Version | What prompted it | What I changed | Changes |
 |---|---|---|:---:|
+| [**v1.5**](#user-content-workforce-v1-5) | After scrolling past the daily chart I lost track of the picked day that filters everything below | A "Day picked" chip in the sticky filter bar, and the day and date named on every pane | 1 |
 | [**v1.4**](#user-content-workforce-v1-4) | I couldn't see the value of the conformance tile | Conformance moved under the adherence tile as "Hours worked", where it helps explain adherence | 1 |
 | [**v1.3**](#user-content-workforce-v1-3) | After v1.2 there was no box at all, and I wanted it to show which day the page is filtered to | A box around the picked day, there while the filter is on and gone when it's cleared | 1 |
 | [**v1.2**](#user-content-workforce-v1-2) | I clicked a day again to clear it, and a black box stayed around it | Only keyboard focus draws an outline on chart marks, on every dashboard | 1 |
@@ -896,6 +897,25 @@ Shows whether we have the right people at the right time: adherence, shrinkage, 
 The first version is described with the [other dashboards](#user-content-ops-0). Its earlier changes came from the shared rounds under [Operational dashboards](#user-content-area-ops), so this dashboard's own changes start at v1.1.
 
 #### Details
+
+<a name="workforce-v1-5"></a>
+
+<details>
+<summary><b>v1.5 &middot; The picked day stays in view</b> &nbsp;(1 change)</summary>
+
+**What I noticed:** picking a day on the daily chart filters every pane below it, but only the box on the chart and a chip under the page title said so. Once I scrolled down, nothing did. The panes even kept their usual wording: "averaged over 1 day", "average FTE per week slot" and "weekly slots average…".
+
+Before building it, I mocked up the eight places it would appear.
+
+| Change | Why | Type |
+|---|---|---|
+| **The picked day is named everywhere it applies, in full ("Thursday, Oct 8, 2026"):** (1) a "Day picked" chip in the sticky filter bar, which stays on screen and clears the day when clicked; (2) a note under the tiles that the change lines are gone because there's no comparison for a single day; (3) the daily chart's subtitle says the rest of the page shows the boxed day; (4) the staff chart's title is the day instead of "Average day", and its subtitle says "on" the day instead of "averaged over 1 day"; (5) "Staff not available, by reason"; (6) the time slots title, with "FTE per 15-minute slot on that day" and "slots on [day] had…" instead of the weekly wording; (7) shrinkage by reason, with "no comparison for a single day"; (8) the teams table | Whichever pane you're reading, it says it shows one day and which day. The wording fits one day instead of an average | Clarity |
+
+A day with no one scheduled can only be reached by a link. Each pane then says "No one was scheduled on Sunday, Oct 18, 2026." instead of showing empty charts. On a phone, the chip gets its own row in the sticky bar.
+
+**How it was checked:** every title, subtitle and note with a working day picked, a Sunday with no one scheduled, and no day picked (unchanged); scrolling down with the chip in view; clearing the day from the chip; a phone-width screen; no console errors. The landing page picture shows the page with no day picked, so it didn't change.
+
+</details>
 
 <a name="workforce-v1-4"></a>
 
