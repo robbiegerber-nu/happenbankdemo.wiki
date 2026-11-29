@@ -34,12 +34,12 @@
 |---|:---:|:---:|---|
 | [**Data Quality Dashboard**](#user-content-area-dq) | **10** | 62 | Making results easy to find and understand, then making every warning worth acting on |
 | [**Landing page**](#user-content-area-landing) | **4** | 8 | Putting content first, making every click do what its name says, and keeping the pictures current |
-| [**Executive Scorecard**](#user-content-area-exec) | **5** | 14 | Comparing quarters as well as months, clearer change labels and fairer charts |
-| [**Self-Service & Channel Shift**](#user-content-area-self) | **7** | 16 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
-| [**Service & Access Operations**](#user-content-area-service) | **3** | 5 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
-| [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **10** | 36 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
-| [**AI chat**](#user-content-area-chat) | **22** | 67 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **61** | **208** | |
+| [**Executive Scorecard**](#user-content-area-exec) | **6** | 15 | Comparing quarters as well as months, clearer change labels and fairer charts |
+| [**Self-Service & Channel Shift**](#user-content-area-self) | **8** | 17 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
+| [**Service & Access Operations**](#user-content-area-service) | **5** | 7 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
+| [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **11** | 38 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
+| [**AI chat**](#user-content-area-chat) | **23** | 68 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
+| **Total** | **67** | **215** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -54,6 +54,7 @@ Some fixes solve one problem. The best ones also make it harder for the problem 
 | **A list looked unsorted** because it was ordered by a column far to the right | I noticed on the channel shift list | Lists are sorted by their main count, largest first, and say so ([details](#user-content-self-v1-5)) |
 | **Clicking a month hid the later ones,** with no way back from the chart | I got stuck using it | Every click can be undone where it was made, and the later months stay in view ([details](#user-content-self-v1-3)) |
 | **A longer month looked like growth:** phone contacts "rose" 3.3% from September to October 2026, but fell 0.1% a day | A review against data visualization practices | Totals are drawn per day, and the change per day is shown ([details](#user-content-ops-viz)) |
+| **A trend crossing into a new year hid the year** on most marks ("Nov, Dec, Jan '26"), and month names took space | I asked for it | Every date axis mark shows the year in the shortest form: 11/15/26 for days and weeks, 1/26 for months ([details](#user-content-ops-dates)) |
 | **Cut-off axes made small changes look large** on line charts | I noticed on the containment chart | First, every axis started at zero, but many trends became straight lines. Now trends are zoomed in, say so in plain words and can be switched to start at zero; bars always start at zero ([details](#user-content-ops-zoom)) |
 | **The landing page pictures still showed "better" and "worse"** after the labels changed on the dashboards | I noticed on the landing page | Any change that affects a landing page picture also regenerates it; a script keeps the framing the same ([details](#user-content-landing-v2-1)) |
 | **Scheduled staff were counted in the wrong 15 minutes** while all 100 checks passed | Building the Workforce dashboard | Check CON-018 compares the summary with agent schedules ([v3.4](#user-content-v3-4)) |
@@ -464,7 +465,7 @@ The other six showed no old labels, so they were left alone.
 
 ### Executive Scorecard
 
-**5 iterations · 14 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/executive.html)
+**6 iterations · 15 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/executive.html)
 
 One page for leaders: 17 KPIs against target.
 
@@ -475,10 +476,20 @@ One page for leaders: 17 KPIs against target.
 | [**v1.3**](#user-content-exec-v1-3) | Cut-off axes can make a change look more dramatic than it is | The trend chart and the small trends on the tiles start at zero | 1 |
 | [**v1.4**](#user-content-exec-v1-4) | A review against data visualization practices | Contacts drawn per day, and a key to the events | 2 |
 | [**v1.5**](#user-content-exec-v1-5) | Starting at zero made trends look like straight lines | Trends are zoomed in, say so, and can start at zero | 1 |
+| [**v1.6**](#user-content-exec-v1-6) | I asked that every axis mark show the year, as briefly as possible | Short numeric dates with the year on the trend axis (12/25, 1/26; quarters stay Q1 '26) | 1 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). It was also part of the rounds under [Operational dashboards](#user-content-area-ops).
 
 #### Details
+
+<a name="exec-v1-6"></a>
+
+<details>
+<summary><b>v1.6 &middot; The year on every month</b> &nbsp;(1 change)</summary>
+
+**What I changed:** the 24-month trend labeled months "Feb", "Mar", with the year only on January. Every mark now reads 2/26, 3/26. Quarter marks already carried the year (Q1 '26) and stay. Every month still fits on a desktop. Part of the shared [dates on axes](#user-content-ops-dates) round.
+
+</details>
 
 <a name="exec-v1-5"></a>
 
@@ -572,7 +583,7 @@ Part of a [change to every dashboard](#user-content-ops-viz).
 
 ### Self-Service & Channel Shift
 
-**7 iterations · 16 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/selfservice.html)
+**8 iterations · 17 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/selfservice.html)
 
 Follows requests from phone calls to phone menus and digital channels.
 
@@ -585,10 +596,20 @@ Follows requests from phone calls to phone menus and digital channels.
 | [**v1.5**](#user-content-self-v1-5) | The channel shift list wasn't in order of contacts | Every list of categories is sorted by its count, largest first | 1 |
 | [**v1.6**](#user-content-self-v1-6) | Could readers choose the order? | "Sort by" on three tables, where another order answers another question | 1 |
 | [**v1.7**](#user-content-self-v1-7) | Starting every axis at zero made many trends look like straight lines | The trend is zoomed in, says so in plain words, and can be switched to start at zero | 2 |
+| [**v1.8**](#user-content-self-v1-8) | I asked that every axis mark show the year, as briefly as possible | Short numeric dates with the year on the trend axis (both monthly charts: 10/25 … 10/26) | 1 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). It was also part of the rounds under [Operational dashboards](#user-content-area-ops).
 
 #### Details
+
+<a name="self-v1-8"></a>
+
+<details>
+<summary><b>v1.8 &middot; The year on every month</b> &nbsp;(1 change)</summary>
+
+**What I changed:** the containment trend and the request mix now label months 10/25 … 10/26, instead of "Oct '25", "Nov" … Part of the shared [dates on axes](#user-content-ops-dates) round.
+
+</details>
 
 <a name="self-v1-7"></a>
 
@@ -728,7 +749,7 @@ The containment trend also starts at zero now, with [every other chart](#user-co
 
 ### Service & Access Operations
 
-**3 iterations · 5 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/service.html)
+**5 iterations · 7 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/service.html)
 
 Shows when and where customers wait, one channel at a time.
 
@@ -737,10 +758,38 @@ Shows when and where customers wait, one channel at a time.
 | [**v1.3**](#user-content-service-v1-3) | The daily line looked broken, and only a line of small print said why | Closed days are shaded gray, named in the key, and listed in the table | 1 |
 | [**v1.4**](#user-content-service-v1-4) | Saturdays still jumped up, holidays looked like odd days, and the weekly pattern hid the trend | Short-hours days striped, open holidays marked, and an optional weekly average | 3 |
 | [**v1.5**](#user-content-service-v1-5) | I clicked a heatmap square and the table below didn't change | The table follows the picked day and outlines the picked time | 1 |
+| [**v1.6**](#user-content-service-v1-6) | A reminder that weeks run Sunday to Saturday | The weekly average uses Sunday-to-Saturday weeks | 1 |
+| [**v1.7**](#user-content-service-v1-7) | I asked that every axis mark show the year, as briefly as possible | Short numeric dates with the year on the trend axis (10/18/26, 10/25/26; the 7-day view labels every day the same way) | 1 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 and 1.2 came from the shared rounds under [Operational dashboards](#user-content-area-ops), so this dashboard's own changes start at v1.3.
 
 #### Details
+
+<a name="service-v1-7"></a>
+
+<details>
+<summary><b>v1.7 &middot; Dates with the year on the daily chart</b> &nbsp;(1 change)</summary>
+
+**What I changed:** the daily chart's marks read 10/18/26, 10/25/26 (each Sunday), instead of "Oct 18". In the 7-day view every day is labeled 11/9/26 … 11/15/26, instead of "Mon 9". Part of the shared [dates on axes](#user-content-ops-dates) round.
+
+</details>
+
+<a name="service-v1-6"></a>
+
+<details>
+<summary><b>v1.6 &middot; Weeks that start on Sunday</b> &nbsp;(1 change)</summary>
+
+**What was wrong:** the [Style Guide](Dashboard-Style-Guide) says weeks run Sunday to Saturday, but the weekly average added in [v1.4](#user-content-service-v1-4) used Monday-to-Sunday weeks.
+
+| Change | Why | Type |
+|---|---|---|
+| **The weekly average uses Sunday-to-Saturday weeks** | Matches the Style Guide and the Process Stability Monitor, so a week means the same thing on every dashboard | Correctness |
+
+Phone and chat are closed on Sundays, so their weekly values didn't change. Channels open on Sundays did: for email, Sunday, Nov 8 now belongs to the week of Nov 8–14, not to the week before.
+
+**Checked across the dashboards:** the Process Stability Monitor already starts weeks on Sunday. Product Launch Impact counts weeks from launch day, an exception the Style Guide allows. No other dashboard groups by week. The database column `cc.dim_date.week_start` still starts on Monday, and no dashboard uses it.
+
+</details>
 
 <a name="service-v1-5"></a>
 
@@ -803,7 +852,7 @@ A day counts as closed when the channel had no contacts at all that day, whateve
 
 ### Operational dashboards
 
-**10 iterations · 36 changes** · [See all ten](https://robbiegerber-nu.github.io/happenbankdemo/)
+**11 iterations · 38 changes** · [See all ten](https://robbiegerber-nu.github.io/happenbankdemo/)
 
 Ten dashboards. The [Executive Scorecard](#user-content-area-exec), [Self-Service & Channel Shift](#user-content-area-self) and [Service & Access Operations](#user-content-area-service) have since had their own updates; the rest have had only the rounds below, all shared except the last. They share one design, so each round below improved several of them at once.
 
@@ -818,6 +867,7 @@ Ten dashboards. The [Executive Scorecard](#user-content-area-exec), [Self-Servic
 | [**Temporary month clicks**](#user-content-self-v1-4) | A clicked month stayed on the next card | The Self-Service change, also made on Customer Experience and the Driver Explorer | 1 |
 | [**Sort by**](#user-content-ops-sort) | Self-Service's "Sort by" was useful | The same on nine tables, on six dashboards | 2 |
 | [**Zoomed trends**](#user-content-ops-zoom) | Starting at zero made many trends look like straight lines | Zoomed trends with a plain note and a "Start at zero" button, and a new rule | 3 |
+| [**Dates on axes**](#user-content-ops-dates) | Trends that crossed into a new year hid the year on most marks | Every date axis shows the year in the shortest form (11/15/26, 1/26), on ten dashboards and the AI chat's charts, and a Style Guide rule | 2 |
 | **Persona line** | The [AI chat](#user-content-area-chat) now gives each persona's digital comfort, price sensitivity and typical ages, but readers couldn't check them on Customer & Persona Insights | Added all three to the line shown when you filter to one persona, and said that it's a definition, not a measured result | 1 |
 
 **The pattern:** because the dashboards share one design, fixing a problem once could improve several of them.
@@ -843,6 +893,24 @@ Ten dashboards. The [Executive Scorecard](#user-content-area-exec), [Self-Servic
 | **[Product Launch Impact](https://robbiegerber-nu.github.io/happenbankdemo/launch.html)** | What happens after a launch, and for how long? | 16 launches, weekly from 8 weeks before to week 12; volume against expected with seasons removed, handle time, resolution, satisfaction, repeats and service level; mix effects and overlapping launches shown; planned impact against what happened |
 | **[Customer & Persona Insights](https://robbiegerber-nu.github.io/happenbankdemo/personas.html)** | Who contacts us most, how, and who has the worst experience? | Eight measures by persona, segment, age band and digital enrollment, each group against the rest; gaps split into what they ask about and how it turned out; 13-month trends, channel mix, reasons and how often customers contact |
 | **[Self-Service & Channel Shift](https://robbiegerber-nu.github.io/happenbankdemo/selfservice.html)** | Are phone menus and digital channels absorbing demand? | Containment, requests that need no agent, channel share split into real moves and mix, menu tasks against calls for the same need, contacts before and after a menu session, phone reasons the menu doesn't cover |
+
+</details>
+
+<a name="ops-dates"></a>
+
+<details>
+<summary><b>Dates on axes &middot; the year on every mark</b> &nbsp;(2 changes)</summary>
+
+**Request:** if a view changes years, every mark should show the year, in the shortest form, to make the most of the space.
+
+| Change | Why | Type |
+|---|---|---|
+| **Every date axis mark shows the year:** days and weeks as M/D/YY (11/15/26), months as M/YY (1/26), with no leading zeros. Marks are thinned, never shortened, when they would touch | A trend that crosses into a new year never hides which year a point is in, and the marks take less room than month names | Clarity |
+| **A Style Guide rule:** numeric dates are for axis marks only; titles, hover text, tables and menus keep "Nov 15, 2026" | Spelled-out months avoid confusing day and month outside the US, and the full date is one hover away | Consistency |
+
+**Where:** Executive Scorecard, Process Stability Monitor, Performance Driver Explorer, Service & Access Operations, Workforce Management, Agent & Team Coaching, Customer Experience, Customer & Persona Insights, Self-Service & Channel Shift, the Data Quality Dashboard (run dates and daily volume) and the AI chat's line charts. Product Launch Impact keeps "week −8 … week 12", because it counts weeks from launch day.
+
+**How it was checked:** every dashboard at desktop and phone width; on phones the closest marks are still 5 pixels apart. The Data Quality run chart needed more room for "10/31/26", so it now labels runs a little further apart. The shared script's version was raised, so browsers load the new labels. Seven landing page pictures were updated. The AI chat's charts were checked in the code, not in a live answer.
 
 </details>
 
@@ -995,7 +1063,7 @@ Afterwards it reported no violations in the states tested, including with tables
 
 ### AI chat
 
-**5 iterations · 13 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/chat.html)
+**6 iterations · 14 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/chat.html)
 
 Lets people ask questions in plain English. I iterated by testing it against questions with known answers (45 at first, 52 with charts, 58 with personas, 61 with launches), and by reviewing the published page.
 
@@ -1023,6 +1091,7 @@ Lets people ask questions in plain English. I iterated by testing it against que
 | **Service level after a launch** | Testing reports, I asked which launch had the biggest impact on service level. The chat said it had no such measure, but the launch dashboard does | Service level in launch answers; launches compared, without claiming a cause; a launch that isn't in the data is said not to be there | 3 |
 | **After test run 7** | 55 of 61 passed: every figure right, six wording or behavior problems | No overlap claimed unless the data lists one; no staffing split offered; "what happened after", never "affected"; a chart's values not repeated; times of day are "not available here", with the dashboards that have them | 5 |
 | **Diagrams** | I asked whether the diagram of how an answer is made was still accurate. It left out the question log, the reference and repeated requests, and nothing showed what happens after a report | The answer diagram updated; a new diagram from a report to a public response; the answer diagram then made a third narrower, with shorter labels, after I found it too wide to read | 3 |
+| **Dates on axes** | The dashboards' axes now show the year on every mark | The chat's line charts label months 1/26, 2/26 like the dashboards ([details](#user-content-ops-dates)) | 1 |
 
 **The pattern:** run 3 passed 45 of 45; run 5, with charts, 52 of 52; run 6, with personas, 58 of 58; and run 8, with launches, 61 of 61. Most of the questions were also used to improve the chat, so none of these predicts how it will do on new ones.
 

@@ -271,7 +271,7 @@ Approved short forms (no others): **AHT** average handle time · **ASA** average
 
 ### Dates and weeks
 
-**Decision:** US-style dates with the month name, and weeks that **start on Sunday**.
+**Decision:** US-style dates with the month name in text, short numeric dates **with the year** on chart axes, and weeks that **start on Sunday**.
 
 | Where | Format | Examples |
 |---|---|---|
@@ -282,8 +282,11 @@ Approved short forms (no others): **AHT** average handle time · **ASA** average
 | Date range | en dash, year once if shared | "Nov 1–15, 2026", "Nov 2025 – Oct 2026" |
 | Time of day | 12-hour with am/pm | "9:30 am", "9–11 am" |
 | Data freshness | date plus time zone | "Data through Nov 15, 2026 · refreshed Nov 16, 6:05 am CT" |
+| **Axis mark, day or week** | `M/D/YY`, no leading zeros | "9/7/25", "11/15/26" |
+| **Axis mark, month** | `M/YY`, no leading zero | "12/25", "1/26" |
 
-- Never use numeric-only dates ("11/15/26"); they are ambiguous outside the US.
+- **Axis marks always show the year**, on every mark, so a change of year is never hidden. They use the shortest numeric form to save space; when marks would touch, label every second (or third) mark rather than drop the year. A weekly axis is labeled by each week's Sunday.
+- **Everywhere else, spell the month out:** titles, subtitles, hover text, tables, menus and notes keep "Nov 15, 2026". Numeric dates are ambiguous outside the US, so they are kept to axis marks, where the full date is one hover away.
 - Day names are shortened to three letters in tight spaces ("Tue").
 
 **Data note:** `cc.dim_date.week_start` uses Postgres `date_trunc('week')`, which starts weeks on **Monday**. Dashboard weekly figures must not use that column. They use a Sunday week start (`full_date - extract(dow FROM full_date)::int`), ideally added to `dim_date` as `week_start_sun` and carried into the dashboard data cubes, so every weekly number on the dashboards agrees.
