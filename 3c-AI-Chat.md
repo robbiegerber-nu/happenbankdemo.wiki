@@ -122,7 +122,7 @@ The check shows that a number came from the dashboards. It can't show that the s
 ## Privacy, safety and cost
 
 - **Keys:** the API key and access code are stored as secrets on the server. They're not in the repository.
-- **Limits on use:** 300 characters a question, 10 questions a conversation, 20 a day per visitor, 30 a day in total, and $15 a month.
+- **Limits on use:** 300 characters a question, 10 questions a conversation, 20 a day per visitor, 30 a day in total, and $50 a month.
 - **Spending:** each call to the AI reserves its expected maximum before it runs and records the estimated cost after, with prices rounded up by a quarter. When the limit is reached, the prepared questions still work.
 - **Conversations:** the working copy is deleted after 30 minutes without use. Questions and answers are also [kept for quality checks](#question-log). Anthropic, which runs Claude, has its own retention rules for the requests it receives.
 - **Visitors:** counted by a code that changes every day; internet addresses aren't kept.
