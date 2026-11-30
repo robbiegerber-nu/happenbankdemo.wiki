@@ -41,7 +41,7 @@ Each number is a phase, and each letter is a page within it.
 | Group | Dashboard | What it shows |
 |---|---|---|
 | **Overview** | [Executive Scorecard](https://robbiegerber-nu.github.io/happenbankdemo/executive.html) | 17 KPIs against target, for leaders |
-|  | [Ask the Data (AI chat)](https://robbiegerber-nu.github.io/happenbankdemo/chat.html) | Ask a question in plain English; prepared questions for everyone, open questions with an access code |
+|  | [Ask the Data (AI chat)](https://robbiegerber-nu.github.io/happenbankdemo/chat.html) | Ask a question in plain English; suggested questions, or your own |
 | **Operations** | [Service & Access Operations](https://robbiegerber-nu.github.io/happenbankdemo/service.html) | Service level, waits, abandons, forecast and staffing by 15 minutes |
 |  | [Workforce Management](https://robbiegerber-nu.github.io/happenbankdemo/workforce.html) | Adherence, shrinkage, occupancy and staffing |
 |  | [Agent & Team Coaching](https://robbiegerber-nu.github.io/happenbankdemo/coaching.html) | Fair comparisons for coaching, agent by agent |

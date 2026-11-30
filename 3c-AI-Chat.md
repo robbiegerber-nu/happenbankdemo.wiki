@@ -10,14 +10,16 @@
 
 ## Two ways to use it
 
-| | Sample mode | With an access code |
+Anyone can ask. Until November 30, 2026, open questions needed an access code.
+
+| | Suggested questions | Your own question |
 |---|---|---|
-| **Who** | Anyone | People I've given a code to |
+| **Who** | Anyone | Anyone, after a quick check that they aren't a bot |
 | **Questions** | 14 prepared questions; the page suggests nine that the data can answer | Any question about the data |
 | **Who writes the answer** | The page, from a fixed sentence and a live calculation | Claude (Claude Opus 5.5), using the page's calculations |
 | **What leaves the browser** | Nothing you type | Your question, and the figures needed to answer it |
 
-Open questions cost money to answer, so they need a code. Sample mode lets everyone else see how the answers work.
+Suggested questions are answered instantly and for free. Your own questions cost money to answer, so they have [daily and monthly limits](#privacy-safety-and-cost). If they're reached, the suggested questions still work.
 
 ## How an answer is made
 
@@ -45,9 +47,9 @@ sequenceDiagram
     B->>B: Checks the figures,<br/>adds sources
 ```
 
-- **In words:** the browser sends the question, with a pass from the access code. Claude asks for figures, such as phone service level for October 2026, and the browser works them out with the dashboards' own code. The log is private.
+- **In words:** the browser sends the question, with a pass it was given after the bot check. Claude asks for figures, such as phone service level for October 2026, and the browser works them out with the dashboards' own code. The log is private.
 - **Every step is saved as it happens,** so a question the page never finished is still in the log.
-- **Sample mode never reaches the server:** the prepared questions are answered in the browser, and nothing is logged.
+- **Suggested questions never reach the server:** they're answered in the browser, and nothing is logged.
 - **The key** lets only the person who saw an answer report it. What happens next is under [Reporting a problem](#reporting-a-problem).
 
 | Tool | What it answers |
@@ -83,7 +85,7 @@ Asked how something has changed, or for a chart, the chat can show one. **The AI
 |---|---|
 | **Dashboard tools, not free queries** | The chat and the dashboards can't disagree, because they run the same calculation |
 | **A small server** | The API key can't be kept on a public web page |
-| **An access code** | Keeps the cost predictable |
+| **Open to anyone, with a bot check** | Anyone can try it. Cloudflare's free bot check (Turnstile) and the limits keep the cost predictable. The access code still works, and the chat can be switched back to needing it without rebuilding |
 | **Nothing about individual agents** | Nothing in this project ranks people; the [coaching dashboard](https://robbiegerber-nu.github.io/happenbankdemo/coaching.html) compares them fairly |
 | **No forecasts** | The data shows what happened, not what will |
 | **The page draws the charts, not the AI** | A chart can't show a number the dashboards don't have |
@@ -121,17 +123,18 @@ The check shows that a number came from the dashboards. It can't show that the s
 
 ## Privacy, safety and cost
 
-- **Keys:** the API key and access code are stored as secrets on the server. They're not in the repository.
+- **Keys:** the API key, the access code and the bot check's secret key are stored as secrets on the server. They're not in the repository.
 - **Limits on use:** 300 characters a question, 10 questions a conversation, 20 a day per visitor, 30 a day in total, and $50 a month.
 - **Spending:** each call to the AI reserves its expected maximum before it runs and records the estimated cost after, with prices rounded up by a quarter. When the limit is reached, the prepared questions still work.
 - **Conversations:** the working copy is deleted after 30 minutes without use. Questions and answers are also [kept for quality checks](#question-log). Anthropic, which runs Claude, has its own retention rules for the requests it receives.
-- **Visitors:** counted by a code that changes every day; internet addresses aren't kept.
+- **Visitors:** counted by their internet address, turned into a code that changes every day; the address itself isn't kept. People sharing a network share a limit.
+- **Bot check:** the first question in a visit runs Cloudflare's Turnstile check. Most people see nothing; some are asked to tick a box. Cloudflare receives information about the browser for that check, under its own privacy policy.
 - **Origin:** the server only accepts browser requests from this site.
 - **Text only:** the AI's answer is shown as text, so it can't add links or code to the page.
 
 ## Question log
 
-Questions asked with an access code are logged, so answers can be checked later. Sample mode isn't logged.
+Questions answered by the AI are logged, so answers can be checked later. Suggested questions aren't logged.
 
 | | |
 |---|---|
@@ -257,11 +260,11 @@ Run 6 was asked in two parts, because it reached its $1 spending limit after 54 
 | The same server on Cloudflare, with a pretend AI | 9 of 9 |
 | Live server with the real AI | 5 questions, all right |
 | Accessibility: contrast, names, keyboard, small screens, zoom | Passed after fixes, with checks written for this page |
-| Accessibility: axe-core 4.14, with the prepared questions open | No violations after one fix shared by every page (the disclaimer is now a named region) |
+| Accessibility: axe-core 4.14, with the suggested questions open | No violations after one fix shared by every page (the disclaimer is now a named region) |
 | The same, with the two chart questions open, light and dark, desktop and phone | No violations |
 | The same, with a persona answer and the report form open, desktop in light and phone in dark | No violations; some text contrast was left undecided |
 | Screen reader on the charts | Not yet done |
-| Screen reader (Narrator), prepared questions | All five steps worked |
+| Screen reader (Narrator), suggested questions | All five steps worked |
 | Screen reader (Narrator), code form and one live answer, on the published page | Worked |
 
 ## What went wrong
@@ -282,7 +285,7 @@ Run 6 was asked in two parts, because it reached its $1 spending limit after 54 
 
 - **It only answers what the tools cover.** It can't run new analysis on the raw data.
 - **It can still word something badly.** Follow the source link before relying on an answer.
-- **The figures are worked out in the visitor's browser.** Someone with a code could alter what they see, but only in their own conversation.
+- **The figures are worked out in the visitor's browser.** Anyone could alter what they see, but only in their own conversation.
 
 **Next:** a searchable copy of the data in the browser, for questions the dashboards don't cover. Its answers would be labelled "Exploratory", and it would hold no agent names or IDs.
 

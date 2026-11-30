@@ -13,7 +13,7 @@ What worked, what I'd do differently, what the project can't do yet, and what co
 | **Data** | 34 months plus 15 daily loads: nearly 6 million contacts, with agents, schedules, surveys, complaints, customers and product launches, all simulated |
 | **Data quality** | 101 checks, 15 daily loads with planted problems, 9 alerts raised and closed ([pipeline](2b-Data-Quality-Pipeline)) |
 | **Dashboards** | 11 live: Data Quality plus 10 operational dashboards ([design](3a-Dashboard-Design)) |
-| **AI chat** | [Ask the data](https://robbiegerber-nu.github.io/happenbankdemo/chat.html): prepared questions for everyone, open questions with an access code ([how it works](3c-AI-Chat)) |
+| **AI chat** | [Ask the data](https://robbiegerber-nu.github.io/happenbankdemo/chat.html): suggested questions, or your own ([how it works](3c-AI-Chat)) |
 | **Documentation** | This wiki, written alongside the work rather than at the end |
 
 ## What worked
