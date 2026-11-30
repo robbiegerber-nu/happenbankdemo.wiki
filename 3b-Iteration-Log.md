@@ -39,8 +39,8 @@
 | [**Service & Access Operations**](#user-content-area-service) | **8** | 10 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
 | [**Workforce Management**](#user-content-area-workforce) | **10** | 10 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **14** | 43 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
-| [**AI chat**](#user-content-area-chat) | **23** | 68 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **85** | **238** | |
+| [**AI chat**](#user-content-area-chat) | **24** | 69 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
+| **Total** | **86** | **239** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -1374,7 +1374,7 @@ Afterwards it reported no violations in the states tested, including with tables
 
 ### AI chat
 
-**6 iterations · 14 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/chat.html)
+**24 iterations · 69 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/chat.html)
 
 Lets people ask questions in plain English. I iterated by testing it against questions with known answers (45 at first, 52 with charts, 58 with personas, 61 with launches), and by reviewing the published page.
 
@@ -1403,6 +1403,7 @@ Lets people ask questions in plain English. I iterated by testing it against que
 | **After test run 7** | 55 of 61 passed: every figure right, six wording or behavior problems | No overlap claimed unless the data lists one; no staffing split offered; "what happened after", never "affected"; a chart's values not repeated; times of day are "not available here", with the dashboards that have them | 5 |
 | **Diagrams** | I asked whether the diagram of how an answer is made was still accurate. It left out the question log, the reference and repeated requests, and nothing showed what happens after a report | The answer diagram updated; a new diagram from a report to a public response; the answer diagram then made a third narrower, with shorter labels, after I found it too wide to read | 3 |
 | **Dates on axes** | The dashboards' axes now show the year on every mark | The chat's line charts label months 1/26, 2/26 like the dashboards ([details](#user-content-ops-dates)) | 1 |
+| **Limits after testing** | I raised the limits while testing reports, then asked for the normal ones back, except spending | 20 questions a day per visitor, 30 in total and 10 reports per visitor again; spending raised from $15 to $50 a month | 1 |
 
 **The pattern:** run 3 passed 45 of 45; run 5, with charts, 52 of 52; run 6, with personas, 58 of 58; and run 8, with launches, 61 of 61. Most of the questions were also used to improve the chat, so none of these predicts how it will do on new ones.
 
