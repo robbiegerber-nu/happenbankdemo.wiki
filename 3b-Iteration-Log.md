@@ -39,10 +39,10 @@
 | [**Service & Access Operations**](#user-content-area-service) | **13** | 16 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
 | [**Workforce Management**](#user-content-area-workforce) | **17** | 17 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
 | [**Agent & Team Coaching**](#user-content-area-coaching) | **12** | 12 | Making the guide to the page easy to find and understand, showing that agents can be clicked, and plainer column names |
-| [**Performance Driver Explorer**](#user-content-area-drivers) | **3** | 3 | Making the drill-down trail appear only when there's somewhere to go back to, naming the metric on the waterfall chart, and showing the change on the small panels |
+| [**Performance Driver Explorer**](#user-content-area-drivers) | **4** | 4 | Making the drill-down trail appear only when there's somewhere to go back to, naming the metric on the waterfall chart, and showing the change on the small panels in time order |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **26** | 73 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **125** | **283** | |
+| **Total** | **126** | **284** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -1602,7 +1602,7 @@ Part of the shared [page help](#user-content-ops-help) round, which gave Process
 
 ### Performance Driver Explorer
 
-**3 iterations · 3 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/drivers.html)
+**4 iterations · 4 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/drivers.html)
 
 Shows what changed in a KPI and what drove it: each change split exactly into a mix part and a rate part, with drill-down, cross-filtering and a 13-month trend.
 
@@ -1611,10 +1611,28 @@ Shows what changed in a KPI and what drove it: each change split exactly into a 
 | [**v1.10**](#user-content-drivers-v1-10) | "All contacts › By queue" under the title looked like something to click, but did nothing before a drill-down | The trail shows only after a drill-down, says "Drilled down to:", and has one "Back" button | 1 |
 | [**v1.11**](#user-content-drivers-v1-11) | I couldn't tell the waterfall chart was a walk of service level: it said "the result" and "a net change" without naming the metric | The title, subtitle, axis and key name the metric, and the subtitle says it's how the result got from one month to the next | 1 |
 | [**v1.12**](#user-content-drivers-v1-12) | In "Other ways to look at it", I couldn't tell what the black tick was, and a 3-point rise was only a few pixels | The bars show the change since the month before from a zero line named for that month, with the result beside each name and a key | 1 |
+| [**v1.13**](#user-content-drivers-v1-13) | The panel headings read "Oct 2026 · Sep 2026", later month first, which isn't how a chart axis reads | Left to right in time order: Sep 2026 on the zero line, then the Oct 2026 result, then the change | 1 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 to 1.9 came from the shared rounds under [Operational dashboards](#user-content-area-ops), among them Month clicks, Temporary month clicks, Picked dates, Page help and Picked from a list, so this dashboard's own changes start at v1.10.
 
 #### Details
+
+<a name="drivers-v1-13"></a>
+
+<details>
+<summary><b>v1.13 &middot; Small panels in time order</b> &nbsp;(1 change)</summary>
+
+**What I noticed:** after v1.12, each panel's headings read "Oct 2026" (the result column, beside the names) and then "Sep 2026" (the zero line). The later month came first, which is hard to read: a chart axis runs from earlier on the left to later on the right.
+
+| Change | Why | Type |
+|---|---|---|
+| **The October result moved to the right of the bars.** Each panel now reads left to right in time order: name, the Sep 2026 zero line and the change bar, the Oct 2026 result, then the change in a column headed "Change". The subtitle reads "Change in phone service level from Sep 2026 to Oct 2026, with the Oct 2026 result and the change at the right" | The months appear in the order a reader expects, earlier to later | Clarity |
+
+The footer version is now v1.13. The landing page picture doesn't show these panels, so it didn't change.
+
+**How it was checked:** in a headless browser on phone and email & secure message service level, speed of answer and contacts offered, with a queue picked, and in an earlier month; rises and falls; light and dark themes; no console errors.
+
+</details>
 
 <a name="drivers-v1-12"></a>
 
