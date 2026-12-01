@@ -40,10 +40,10 @@
 | [**Workforce Management**](#user-content-area-workforce) | **17** | 17 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
 | [**Agent & Team Coaching**](#user-content-area-coaching) | **12** | 12 | Making the guide to the page easy to find and understand, showing that agents can be clicked, and plainer column names |
 | [**Performance Driver Explorer**](#user-content-area-drivers) | **5** | 5 | Making the drill-down trail appear only when there's somewhere to go back to, making the waterfall chart read as a walk of a named metric, and showing the change on the small panels in time order |
-| [**Forecasting & Staffing**](#user-content-area-forecast) | **1** | 8 | A first version that walks through the forecast, handle time, Erlang C and shrinkage, with every input linked to the answer |
+| [**Forecasting & Staffing**](#user-content-area-forecast) | **2** | 9 | A first version that walks through the forecast, handle time, Erlang C and shrinkage, with every input linked to the answer |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **26** | 73 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **128** | **293** | |
+| **Total** | **129** | **294** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -1714,15 +1714,33 @@ The Style Guide's drill-down rule now describes the trail. The footer version is
 
 ### Forecasting & Staffing
 
-**1 iteration · 8 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/forecast.html)
+**2 iterations · 9 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/forecast.html)
 
 Walks through how a staffing number is built, one step at a time: the call forecast, handle time, Erlang C and shrinkage. Every input can be changed, and a bar at the top shows each step's result and how far it moved.
 
 | Version | What prompted it | What I changed | Changes |
 |---|---|---|:---:|
 | [**v1.0**](#user-content-forecast-v1-0) | I wanted one page under Data that shows every forecasting input, why it matters and how the inputs are linked, simply enough for anyone to follow | A new six-step dashboard on real phone history, with a live chain from calls to agents to schedule | 8 |
+| [**v1.1**](#user-content-forecast-v1-1) | After "View as table" and then "View as chart", the daily chart came back narrower than its card | The chart is shown again before it measures its width | 1 |
 
 #### Details
+
+<a name="forecast-v1-1"></a>
+
+<details>
+<summary><b>v1.1 &middot; The daily chart keeps its width after the table</b> &nbsp;(1 change)</summary>
+
+**What I noticed:** in step 1, clicking "View as table" and then "View as chart" brought the daily chart back smaller than its card, centered with empty space either side.
+
+| Change | Why | Type |
+|---|---|---|
+| **The chart is shown before it is drawn.** It used to be drawn while still hidden, when it has no width, so it fell back to a guessed 800 pixels and was then scaled to fit | A chart is drawn at its real width, so its text and lines stay the same size whichever view came before | Fixes & polish |
+
+The footer version is now v1.1. The landing page picture shows step 3, so it didn't change.
+
+**How it was checked:** in the browser at 1,600 pixels wide: the chart's width matched its card (1,190 pixels) before and after switching to the table and back; no console errors.
+
+</details>
 
 <a name="forecast-v1-0"></a>
 
