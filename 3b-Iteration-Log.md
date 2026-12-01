@@ -38,10 +38,10 @@
 | [**Self-Service & Channel Shift**](#user-content-area-self) | **11** | 20 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
 | [**Service & Access Operations**](#user-content-area-service) | **12** | 15 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
 | [**Workforce Management**](#user-content-area-workforce) | **17** | 17 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
-| [**Agent & Team Coaching**](#user-content-area-coaching) | **3** | 3 | Making the guide to reading the page easy to find and easy to understand |
+| [**Agent & Team Coaching**](#user-content-area-coaching) | **4** | 4 | Making the guide to reading the page easy to find and understand, and showing that agents can be clicked |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **18** | 49 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **26** | 73 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **110** | **268** | |
+| **Total** | **111** | **269** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -1344,7 +1344,7 @@ The bars start at the target line, which is the zero of the gap, so the zoomed-a
 
 ### Agent & Team Coaching
 
-**3 iterations · 3 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/coaching.html)
+**4 iterations · 4 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/coaching.html)
 
 Shows who could use coaching, on what, and whether it's a real gap: each agent's measures against what the same contacts took the group, by name and never ranked.
 
@@ -1353,10 +1353,30 @@ Shows who could use coaching, on what, and whether it's a real gap: each agent's
 | [**v1.7**](#user-content-coaching-v1-7) | "How to read this page" didn't look like something to click | A light-blue pill with an arrow, the same on two other dashboards ([details](#user-content-ops-help)) | 1 |
 | [**v1.8**](#user-content-coaching-v1-8) | I didn't understand what a "gap" was, and "3 standard errors" was too technical | A gap is defined in plain words, and "clear gap" replaces "beyond chance" across the page | 1 |
 | [**v1.9**](#user-content-coaching-v1-9) | "Those 3 months must also fall after the agent's first 90 days" didn't say what it meant | New agents get their own bullet saying a gap can be consistent only after about 6 months, and the list says when an agent is too new to compare | 1 |
+| [**v1.10**](#user-content-coaching-v1-10) | Nothing said agents could be clicked, and the picked agent's chip sat under the title, out of sight | Every table and chart says to click an agent, whole rows work, and an "Agent picked" chip in the sticky bar, as on Workforce | 1 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 to 1.6 came from the shared rounds under [Operational dashboards](#user-content-area-ops) (Zoomed trends, Dates on axes, Complete periods, Named comparisons, Status ranges and Low volume), so this dashboard's own changes start at v1.7.
 
 #### Details
+
+<a name="coaching-v1-10"></a>
+
+<details>
+<summary><b>v1.10 &middot; Agents you can see are clickable, and a picked agent that stays in view</b> &nbsp;(1 change)</summary>
+
+**What I noticed:**
+- Nothing on the coaching list, the strengths list or the charts said that clicking an agent opens their detail. Only the "All agents" table said so, at the bottom of the page, and only the name could be clicked.
+- The picked agent showed as an "Agent: Andre Simmons ×" chip under the page title. Once the page scrolled to the agent's detail, it was out of sight. Workforce already shows a picked day or team in the sticky filter bar.
+
+| Change | Why | Type |
+|---|---|---|
+| **An "Agent picked: Andre Simmons ×" chip in the sticky filter bar,** the same light-blue chip as Workforce's "Team picked", with "Click × to close their detail" beside it. The chip under the title is gone, and × or the detail's Close button clears both. **Each table and chart says it can be clicked:** the coaching list "· click an agent to see their detail", the strengths list "Click an agent to see their detail.", "All agents" "Click an agent to see their trend and detail.", and the two charts "· click a dot to see that agent's detail". **Whole rows are clickable** in all five agent tables (including the charts' table views), with a pointer and a light hover; the name stays a button for the keyboard | You can tell agents open a detail before trying, and the open agent stays named while you scroll | Clarity |
+
+The shared chip helper (`Site.pickChip`) now takes its own screen-reader text, since "the whole page shows it" isn't true here: the agent's chip says "Their detail is open below the tiles. Remove to close it". Workforce's chips read as before. The Style Guide's "Picking a date on a chart" rule now covers a picked agent and the click hints. The landing page picture was updated for the chart subtitle. The footer version is now v1.10; site.js is 4.2.
+
+**How it was checked:** clicking a cell other than the name in the coaching list, strengths list and "All agents"; the chip's ×, the Close button, and the link (`?agent=`); the chip at phone width; Workforce's team chip unchanged; no console errors.
+
+</details>
 
 <a name="coaching-v1-9"></a>
 
