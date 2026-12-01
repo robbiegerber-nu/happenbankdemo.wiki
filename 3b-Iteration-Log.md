@@ -34,13 +34,13 @@
 |---|:---:|:---:|---|
 | [**Data Quality Dashboard**](#user-content-area-dq) | **10** | 62 | Making results easy to find and understand, then making every warning worth acting on |
 | [**Landing page**](#user-content-area-landing) | **4** | 8 | Putting content first, making every click do what its name says, and keeping the pictures current |
-| [**Executive Scorecard**](#user-content-area-exec) | **8** | 20 | Comparing quarters as well as months, clearer change labels and fairer, labelled charts |
-| [**Self-Service & Channel Shift**](#user-content-area-self) | **10** | 19 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
-| [**Service & Access Operations**](#user-content-area-service) | **11** | 14 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
-| [**Workforce Management**](#user-content-area-workforce) | **12** | 12 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
-| [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **15** | 45 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
-| [**AI chat**](#user-content-area-chat) | **25** | 72 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **95** | **252** | |
+| [**Executive Scorecard**](#user-content-area-exec) | **9** | 21 | Comparing quarters as well as months, clearer change labels and fairer, labelled charts |
+| [**Self-Service & Channel Shift**](#user-content-area-self) | **11** | 20 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
+| [**Service & Access Operations**](#user-content-area-service) | **12** | 15 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
+| [**Workforce Management**](#user-content-area-workforce) | **13** | 13 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
+| [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **16** | 47 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
+| [**AI chat**](#user-content-area-chat) | **26** | 73 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
+| **Total** | **101** | **259** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -55,6 +55,7 @@ Some fixes solve one problem. The best ones also make it harder for the problem 
 | **A list looked unsorted** because it was ordered by a column far to the right | I noticed on the channel shift list | Lists are sorted by their main count, largest first, and say so ([details](#user-content-self-v1-5)) |
 | **Clicking a month hid the later ones,** with no way back from the chart | I got stuck using it | Every click can be undone where it was made, and the later months stay in view ([details](#user-content-self-v1-3)) |
 | **A longer month looked like growth:** phone contacts "rose" 3.3% from September to October 2026, but fell 0.1% a day | A review against data visualization practices | Totals are drawn per day, and the change per day is shown ([details](#user-content-ops-viz)) |
+| **"Too few" said something was missing, not what** | I found it confusing | Values below their minimum say "low volume", and a hover gives the count against the minimum ([details](#user-content-ops-lowvol)) |
 | **A trend crossing into a new year hid the year** on most marks ("Nov, Dec, Jan '26"), and month names took space | I asked for it | Every date axis mark shows the year in the shortest form: 11/15/26 for days and weeks, 1/26 for months ([details](#user-content-ops-dates)) |
 | **Cut-off axes made small changes look large** on line charts | I noticed on the containment chart | First, every axis started at zero, but many trends became straight lines. Now trends are zoomed in, say so in plain words and can be switched to start at zero; bars always start at zero ([details](#user-content-ops-zoom)) |
 | **The landing page pictures still showed "better" and "worse"** after the labels changed on the dashboards | I noticed on the landing page | Any change that affects a landing page picture also regenerates it; a script keeps the framing the same ([details](#user-content-landing-v2-1)) |
@@ -468,7 +469,7 @@ The other six showed no old labels, so they were left alone.
 
 ### Executive Scorecard
 
-**8 iterations · 20 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/executive.html)
+**9 iterations · 21 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/executive.html)
 
 One page for leaders: 17 KPIs against target.
 
@@ -482,10 +483,20 @@ One page for leaders: 17 KPIs against target.
 | [**v1.6**](#user-content-exec-v1-6) | I asked that every axis mark show the year, as briefly as possible | Short numeric dates with the year on the trend axis (12/25, 1/26; quarters stay Q1 '26) | 1 |
 | [**v1.7**](#user-content-exec-v1-7) | I found the breakdown under each trend confusing: dashed lines with no explanation, no axis and no headings | Column headings, a value axis, a named target, and a gap-to-target column | 4 |
 | [**v1.8**](#user-content-exec-v1-8) | The Watch line in the ⓘ popovers read oddly ("just over 30 s to 40 s") | Exact Watch ranges and a new Off target line ([details](#user-content-ops-bands)) | 1 |
+| [**v1.9**](#user-content-exec-v1-9) | "Too few" next to a value didn't say what was missing | "Low volume", with a hover note giving the count against the minimum ([details](#user-content-ops-lowvol)) | 1 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). It was also part of the rounds under [Operational dashboards](#user-content-area-ops).
 
 #### Details
+
+<a name="exec-v1-9"></a>
+
+<details>
+<summary><b>v1.9 &middot; "Low volume" instead of "too few"</b> &nbsp;(1 change)</summary>
+
+**What I changed:** a value below its KPI's minimum sample reads "(low volume)" instead of "(too few)", and hovering it gives the count, for example "Based on 34 contacts; 50 are needed to rate it, so this can swing widely." Part of the shared [low volume](#user-content-ops-lowvol) round.
+
+</details>
 
 <a name="exec-v1-8"></a>
 
@@ -619,7 +630,7 @@ Part of a [change to every dashboard](#user-content-ops-viz).
 
 ### Self-Service & Channel Shift
 
-**10 iterations · 19 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/selfservice.html)
+**11 iterations · 20 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/selfservice.html)
 
 Follows requests from phone calls to phone menus and digital channels.
 
@@ -635,10 +646,20 @@ Follows requests from phone calls to phone menus and digital channels.
 | [**v1.8**](#user-content-self-v1-8) | I asked that every axis mark show the year, as briefly as possible | Short numeric dates with the year on the trend axis (both monthly charts: 10/25 … 10/26) | 1 |
 | [**v1.9**](#user-content-self-v1-9) | I asked for a picked date to behave the same on every dashboard | A picked month is boxed on the trend, with a blue "Month picked" chip in the sticky bar | 1 |
 | [**v1.10**](#user-content-self-v1-10) | The Watch line in the ⓘ popovers read oddly ("just over 30 s to 40 s") | Exact Watch ranges and a new Off target line ([details](#user-content-ops-bands)) | 1 |
+| [**v1.11**](#user-content-self-v1-11) | "Too few" next to a value didn't say what was missing | "Low volume", with a hover note giving the count against the minimum ([details](#user-content-ops-lowvol)) | 1 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). It was also part of the rounds under [Operational dashboards](#user-content-area-ops).
 
 #### Details
+
+<a name="self-v1-11"></a>
+
+<details>
+<summary><b>v1.11 &middot; "Low volume" instead of "too few"</b> &nbsp;(1 change)</summary>
+
+**What I changed:** a value below its KPI's minimum sample reads "(low volume)" instead of "(too few)", and hovering it gives the count, for example "Based on 34 contacts; 50 are needed to rate it, so this can swing widely." Part of the shared [low volume](#user-content-ops-lowvol) round.
+
+</details>
 
 <a name="self-v1-10"></a>
 
@@ -805,7 +826,7 @@ The containment trend also starts at zero now, with [every other chart](#user-co
 
 ### Service & Access Operations
 
-**11 iterations · 14 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/service.html)
+**12 iterations · 15 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/service.html)
 
 Shows when and where customers wait, one channel at a time.
 
@@ -822,10 +843,20 @@ Shows when and where customers wait, one channel at a time.
 | [**v1.11**](#user-content-service-v1-11) | I wanted the page to open on a month, not a week | Opens on the latest complete month | 1 |
 | [**v1.12**](#user-content-service-v1-12) | The Watch line in the ⓘ popovers read oddly ("just over 30 s to 40 s") | Exact Watch ranges and a new Off target line ([details](#user-content-ops-bands)) | 1 |
 | [**v1.13**](#user-content-service-v1-13) | I couldn't tell whether the time slot table's service level was for the late contacts only or the whole slot | A line saying what each row adds up, a Contacts in slot column, clearer two-line headers | 2 |
+| [**v1.14**](#user-content-service-v1-14) | "Too few" next to a value didn't say what was missing | "Low volume", with a hover note giving the count against the minimum ([details](#user-content-ops-lowvol)) | 1 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 and 1.2 came from the shared rounds under [Operational dashboards](#user-content-area-ops), so this dashboard's own changes start at v1.3.
 
 #### Details
+
+<a name="service-v1-14"></a>
+
+<details>
+<summary><b>v1.14 &middot; "Low volume" instead of "too few"</b> &nbsp;(1 change)</summary>
+
+**What I changed:** a value below its KPI's minimum sample reads "(low volume)" instead of "(too few)", and hovering it gives the count, for example "Based on 34 contacts; 50 are needed to rate it, so this can swing widely." Part of the shared [low volume](#user-content-ops-lowvol) round.
+
+</details>
 
 <a name="service-v1-13"></a>
 
@@ -1002,7 +1033,7 @@ A day counts as closed when the channel had no contacts at all that day, whateve
 
 ### Workforce Management
 
-**12 iterations · 12 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/workforce.html)
+**13 iterations · 13 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/workforce.html)
 
 Shows whether we have the right people at the right time: adherence, shrinkage, occupancy and staffing.
 
@@ -1020,10 +1051,20 @@ Shows whether we have the right people at the right time: adherence, shrinkage, 
 | [**v1.10**](#user-content-workforce-v1-10) | The shrinkage chart's two number columns had no headers | Two-line headers: "Share / Nov 8–14" and "Change vs / Nov 1–7" | 1 |
 | [**v1.11**](#user-content-workforce-v1-11) | I wanted every dashboard with a time frame to open on a month | Opens on the latest complete month | 1 |
 | [**v1.12**](#user-content-workforce-v1-12) | The Watch line in the ⓘ popovers read oddly ("just over 30 s to 40 s") | Exact Watch ranges and a new Off target line ([details](#user-content-ops-bands)) | 1 |
+| [**v1.13**](#user-content-workforce-v1-13) | "Too few" next to a value didn't say what was missing | "Low volume", with a hover note giving the count against the minimum ([details](#user-content-ops-lowvol)) | 1 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Its earlier changes came from the shared rounds under [Operational dashboards](#user-content-area-ops), so this dashboard's own changes start at v1.1.
 
 #### Details
+
+<a name="workforce-v1-13"></a>
+
+<details>
+<summary><b>v1.13 &middot; "Low volume" instead of "too few"</b> &nbsp;(1 change)</summary>
+
+**What I changed:** a value below its KPI's minimum sample reads "(low volume)" instead of "(too few)", and hovering it gives the count, for example "Based on 34 contacts; 50 are needed to rate it, so this can swing widely." Part of the shared [low volume](#user-content-ops-lowvol) round.
+
+</details>
 
 <a name="workforce-v1-12"></a>
 
@@ -1221,7 +1262,7 @@ The bars start at the target line, which is the zero of the gap, so the zoomed-a
 
 ### Operational dashboards
 
-**15 iterations · 45 changes** · [See all ten](https://robbiegerber-nu.github.io/happenbankdemo/)
+**16 iterations · 47 changes** · [See all ten](https://robbiegerber-nu.github.io/happenbankdemo/)
 
 Ten dashboards. The [Executive Scorecard](#user-content-area-exec), [Self-Service & Channel Shift](#user-content-area-self), [Service & Access Operations](#user-content-area-service) and [Workforce Management](#user-content-area-workforce) have since had their own updates; the rest have had only the rounds below, all shared except the last. They share one design, so each round below improved several of them at once.
 
@@ -1240,6 +1281,7 @@ Ten dashboards. The [Executive Scorecard](#user-content-area-exec), [Self-Servic
 | [**Complete periods**](#user-content-ops-periods) | A period could end part-way through a week or month | Complete weeks and months only, on four dashboards, and a Style Guide rule | 3 |
 | [**Named comparisons**](#user-content-service-v1-9) | "Compared with the month before" didn't say which month | The subtitle names the earlier period and its dates, on three dashboards | 1 |
 | [**Status ranges**](#user-content-ops-bands) | The Watch line in the ⓘ popovers read oddly and started in lower case | Exact Watch ranges and an Off target line, on every dashboard | 2 |
+| [**Low volume**](#user-content-ops-lowvol) | "Too few" next to a value wasn't intuitive | "Low volume" with a hover note giving the count, on every dashboard, and a Style Guide rule | 2 |
 | **Persona line** | The [AI chat](#user-content-area-chat) now gives each persona's digital comfort, price sensitivity and typical ages, but readers couldn't check them on Customer & Persona Insights | Added all three to the line shown when you filter to one persona, and said that it's a definition, not a measured result | 1 |
 | [**Picked dates**](#user-content-ops-picked) | Workforce marked a picked day clearly, but other dashboards that let you pick a date didn't | One shared pattern on five dashboards: a box on the chart, a blue sticky chip and a "Click × to…" line, and a Style Guide rule | 1 |
 
@@ -1302,6 +1344,24 @@ Ten dashboards. The [Executive Scorecard](#user-content-area-exec), [Self-Servic
 The Executive Scorecard, Customer Experience, Self-Service and Driver Explorer already offered complete months only. Product Launch Impact counts weeks from launch day, so it is unchanged. The date-range menu mocked up earlier is kept for a later decision.
 
 **How it was checked:** the period logic on its own (latest week, 52 weeks, 1 and 3 months, the earliest choices, and moving between them); both dashboards switching week to month and back; links naming a month, a day or the latest period; carrying a week from Service & Access to Workforce; Stability and Coaching menus; no console errors. Two landing page pictures were updated.
+
+</details>
+
+<a name="ops-lowvol"></a>
+
+<details>
+<summary><b>Low volume &middot; instead of "too few"</b> &nbsp;(2 changes)</summary>
+
+**What I noticed:** values below their KPI's minimum sample said "(too few)". That tells the reader something is missing, but not what, or how much.
+
+| Change | Why | Type |
+|---|---|---|
+| **"Low volume" everywhere "too few" was:** values in tables and tiles ("17.6% (low volume)"), status badges, keys ("Low volume" next to the hollow mark), the words that stand in for a gap or status, hover text, CSV labels, and the AI chat's charts and sample answers | "Low volume" is the everyday contact-center term, so readers know at once why a value isn't rated | Clarity |
+| **A hover note with the numbers:** "Based on 34 contacts; 50 are needed to rate it, so this can swing widely." It also opens with the keyboard. Tiles say "Low volume: 34 of the 50 needed to rate" | Readers can see how far below the minimum a value is, and that it can swing widely | Clarity |
+
+One shared helper writes the marker and its note, so every dashboard words it the same way; the Style Guide's "Small samples" section now says so. Left as they are: the Stability note "too few points with enough data", which is about how many points control limits need, and the AI's own instructions.
+
+**How it was checked:** every dashboard loaded with no "too few" left on the page and no console errors; the hover opened by mouse and by keyboard on Service & Access; hover notes read correctly on Service & Access (34 contacts of 50), Customer Experience (19 responses of 30) and Product Launch Impact (15 contacts of 30). Landing page pictures with a key were updated.
 
 </details>
 
@@ -1490,7 +1550,7 @@ Afterwards it reported no violations in the states tested, including with tables
 
 ### AI chat
 
-**25 iterations · 72 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/chat.html)
+**26 iterations · 73 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/chat.html)
 
 Lets people ask questions in plain English. I iterated by testing it against questions with known answers (45 at first, 52 with charts, 58 with personas, 61 with launches), and by reviewing the published page.
 
@@ -1521,6 +1581,7 @@ Lets people ask questions in plain English. I iterated by testing it against que
 | **Dates on axes** | The dashboards' axes now show the year on every mark | The chat's line charts label months 1/26, 2/26 like the dashboards ([details](#user-content-ops-dates)) | 1 |
 | **Limits after testing** | I raised the limits while testing reports, then asked for the normal ones back, except spending | 20 questions a day per visitor, 30 in total and 10 reports per visitor again; spending raised from $15 to $50 a month | 1 |
 | **Open to anyone** | I removed the access code requirement, so anyone can ask their own questions | No access code box; Cloudflare's bot check on the first question of a visit; the code kept as a backstop the chat can be switched back to | 3 |
+| **Low volume** | The dashboards now say "low volume" instead of "too few" | The chat's charts and sample answers say "low volume" too; the AI's own instructions are unchanged ([details](#user-content-ops-lowvol)) | 1 |
 
 **The pattern:** run 3 passed 45 of 45; run 5, with charts, 52 of 52; run 6, with personas, 58 of 58; and run 8, with launches, 61 of 61. Most of the questions were also used to improve the chat, so none of these predicts how it will do on new ones.
 

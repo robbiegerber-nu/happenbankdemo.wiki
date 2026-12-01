@@ -435,7 +435,7 @@ Approved chart types:
   - A list whose purpose is another order may keep it, if the page says so: worst first, largest contribution first, newest first, or by name. People and teams are never ranked on the Coaching page.
   - A table that explains a stacked chart keeps the chart's order.
   - Ordered categories (age bands, severity) default to their own order, with the count as a choice.
-  - **Offer "Sort by" where another order would lead to a different decision.** It lists only useful orders, each naming its direction ("AHT, shortest first"). The whole list is sorted before it is cut to the rows shown, rows with too few to rank come last, the line under the title and the download name the order, the link keeps it, and Reset returns to the default. Coaching doesn't offer it.
+  - **Offer "Sort by" where another order would lead to a different decision.** It lists only useful orders, each naming its direction ("AHT, shortest first"). The whole list is sorted before it is cut to the rows shown, low-volume rows come last, the line under the title and the download name the order, the link keeps it, and Reset returns to the default. Coaching doesn't offer it.
 - **Axis steps are round:** whole minutes or seconds for times.
 - **A stacked bar over time comes with a table of each part's change,** because only the bottom part has a steady baseline.
 - **Time axes name the year** on the first month and each January.
@@ -488,7 +488,11 @@ Approved chart types:
 
 ### Small samples
 
-**Decision:** each type of metric has its own minimum sample size. Below the minimum, a value is still shown but marked as unreliable.
+**Decision:** each type of metric has its own minimum sample size. Below the minimum, a value is still shown but marked **low volume** and not rated.
+
+- **In a table or tile:** the value in gray, then "(low volume)", with a dotted underline. Hover or keyboard focus shows the count against the minimum: "Based on 34 contacts; 50 are needed to rate it, so this can swing widely." Where a word stands in for a value or a status, it is "low volume" (or "Low volume" on a status badge).
+- **In a key:** "Low volume" next to the hollow or gray mark.
+- **Never "too few":** it says something is missing without saying what. "Low volume" is the everyday contact-center term, and the hover note gives the numbers.
 
 | Metric type | KPIs | Minimum (n) | Counted as |
 |---|---|---|---|
@@ -510,7 +514,7 @@ Below the minimum, a value:
 **Decision:** pages that show individual agents compare them fairly and never rank them.
 
 - Agents are compared **only within their own group** (phone, chat or email). Handle time, resolution, transfers and satisfaction are compared with what the **same queues and contact reasons** took the group that month. Adherence and quality use the whole group's average.
-- A gap is marked only at **3 standard errors** or more and at the minimum sample or above. Otherwise it reads "similar" or "too few".
+- A gap is marked only at **3 standard errors** or more and at the minimum sample or above. Otherwise it reads "similar" or "low volume".
 - A gap is **consistent** when it was also there in the 3 months before, and those months fall after the agent's first 90 days. Only consistent gaps are listed by default.
 - Agents in their first 90 days read "ramping up" and are not listed. Agents who have left are not listed.
 - People and teams are listed **by name**. A short handle time is never marked as good, and occupancy isn't shown because agents don't control it.
