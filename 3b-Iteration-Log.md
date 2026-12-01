@@ -38,10 +38,10 @@
 | [**Self-Service & Channel Shift**](#user-content-area-self) | **12** | 21 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
 | [**Service & Access Operations**](#user-content-area-service) | **13** | 16 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
 | [**Workforce Management**](#user-content-area-workforce) | **17** | 17 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
-| [**Agent & Team Coaching**](#user-content-area-coaching) | **7** | 7 | Making the guide to the page easy to find and understand, showing that agents can be clicked, and plainer column names |
+| [**Agent & Team Coaching**](#user-content-area-coaching) | **8** | 8 | Making the guide to the page easy to find and understand, showing that agents can be clicked, and plainer column names |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **26** | 73 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **117** | **275** | |
+| **Total** | **118** | **276** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -1364,7 +1364,7 @@ The bars start at the target line, which is the zero of the gap, so the zoomed-a
 
 ### Agent & Team Coaching
 
-**7 iterations · 7 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/coaching.html)
+**8 iterations · 8 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/coaching.html)
 
 Shows who could use coaching, on what, and whether it's a real gap: each agent's measures against what the same contacts took the group, by name and never ranked.
 
@@ -1377,10 +1377,28 @@ Shows who could use coaching, on what, and whether it's a real gap: each agent's
 | [**v1.11**](#user-content-coaching-v1-11) | "Seen" and "What's behind it" in the coaching list weren't clear, and "Seen" said "Consistent" on every row by default | "Where to look first" in plain words, and "In the 3 months before?" at the far right, shown only with new gaps included | 1 |
 | [**v1.12**](#user-content-coaching-v1-12) | With an agent picked, I couldn't tell whether the two comparison charts had changed | The agent is ringed and named on both charts, with a key entry and a line saying everyone else is shown for comparison | 1 |
 | [**v1.13**](#user-content-coaching-v1-13) | A team picked in the team table showed as a chip under the title, not in the sticky bar like a picked agent | A "Team picked" chip in the sticky bar, and the whole team row is clickable ([details](#user-content-ops-listpick)) | 1 |
+| [**v1.14**](#user-content-coaching-v1-14) | I couldn't tell what the 0 line on the comparison charts was | The 0 line is labelled on the chart, direction labels sit under the axis, and the titles say "each agent against the group" | 1 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 to 1.6 came from the shared rounds under [Operational dashboards](#user-content-area-ops) (Zoomed trends, Dates on axes, Complete periods, Named comparisons, Status ranges and Low volume), so this dashboard's own changes start at v1.7.
 
 #### Details
+
+<a name="coaching-v1-14"></a>
+
+<details>
+<summary><b>v1.14 &middot; Saying on the chart what 0 is</b> &nbsp;(1 change)</summary>
+
+**What I noticed:** on "Average handle time, each agent's gap to the group, by team" I couldn't tell whether the 0 line was the average. It isn't one average for everyone. For handle time, resolution, transfers and satisfaction, it's each agent's own benchmark: what the whole group took on the same kinds of contacts that agent handled. For adherence and quality it is the group average. Only the subtitle said so, the line itself had no label, "gap to the group" was jargon, and only the axis numbers showed which side meant what.
+
+| Change | Why | Type |
+|---|---|---|
+| **The 0 line is labelled on the chart:** "Group, same contacts", or "Group average" for adherence and quality. **Direction labels under the axis:** "← Shorter than the group" and "Longer than the group →" for handle time, "Fewer/More transfers than the group", "Lower/Higher than the group" otherwise ("← Lower" and "Higher →" on phones). **Plainer title and subtitle:** "Average handle time: each agent against the group, by team" and "Each dot is an agent, Oct 2026 · 0 is what the group took on the same kinds of contacts · click a dot…". The handle time and resolution chart labels both 0 lines "Group, same contacts" and its subtitle starts "Each dot is an agent" | The reader can read the chart without the subtitle: what a dot is, what 0 is, and which way is longer | Clarity |
+
+The Style Guide's "Comparing people" rule now asks for this on every chart that compares each person with the group. The landing page picture was regenerated, and its framing in `tools/home-previews.mjs` follows the new title. The footer version is now v1.14.
+
+**How it was checked:** both charts for handle time and adherence, on desktop and a phone-width screen; no console errors.
+
+</details>
 
 <a name="coaching-v1-13"></a>
 
