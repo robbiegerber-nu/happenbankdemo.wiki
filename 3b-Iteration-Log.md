@@ -37,10 +37,10 @@
 | [**Executive Scorecard**](#user-content-area-exec) | **9** | 21 | Comparing quarters as well as months, clearer change labels and fairer, labelled charts |
 | [**Self-Service & Channel Shift**](#user-content-area-self) | **11** | 20 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
 | [**Service & Access Operations**](#user-content-area-service) | **12** | 15 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
-| [**Workforce Management**](#user-content-area-workforce) | **15** | 15 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
+| [**Workforce Management**](#user-content-area-workforce) | **16** | 16 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **16** | 47 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **26** | 73 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **103** | **261** | |
+| **Total** | **104** | **262** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -1033,7 +1033,7 @@ A day counts as closed when the channel had no contacts at all that day, whateve
 
 ### Workforce Management
 
-**15 iterations · 15 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/workforce.html)
+**16 iterations · 16 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/workforce.html)
 
 Shows whether we have the right people at the right time: adherence, shrinkage, occupancy and staffing.
 
@@ -1054,10 +1054,28 @@ Shows whether we have the right people at the right time: adherence, shrinkage, 
 | [**v1.13**](#user-content-workforce-v1-13) | "Too few" next to a value didn't say what was missing | "Low volume", with a hover note giving the count against the minimum ([details](#user-content-ops-lowvol)) | 1 |
 | [**v1.14**](#user-content-workforce-v1-14) | Five small "Staff not available" charts were too short to show how far breaks and lunches strayed from the schedule | Taken minus scheduled for lunch, breaks and coaching, above and below a line; unplanned time and absence summed in a sentence | 1 |
 | [**v1.15**](#user-content-workforce-v1-15) | On one scale, lunch and coaching looked flat beside breaks | Lunch and coaching share a zoomed scale, said in a note and on each chart, with a button back to one scale | 1 |
+| [**v1.16**](#user-content-workforce-v1-16) | The zoom button and the "Zoomed" labels looked unrelated | All are the same light-blue pill, and the labels work as the button | 1 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Its earlier changes came from the shared rounds under [Operational dashboards](#user-content-area-ops), so this dashboard's own changes start at v1.1.
 
 #### Details
+
+<a name="workforce-v1-16"></a>
+
+<details>
+<summary><b>v1.16 &middot; One look for the zoom controls</b> &nbsp;(1 change)</summary>
+
+**Request:** make "Use one scale for all" and the "Zoomed · scale ±1.5" labels look alike, as rounded light-blue pills, and keep "Zoom lunch and coaching" the same after switching.
+
+| Change | Why | Type |
+|---|---|---|
+| **The note's button and the zoomed labels are the same pill:** a brand-blue border and text on a light blue fill, a little darker on hover. "Zoom lunch and coaching" looks the same after switching to one scale. The zoomed labels are now buttons too, and clicking one switches to one scale, as the note's button does, so a control that looks clickable is. Breaks' plain "scale ±6" label stays a gray outline, since it isn't zoomed and does nothing | The zoom controls read as one set, and nothing looks clickable without being clickable | Clarity |
+
+The footer version is now v1.16.
+
+**How it was checked:** both states, switching from the note's button and from a zoomed label (the link updates and keyboard focus moves to the note's button), a phone-width screen and dark mode; no console errors. The landing page picture shows the note and the Lunch label, so it was regenerated.
+
+</details>
 
 <a name="workforce-v1-15"></a>
 
