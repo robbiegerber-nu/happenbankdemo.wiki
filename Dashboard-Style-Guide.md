@@ -192,6 +192,7 @@ Dark tokens (checked for WCAG AA contrast, Nov 2026). In dark mode the status co
 - No blame. Describe the metric, not the person: "AHT for Team 4 is 48 s above the center average", not "Team 4 is slow".
 - State causes only when the data shows them. Otherwise say "coincides with" or "is concentrated in", not "caused by".
 - Say when a number is uncertain, e.g. "based on 22 surveys".
+- **No statistics terms on the page.** The chance test is 3 standard errors, but pages say what it means: "beyond chance" is "too big to be everyday ups and downs", and on Agent & Team Coaching a marked gap is a "clear gap". "Standard error", "standard deviation", "σ" and "significant" stay in the wiki, except on the Process Stability Monitor, whose control limits are set in σ.
 
 ### Short forms
 

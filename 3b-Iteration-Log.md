@@ -39,9 +39,9 @@
 | [**Service & Access Operations**](#user-content-area-service) | **12** | 15 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
 | [**Workforce Management**](#user-content-area-workforce) | **17** | 17 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
 | [**Agent & Team Coaching**](#user-content-area-coaching) | **2** | 2 | Making the guide to reading the page easy to find and easy to understand |
-| [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **17** | 48 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
+| [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **18** | 49 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **26** | 73 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **108** | **266** | |
+| **Total** | **109** | **267** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -1370,7 +1370,7 @@ The first version is described with the [other dashboards](#user-content-ops-0).
 |---|---|---|
 | **A gap is defined, and "clear gap" is the one plain term for a marked gap.** How to read this page: "A gap is the difference between an agent's result and the group's on the same kind of work. Small gaps come and go by luck, especially with few contacts, so a gap is called clear only when it's too big to be everyday ups and downs and there are enough contacts, surveys, days or evaluations to judge." The same words run through the page: a consistent gap is "the same clear gap" seen in the 3 months before; the strengths subtitle reads "Clearly more favorable than the group"; the handle time and resolution chart says "diamonds have a clear gap"; the chart key reads "Clear gap to look at" and "Clearly more favorable"; and with new gaps included the list says "agents have a clear gap" or "No clear gaps for these filters" | A business reader knows what a gap is and when one counts, without statistics, and the page uses the same words everywhere | Clarity |
 
-The Style Guide's "Comparing people" rule now defines a gap and a clear gap, keeps 3 standard errors as the rule for analysts, and says pages never show "beyond chance" or "standard errors". Customer Experience and the AI chat still say "3 standard errors"; they were left for now. The landing page picture was updated for the new key. The footer version is now v1.8.
+The Style Guide's "Comparing people" rule now defines a gap and a clear gap, keeps 3 standard errors as the rule for analysts, and says pages never show "beyond chance" or "standard errors". The two other notes that said "3 standard errors" were reworded in the next shared round, [No statistics terms](#user-content-ops-plain). The landing page picture was updated for the new key. The footer version is now v1.8.
 
 **How it was checked:** the page text read in the browser, with no "chance" or "standard error" left; the subtitle with "Include new this period" on and off; the chart key; no console errors.
 
@@ -1399,7 +1399,7 @@ Part of the shared [page help](#user-content-ops-help) round, which gave Process
 
 ### Operational dashboards
 
-**17 iterations · 48 changes** · [See all ten](https://robbiegerber-nu.github.io/happenbankdemo/)
+**18 iterations · 49 changes** · [See all ten](https://robbiegerber-nu.github.io/happenbankdemo/)
 
 Ten dashboards. The [Executive Scorecard](#user-content-area-exec), [Self-Service & Channel Shift](#user-content-area-self), [Service & Access Operations](#user-content-area-service), [Workforce Management](#user-content-area-workforce) and [Agent & Team Coaching](#user-content-area-coaching) have since had their own updates; the rest have had only the rounds below, all shared except the last. They share one design, so each round below improved several of them at once.
 
@@ -1422,6 +1422,7 @@ Ten dashboards. The [Executive Scorecard](#user-content-area-exec), [Self-Servic
 | **Persona line** | The [AI chat](#user-content-area-chat) now gives each persona's digital comfort, price sensitivity and typical ages, but readers couldn't check them on Customer & Persona Insights | Added all three to the line shown when you filter to one persona, and said that it's a definition, not a measured result | 1 |
 | [**Picked dates**](#user-content-ops-picked) | Workforce marked a picked day clearly, but other dashboards that let you pick a date didn't | One shared pattern on five dashboards: a box on the chart, a blue sticky chip and a "Click × to…" line, and a Style Guide rule | 1 |
 | [**Page help**](#user-content-ops-help) | "How to read this page" on Agent & Team Coaching didn't look clickable | A light-blue pill with an arrow on three dashboards, and a Style Guide rule | 1 |
+| [**No statistics terms**](#user-content-ops-plain) | After [Coaching v1.8](#user-content-coaching-v1-8), two other notes still said "3 standard errors" | Plain words on Customer Experience and Product Launch Impact, and a Style Guide rule | 1 |
 
 **The pattern:** because the dashboards share one design, fixing a problem once could improve several of them.
 
@@ -1446,6 +1447,23 @@ Ten dashboards. The [Executive Scorecard](#user-content-area-exec), [Self-Servic
 | **[Product Launch Impact](https://robbiegerber-nu.github.io/happenbankdemo/launch.html)** | What happens after a launch, and for how long? | 16 launches, weekly from 8 weeks before to week 12; volume against expected with seasons removed, handle time, resolution, satisfaction, repeats and service level; mix effects and overlapping launches shown; planned impact against what happened |
 | **[Customer & Persona Insights](https://robbiegerber-nu.github.io/happenbankdemo/personas.html)** | Who contacts us most, how, and who has the worst experience? | Eight measures by persona, segment, age band and digital enrollment, each group against the rest; gaps split into what they ask about and how it turned out; 13-month trends, channel mix, reasons and how often customers contact |
 | **[Self-Service & Channel Shift](https://robbiegerber-nu.github.io/happenbankdemo/selfservice.html)** | Are phone menus and digital channels absorbing demand? | Containment, requests that need no agent, channel share split into real moves and mix, menu tasks against calls for the same need, contacts before and after a menu session, phone reasons the menu doesn't cover |
+
+</details>
+
+<a name="ops-plain"></a>
+
+<details>
+<summary><b>No statistics terms &middot; what "beyond chance" means, in plain words</b> &nbsp;(1 change)</summary>
+
+**What I noticed:** after [Coaching v1.8](#user-content-coaching-v1-8) dropped "3 standard errors", two notes elsewhere still used it: Customer Experience ("Beyond chance means at least 3 standard errors") and Product Launch Impact ("Bold changes are beyond chance (3 standard errors)"). I'd thought the AI chat said it too, but its answers already read "within chance, so it can't be told apart from no change".
+
+| Change | Why | Type |
+|---|---|---|
+| **The notes say what the test means:** Customer Experience: "Beyond chance means too big to be everyday ups and downs; within chance means it could be." Product Launch Impact: "Bold changes are beyond chance: too big to be everyday ups and downs." | Business readers get the meaning without statistics; the rule itself is unchanged | Clarity |
+
+The Style Guide's "Tone" section now says pages explain the chance test in words and keep "standard error", "standard deviation", "σ" and "significant" in the wiki. The Process Stability Monitor is the exception: its limits are set in σ, and its page help explains them. "Beyond chance" and "within chance" stay on Customer Experience, Self-Service, Customer & Persona Insights and Product Launch Impact, and in the AI chat. Footers: Customer Experience v1.8, Product Launch Impact v1.5.
+
+**How it was checked:** both notes read in the browser; no "standard error" left on any dashboard page; no console errors.
 
 </details>
 
