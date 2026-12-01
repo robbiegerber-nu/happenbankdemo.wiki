@@ -38,10 +38,10 @@
 | [**Self-Service & Channel Shift**](#user-content-area-self) | **12** | 21 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
 | [**Service & Access Operations**](#user-content-area-service) | **13** | 16 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
 | [**Workforce Management**](#user-content-area-workforce) | **17** | 17 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
-| [**Agent & Team Coaching**](#user-content-area-coaching) | **11** | 11 | Making the guide to the page easy to find and understand, showing that agents can be clicked, and plainer column names |
+| [**Agent & Team Coaching**](#user-content-area-coaching) | **12** | 12 | Making the guide to the page easy to find and understand, showing that agents can be clicked, and plainer column names |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **26** | 73 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **121** | **279** | |
+| **Total** | **122** | **280** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -1364,7 +1364,7 @@ The bars start at the target line, which is the zero of the gap, so the zoomed-a
 
 ### Agent & Team Coaching
 
-**11 iterations · 11 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/coaching.html)
+**12 iterations · 12 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/coaching.html)
 
 Shows who could use coaching, on what, and whether it's a real gap: each agent's measures against what the same contacts took the group, by name and never ranked.
 
@@ -1381,10 +1381,28 @@ Shows who could use coaching, on what, and whether it's a real gap: each agent's
 | [**v1.15**](#user-content-coaching-v1-15) | "Group, same contacts" still didn't say what the benchmark was | "Group average for their mix" everywhere the page names it | 1 |
 | [**v1.16**](#user-content-coaching-v1-16) | The small black ◆ and ▲ in the tables were hard to tell apart, and "above" or "below" didn't say whether that was good | Coloured pills that say "Gap" or "Strength" first, in the charts' colours | 1 |
 | [**v1.17**](#user-content-coaching-v1-17) | I wanted to sort the "All agents" table or filter it to gaps and strengths | A "Show … on …" filter that keeps the list by name, instead of a sort that would rank agents | 1 |
+| [**v1.18**](#user-content-coaching-v1-18) | The "All agents" filters jumped when "With a clear gap" or "With a strength" was picked | The filters keep their own row, "on" is greyed out instead of hidden, and the count sits below them | 1 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 to 1.6 came from the shared rounds under [Operational dashboards](#user-content-area-ops) (Zoomed trends, Dates on axes, Complete periods, Named comparisons, Status ranges and Low volume), so this dashboard's own changes start at v1.7.
 
 #### Details
+
+<a name="coaching-v1-18"></a>
+
+<details>
+<summary><b>v1.18 &middot; Filters that stay put</b> &nbsp;(1 change)</summary>
+
+**What I noticed:** picking "With a clear gap" or "With a strength" in the v1.17 filter moved the whole filter row. The "on" menu appeared only for those two choices, pushing Find and Download CSV along, and the count line above the filters grew longer, which could push the row down a line.
+
+| Change | Why | Type |
+|---|---|---|
+| **The filters keep their own row under the title; "on" is always there,** greyed out for "All agents" and "Ramping up" with a tooltip ("Choose a clear gap or a strength to pick a measure"), and **the count line sits below the filters,** so a longer count can't move them | The controls stay where they were whatever is picked, on desktop and phone | Clarity |
+
+The Style Guide's list rule now says controls stay put when a choice changes. The footer version is now v1.18.
+
+**How it was checked:** the position of Find for each Show choice and each "on" choice, measured on desktop and at phone width (unchanged in every case); no console errors.
+
+</details>
 
 <a name="coaching-v1-17"></a>
 
