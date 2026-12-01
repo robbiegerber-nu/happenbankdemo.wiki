@@ -2,7 +2,7 @@
 
 [Home](Home) › 3 — Dashboards › **3b — Iteration Log**
 
-**On this page:** [1. How I iterate](#user-content-how-i-iterate) · [2. What I've iterated on](#user-content-at-a-glance) · [3. Lessons that became rules](#user-content-rules) · [4. The iterations, area by area](#user-content-areas): [Data Quality Dashboard](#user-content-area-dq) · [Landing page](#user-content-area-landing) · [Executive Scorecard](#user-content-area-exec) · [Self-Service & Channel Shift](#user-content-area-self) · [Service & Access Operations](#user-content-area-service) · [Workforce Management](#user-content-area-workforce) · [Agent & Team Coaching](#user-content-area-coaching) · [Performance Driver Explorer](#user-content-area-drivers) · [Operational dashboards](#user-content-area-ops) · [AI chat](#user-content-area-chat)
+**On this page:** [1. How I iterate](#user-content-how-i-iterate) · [2. What I've iterated on](#user-content-at-a-glance) · [3. Lessons that became rules](#user-content-rules) · [4. The iterations, area by area](#user-content-areas): [Data Quality Dashboard](#user-content-area-dq) · [Landing page](#user-content-area-landing) · [Executive Scorecard](#user-content-area-exec) · [Self-Service & Channel Shift](#user-content-area-self) · [Service & Access Operations](#user-content-area-service) · [Workforce Management](#user-content-area-workforce) · [Agent & Team Coaching](#user-content-area-coaching) · [Performance Driver Explorer](#user-content-area-drivers) · [Forecasting & Staffing](#user-content-area-forecast) · [Operational dashboards](#user-content-area-ops) · [AI chat](#user-content-area-chat)
 
 <a name="how-i-iterate"></a>
 
@@ -40,9 +40,10 @@
 | [**Workforce Management**](#user-content-area-workforce) | **17** | 17 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
 | [**Agent & Team Coaching**](#user-content-area-coaching) | **12** | 12 | Making the guide to the page easy to find and understand, showing that agents can be clicked, and plainer column names |
 | [**Performance Driver Explorer**](#user-content-area-drivers) | **5** | 5 | Making the drill-down trail appear only when there's somewhere to go back to, making the waterfall chart read as a walk of a named metric, and showing the change on the small panels in time order |
+| [**Forecasting & Staffing**](#user-content-area-forecast) | **1** | 8 | A first version that walks through the forecast, handle time, Erlang C and shrinkage, with every input linked to the answer |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **26** | 73 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **127** | **285** | |
+| **Total** | **128** | **293** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -1704,6 +1705,46 @@ The footer version is now v1.11. The landing page picture shows this chart's tit
 The Style Guide's drill-down rule now describes the trail. The footer version is now v1.10. The landing page picture starts at the trend card, below the trail, so it didn't change.
 
 **How it was checked:** in a headless browser: no trail at the top level or after clicking a name; drilling one and two levels down; Back from each level, with focus kept on Back and then moved to the table when the trail goes; reloading a drilled-down link; light and dark themes; hidden at phone width as before; no console errors.
+
+</details>
+
+---
+
+<a name="area-forecast"></a>
+
+### Forecasting & Staffing
+
+**1 iteration · 8 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/forecast.html)
+
+Walks through how a staffing number is built, one step at a time: the call forecast, handle time, Erlang C and shrinkage. Every input can be changed, and a bar at the top shows each step's result and how far it moved.
+
+| Version | What prompted it | What I changed | Changes |
+|---|---|---|:---:|
+| [**v1.0**](#user-content-forecast-v1-0) | I wanted one page under Data that shows every forecasting input, why it matters and how the inputs are linked, simply enough for anyone to follow | A new six-step dashboard on real phone history, with a live chain from calls to agents to schedule | 8 |
+
+#### Details
+
+<a name="forecast-v1-0"></a>
+
+<details>
+<summary><b>v1.0 &middot; First version</b> &nbsp;(8 changes)</summary>
+
+**What prompted it:** forecasting and staffing is a chain, and a service level miss can come from any link in it. I wanted a page that walks through the chain step by step, says why each input matters and shows what changing it does to the answer. I gave a long list of methods and terms and asked for only the most important ones, to keep it simple.
+
+| Change | Why | Type |
+|---|---|---|
+| **A chain in the sticky bar:** calls in the half hour → average handle time → workload in Erlangs → agents on the phones → agents to schedule, each with how far it moved from the start | The inputs are linked; the reader sees every link move at once, wherever they are on the page | Clarity |
+| **Step 1, forecast the calls:** four methods from simplest to most advanced (same day last week, average of the last 4 weeks, same day last year plus growth, Holt-Winters), each run on real daily phone calls using only the days before the chosen month, then scored on WAPE, MAPE and bias. A slider adds calls for planned events | Shows that every method must beat the simplest one, and that bias matters more than the size of the error. In Oct 2026, "same day last week" (3.7%) beat Holt-Winters (4.1%) | Insight |
+| **The day split into half hours** using each weekday's usual pattern from the 2 months before; click a day, then a half hour, to staff it (the busiest are picked at first) | Planners forecast the day, then staff each half hour; the next steps need one half hour's calls | Insight |
+| **Step 2, handle time by reason for calling,** largest share first, with sliders for more fraud & dispute calls and a change in handle time | A shift in the mix changes the average: fraud calls take about 10.5 minutes, card calls about 6 | Insight |
+| **Step 3, Erlang C:** workload, agents needed, service level, average wait and occupancy, with the service level curve and its labels 4 agents either side, as in my interview notes | Shows the curve is steep: in the busiest half hour of Oct 5, 4 agents fewer (−6%) drops service level from 83.2% to 54.0% | Insight |
+| **Step 4, shrinkage,** starting at phone agents' real shrinkage for the month before (21.6% for Sep 2026), with a bar of agents on the phones and away | Agents to schedule = agents on the phones ÷ (1 − shrinkage); the note explains why this dataset is lower than the usual 30–35% (paid time off isn't in scheduled time) | Clarity |
+| **Step 5, what-ifs:** 10% more calls, calls 10% longer or shorter, shrinkage 5 points higher, a higher target; the change in agents to schedule as bars from zero, and the service level if they aren't added | Every input multiplies the others; 10% more calls than planned drops that half hour to about 19% if no one is added | Insight |
+| **Step 6 and "more to know":** where to look when service level misses, in order, and the levers during the day; Erlang C's assumptions, Erlang A and B, Little's Law and a pooling table, in sections that open on click | Keeps the page short while the fuller explanation is one click away | Clarity |
+
+The page is in the Data menu, has a card and picture on the landing page (tools/home-previews.mjs has its framing), a README row and the short links happendemo.com/forecast and /staffing. The footer version is v1.0. The Erlang C code was checked against the worked example in my notes: 300 calls, 5-minute handle time, 80% in 30 seconds gives 56 agents at 83.0%, 52 agents at 42.7% with a 105-second wait, 61 agents at a 5:30 handle time, and 84 to schedule at 33% shrinkage.
+
+**How it was checked:** in the browser at desktop and phone width: every slider, method button, day and half-hour click, month change, Reset and a shared link; no console errors and no sideways scrolling on a phone.
 
 </details>
 
