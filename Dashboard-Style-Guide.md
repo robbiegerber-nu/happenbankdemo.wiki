@@ -474,7 +474,7 @@ Approved chart types:
   - **A clicked month is temporary.** Choosing another card or metric returns to the month in the Month list (the latest, unless one was picked), and it isn't carried to other dashboards. A month picked from the list stays, and is carried.
   - Ctrl/Cmd + click adds a second value to the same filter.
   - The clicked element stays fully colored and the others' marks fade to 30% (text turns muted instead, so it keeps its contrast), so the selection is visible on its own chart.
-- **Drill-down is only in the Performance Driver Explorer**, which adds it on top of click-to-filter through its own breadcrumb ("All channels › Phone › Fraud"). Other dashboards never change a chart's level on click.
+- **Drill-down is only in the Performance Driver Explorer**, which adds it on top of click-to-filter. A labelled trail under the title appears only after a drill-down ("Drilled down to: Phone – General Servicing › by reason group") with one "↑ Back to all queues" button that goes up one level. At the top level there is no trail, because a link with nowhere to go reads as something to click. Other dashboards never change a chart's level on click.
 - Clickable elements show a pointer cursor and can be selected with the keyboard. The focus outline shows when using the keyboard, not after a mouse click, so a click never leaves a box behind.
 
 ### Picking from a chart or a list
