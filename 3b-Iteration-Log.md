@@ -38,10 +38,10 @@
 | [**Self-Service & Channel Shift**](#user-content-area-self) | **11** | 20 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
 | [**Service & Access Operations**](#user-content-area-service) | **12** | 15 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
 | [**Workforce Management**](#user-content-area-workforce) | **17** | 17 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
-| [**Agent & Team Coaching**](#user-content-area-coaching) | **2** | 2 | Making the guide to reading the page easy to find and easy to understand |
+| [**Agent & Team Coaching**](#user-content-area-coaching) | **3** | 3 | Making the guide to reading the page easy to find and easy to understand |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **18** | 49 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **26** | 73 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **109** | **267** | |
+| **Total** | **110** | **268** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -1344,7 +1344,7 @@ The bars start at the target line, which is the zero of the gap, so the zoomed-a
 
 ### Agent & Team Coaching
 
-**2 iterations · 2 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/coaching.html)
+**3 iterations · 3 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/coaching.html)
 
 Shows who could use coaching, on what, and whether it's a real gap: each agent's measures against what the same contacts took the group, by name and never ranked.
 
@@ -1352,10 +1352,28 @@ Shows who could use coaching, on what, and whether it's a real gap: each agent's
 |---|---|---|:---:|
 | [**v1.7**](#user-content-coaching-v1-7) | "How to read this page" didn't look like something to click | A light-blue pill with an arrow, the same on two other dashboards ([details](#user-content-ops-help)) | 1 |
 | [**v1.8**](#user-content-coaching-v1-8) | I didn't understand what a "gap" was, and "3 standard errors" was too technical | A gap is defined in plain words, and "clear gap" replaces "beyond chance" across the page | 1 |
+| [**v1.9**](#user-content-coaching-v1-9) | "Those 3 months must also fall after the agent's first 90 days" didn't say what it meant | New agents get their own bullet saying a gap can be consistent only after about 6 months, and the list says when an agent is too new to compare | 1 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 to 1.6 came from the shared rounds under [Operational dashboards](#user-content-area-ops) (Zoomed trends, Dates on axes, Complete periods, Named comparisons, Status ranges and Low volume), so this dashboard's own changes start at v1.7.
 
 #### Details
+
+<a name="coaching-v1-9"></a>
+
+<details>
+<summary><b>v1.9 &middot; When a new agent's gap can be consistent</b> &nbsp;(1 change)</summary>
+
+**What I noticed:** one bullet in "How to read this page" ended "Those 3 months must also fall after the agent's first 90 days." It came after a sentence about ramping up, so "those 3 months" had lost its link, and it didn't say what the rule meant for the reader. It means an agent's ramp-up can't count as an earlier month, so a gap can be consistent only after about 6 months on the job: 90 days, then 3 months to compare with. An agent hired April 15 is past ramp-up by September, but June still falls in their first 90 days, so a September gap can only be new. Without that explained, "New this period" read as if the gap had just appeared, when it couldn't yet be checked.
+
+| Change | Why | Type |
+|---|---|---|
+| **Two bullets instead of one.** "A coaching focus is consistent when the same clear gap was also there in the 3 months before, taken together. Only consistent gaps are listed unless you tick 'Include new this period'." Then: "New agents: in their first 90 days, agents are shown as ramping up and never listed. Their ramp-up doesn't count as an earlier month, so a gap can be consistent only after about 6 months on the job. Until then, it shows only as new this period." **In the coaching list,** with new gaps included, those gaps read "New this period" with a small line underneath: "Too new to compare with the 3 months before". The CSV says "new, too new to compare" | The reader knows why agents of about 3 to 6 months are missing from the default list, and can tell a gap that has just appeared from one that hasn't been possible to check | Clarity |
+
+In October 2026, 5 of the 10 new gaps among phone agents are from agents too new to compare. The Style Guide's "Comparing people" rule now says this too. The footer version is now v1.9.
+
+**How it was checked:** the bullets read in the browser; the coaching list with "Include new this period" on (56 rows: 46 consistent, 10 new, 5 of them too new to compare); the note wraps under "New this period" in a narrow window; no console errors.
+
+</details>
 
 <a name="coaching-v1-8"></a>
 
