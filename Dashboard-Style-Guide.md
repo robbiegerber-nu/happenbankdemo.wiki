@@ -298,10 +298,10 @@ Approved short forms (no others): **AHT** average handle time · **ASA** average
 | Dashboard | Opens on | Trend context |
 |---|---|---|
 | Executive Scorecard | Last full calendar month; can switch to calendar quarters | Month: 13-month sparkline per KPI, vs prior month or same month last year. Quarter: 8-quarter sparkline, vs prior quarter or same quarter last year |
-| Service & Access Operations | Latest complete week (Sunday to Saturday), daily, one channel at a time (Phone first), because service level targets differ by channel. Can switch to 1 or 3 complete months | Interval heatmap for the same period; compared with the week, month or 3 months before. The Ending menu lists the last 52 weeks, or complete months |
+| Service & Access Operations | Latest complete month, daily, one channel at a time (Phone first), because service level targets differ by channel. Can switch to 1 complete week (Sunday to Saturday) or 3 complete months | Interval heatmap for the same period; compared with the week, month or 3 months before. The Ending menu lists the last 52 weeks, or complete months |
 | Performance Driver Explorer | Last full month **vs** the month before | "What changed?" compares the two periods |
 | Process Stability Monitor | 6 months ending with the last complete month, weekly | Baseline defaults to the 6 months before that window, so weekly limits have at least 20 points. Daily is available, but Sundays (email and secure message only, few contacts) widen the daily limits of several KPIs |
-| Workforce Management | Latest complete week, daily, one agent group at a time (Phone first); can switch to 1 or 3 complete months | Average day by 15 minutes; compared with the week, month or 3 months before |
+| Workforce Management | Latest complete month, daily, one agent group at a time (Phone first); can switch to 1 complete week or 3 complete months | Average day by 15 minutes; compared with the week, month or 3 months before |
 | Agent & Team Coaching | Last full month | 6-month trend per agent; quality over 3 months |
 | Customer Experience | Last full month, compared with the month before | 13-month trend. Changes within chance (under 3 standard errors) are neutral, not improved or slipped |
 | Product Launch Impact | Most recent launch, 8 weeks before to week 12 after | Weeks are counted from launch day, not Sunday. Baseline is weeks −8 to −3, before the announcement. Data from November 2026 is left out, because its simulated days repeat October's |

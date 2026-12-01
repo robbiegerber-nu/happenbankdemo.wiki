@@ -36,11 +36,11 @@
 | [**Landing page**](#user-content-area-landing) | **4** | 8 | Putting content first, making every click do what its name says, and keeping the pictures current |
 | [**Executive Scorecard**](#user-content-area-exec) | **7** | 19 | Comparing quarters as well as months, clearer change labels and fairer, labelled charts |
 | [**Self-Service & Channel Shift**](#user-content-area-self) | **9** | 18 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
-| [**Service & Access Operations**](#user-content-area-service) | **8** | 10 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
-| [**Workforce Management**](#user-content-area-workforce) | **10** | 10 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
+| [**Service & Access Operations**](#user-content-area-service) | **9** | 11 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
+| [**Workforce Management**](#user-content-area-workforce) | **11** | 11 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **14** | 43 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **25** | 72 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **87** | **242** | |
+| **Total** | **89** | **244** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -785,7 +785,7 @@ The containment trend also starts at zero now, with [every other chart](#user-co
 
 ### Service & Access Operations
 
-**8 iterations · 10 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/service.html)
+**9 iterations · 11 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/service.html)
 
 Shows when and where customers wait, one channel at a time.
 
@@ -799,10 +799,28 @@ Shows when and where customers wait, one channel at a time.
 | [**v1.8**](#user-content-service-v1-8) | I wanted the latest completed performance by week, and only complete periods | Opens on the latest complete week; 1 week, 1 month or 3 months, all complete | 1 |
 | [**v1.9**](#user-content-service-v1-9) | "Compared with the month before" didn't say which month | The comparison is named, with its dates | 1 |
 | [**v1.10**](#user-content-service-v1-10) | I asked for a picked date to behave the same on every dashboard | A picked day is boxed, gets a blue chip in the sticky bar, and is named on every pane | 1 |
+| [**v1.11**](#user-content-service-v1-11) | I wanted the page to open on a month, not a week | Opens on the latest complete month | 1 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 and 1.2 came from the shared rounds under [Operational dashboards](#user-content-area-ops), so this dashboard's own changes start at v1.3.
 
 #### Details
+
+<a name="service-v1-11"></a>
+
+<details>
+<summary><b>v1.11 &middot; Opens on the latest complete month</b> &nbsp;(1 change)</summary>
+
+**Request:** make one month the default, instead of one week.
+
+| Change | Why | Type |
+|---|---|---|
+| **The page opens on the latest complete month** (Oct 2026), compared to the previous month, Sep 2026 (Sep 1–30). "1 week" and "3 months" are still in the Period menu, and "Reset to default" returns to the month | A month evens out the weekly pattern of short Saturdays and closed Sundays, so the opening view shows the level of service rather than the ups and downs of one week | Usability |
+
+[Workforce Management](#user-content-workforce-v1-11) made the same change; the other dashboards with a time-frame choice already opened on a month. Links that name a week still open that week.
+
+**How it was checked:** the page with no saved choices, switching to 1 week and back with Reset, and no console errors. The landing page picture was updated.
+
+</details>
 
 <a name="service-v1-10"></a>
 
@@ -933,7 +951,7 @@ A day counts as closed when the channel had no contacts at all that day, whateve
 
 ### Workforce Management
 
-**10 iterations · 10 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/workforce.html)
+**11 iterations · 11 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/workforce.html)
 
 Shows whether we have the right people at the right time: adherence, shrinkage, occupancy and staffing.
 
@@ -949,10 +967,28 @@ Shows whether we have the right people at the right time: adherence, shrinkage, 
 | [**v1.8**](#user-content-workforce-v1-8) | I asked for a picked date to behave the same on every dashboard | The chip and box moved into shared code used by five dashboards; the "Date:" chip under the title is gone | 1 |
 | [**v1.9**](#user-content-workforce-v1-9) | The shrinkage chart had no axis, and I couldn't tell how different the reasons were or what the tick meant | An axis, a key for the tick, each change in points, and unplanned and planned grouped with subtotals | 1 |
 | [**v1.10**](#user-content-workforce-v1-10) | The shrinkage chart's two number columns had no headers | Two-line headers: "Share / Nov 8–14" and "Change vs / Nov 1–7" | 1 |
+| [**v1.11**](#user-content-workforce-v1-11) | I wanted every dashboard with a time frame to open on a month | Opens on the latest complete month | 1 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Its earlier changes came from the shared rounds under [Operational dashboards](#user-content-area-ops), so this dashboard's own changes start at v1.1.
 
 #### Details
+
+<a name="workforce-v1-11"></a>
+
+<details>
+<summary><b>v1.11 &middot; Opens on the latest complete month</b> &nbsp;(1 change)</summary>
+
+**Request:** make one month the default on every dashboard that lets the reader choose a time frame.
+
+| Change | Why | Type |
+|---|---|---|
+| **The page opens on the latest complete month** (Oct 2026), compared to the previous month, Sep 2026 (Sep 1–30). "1 week" and "3 months" are still in the Period menu, and "Reset to default" returns to the month | Matches [Service & Access](#user-content-service-v1-11) and the dashboards that already open on a month, and a month smooths out the weekly pattern | Consistency |
+
+The footer version had stayed at v1.5 while this log moved on; it now matches the log (v1.11).
+
+**How it was checked:** the page with no saved choices, switching to 1 week and back with Reset, and no console errors.
+
+</details>
 
 <a name="workforce-v1-10"></a>
 
