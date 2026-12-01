@@ -35,13 +35,13 @@
 | [**Data Quality Dashboard**](#user-content-area-dq) | **10** | 62 | Making results easy to find and understand, then making every warning worth acting on |
 | [**Landing page**](#user-content-area-landing) | **4** | 8 | Putting content first, making every click do what its name says, and keeping the pictures current |
 | [**Executive Scorecard**](#user-content-area-exec) | **9** | 21 | Comparing quarters as well as months, clearer change labels and fairer, labelled charts |
-| [**Self-Service & Channel Shift**](#user-content-area-self) | **11** | 20 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
-| [**Service & Access Operations**](#user-content-area-service) | **12** | 15 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
+| [**Self-Service & Channel Shift**](#user-content-area-self) | **12** | 21 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
+| [**Service & Access Operations**](#user-content-area-service) | **13** | 16 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
 | [**Workforce Management**](#user-content-area-workforce) | **17** | 17 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
-| [**Agent & Team Coaching**](#user-content-area-coaching) | **6** | 6 | Making the guide to the page easy to find and understand, showing that agents can be clicked, and plainer column names |
-| [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **18** | 49 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
+| [**Agent & Team Coaching**](#user-content-area-coaching) | **7** | 7 | Making the guide to the page easy to find and understand, showing that agents can be clicked, and plainer column names |
+| [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **26** | 73 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **113** | **271** | |
+| **Total** | **117** | **275** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -632,7 +632,7 @@ Part of a [change to every dashboard](#user-content-ops-viz).
 
 ### Self-Service & Channel Shift
 
-**11 iterations · 20 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/selfservice.html)
+**12 iterations · 21 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/selfservice.html)
 
 Follows requests from phone calls to phone menus and digital channels.
 
@@ -649,10 +649,20 @@ Follows requests from phone calls to phone menus and digital channels.
 | [**v1.9**](#user-content-self-v1-9) | I asked for a picked date to behave the same on every dashboard | A picked month is boxed on the trend, with a blue "Month picked" chip in the sticky bar | 1 |
 | [**v1.10**](#user-content-self-v1-10) | The Watch line in the ⓘ popovers read oddly ("just over 30 s to 40 s") | Exact Watch ranges and a new Off target line ([details](#user-content-ops-bands)) | 1 |
 | [**v1.11**](#user-content-self-v1-11) | "Too few" next to a value didn't say what was missing | "Low volume", with a hover note giving the count against the minimum ([details](#user-content-ops-lowvol)) | 1 |
+| [**v1.12**](#user-content-self-v1-12) | I asked that anything picked from a list behave the same on every dashboard | A persona clicked in the persona table gets a "Persona picked" chip in the sticky bar, and the whole row is clickable ([details](#user-content-ops-listpick)) | 1 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). It was also part of the rounds under [Operational dashboards](#user-content-area-ops).
 
 #### Details
+
+<a name="self-v1-12"></a>
+
+<details>
+<summary><b>v1.12 &middot; A picked persona in the sticky bar</b> &nbsp;(1 change)</summary>
+
+**What I changed:** a persona clicked in the persona table gets a "Persona picked: Digital Native Starter ×" chip in the sticky filter bar, with "Click × to see all personas again", instead of a chip under the title. Clicking anywhere on a row picks it, and the subtitle says "click a persona to filter the whole page". Part of the shared [picked from a list](#user-content-ops-listpick) round. The footer version is now v1.12.
+
+</details>
 
 <a name="self-v1-11"></a>
 
@@ -828,7 +838,7 @@ The containment trend also starts at zero now, with [every other chart](#user-co
 
 ### Service & Access Operations
 
-**12 iterations · 15 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/service.html)
+**13 iterations · 16 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/service.html)
 
 Shows when and where customers wait, one channel at a time.
 
@@ -846,10 +856,20 @@ Shows when and where customers wait, one channel at a time.
 | [**v1.12**](#user-content-service-v1-12) | The Watch line in the ⓘ popovers read oddly ("just over 30 s to 40 s") | Exact Watch ranges and a new Off target line ([details](#user-content-ops-bands)) | 1 |
 | [**v1.13**](#user-content-service-v1-13) | I couldn't tell whether the time slot table's service level was for the late contacts only or the whole slot | A line saying what each row adds up, a Contacts in slot column, clearer two-line headers | 2 |
 | [**v1.14**](#user-content-service-v1-14) | "Too few" next to a value didn't say what was missing | "Low volume", with a hover note giving the count against the minimum ([details](#user-content-ops-lowvol)) | 1 |
+| [**v1.15**](#user-content-service-v1-15) | I asked that anything picked from a list behave the same on every dashboard | A queue clicked in the queue table gets a "Queue picked" chip in the sticky bar, and the whole row is clickable ([details](#user-content-ops-listpick)) | 1 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 and 1.2 came from the shared rounds under [Operational dashboards](#user-content-area-ops), so this dashboard's own changes start at v1.3.
 
 #### Details
+
+<a name="service-v1-15"></a>
+
+<details>
+<summary><b>v1.15 &middot; A picked queue in the sticky bar</b> &nbsp;(1 change)</summary>
+
+**What I changed:** a queue clicked in the queue table gets a "Queue picked: General Servicing ×" chip in the sticky filter bar ("2 queues picked: …" with Ctrl + click), with "Click × to see all phone queues again", instead of chips under the title. Clicking anywhere on a row picks it, and the subtitle says "Click a queue to filter the whole page; Ctrl + click adds." Part of the shared [picked from a list](#user-content-ops-listpick) round. The footer version is now v1.15.
+
+</details>
 
 <a name="service-v1-14"></a>
 
@@ -1344,7 +1364,7 @@ The bars start at the target line, which is the zero of the gap, so the zoomed-a
 
 ### Agent & Team Coaching
 
-**6 iterations · 6 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/coaching.html)
+**7 iterations · 7 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/coaching.html)
 
 Shows who could use coaching, on what, and whether it's a real gap: each agent's measures against what the same contacts took the group, by name and never ranked.
 
@@ -1356,10 +1376,20 @@ Shows who could use coaching, on what, and whether it's a real gap: each agent's
 | [**v1.10**](#user-content-coaching-v1-10) | Nothing said agents could be clicked, and the picked agent's chip sat under the title, out of sight | Every table and chart says to click an agent, whole rows work, and an "Agent picked" chip in the sticky bar, as on Workforce | 1 |
 | [**v1.11**](#user-content-coaching-v1-11) | "Seen" and "What's behind it" in the coaching list weren't clear, and "Seen" said "Consistent" on every row by default | "Where to look first" in plain words, and "In the 3 months before?" at the far right, shown only with new gaps included | 1 |
 | [**v1.12**](#user-content-coaching-v1-12) | With an agent picked, I couldn't tell whether the two comparison charts had changed | The agent is ringed and named on both charts, with a key entry and a line saying everyone else is shown for comparison | 1 |
+| [**v1.13**](#user-content-coaching-v1-13) | A team picked in the team table showed as a chip under the title, not in the sticky bar like a picked agent | A "Team picked" chip in the sticky bar, and the whole team row is clickable ([details](#user-content-ops-listpick)) | 1 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 to 1.6 came from the shared rounds under [Operational dashboards](#user-content-area-ops) (Zoomed trends, Dates on axes, Complete periods, Named comparisons, Status ranges and Low volume), so this dashboard's own changes start at v1.7.
 
 #### Details
+
+<a name="coaching-v1-13"></a>
+
+<details>
+<summary><b>v1.13 &middot; A picked team in the sticky bar, like a picked agent</b> &nbsp;(1 change)</summary>
+
+**What I changed:** a team clicked in the team table gets a "Team picked: Team Harbor ×" chip in the sticky filter bar, beside the "Agent picked" chip, with "Click × to see all chat teams again". The team chip under the title is gone. Clicking anywhere on a team row picks it, and the subtitle says "Click a team to filter the whole page; Ctrl + click adds." Part of the shared [picked from a list](#user-content-ops-listpick) round. The footer version is now v1.13.
+
+</details>
 
 <a name="coaching-v1-12"></a>
 
@@ -1477,7 +1507,7 @@ Part of the shared [page help](#user-content-ops-help) round, which gave Process
 
 ### Operational dashboards
 
-**18 iterations · 49 changes** · [See all ten](https://robbiegerber-nu.github.io/happenbankdemo/)
+**19 iterations · 50 changes** · [See all ten](https://robbiegerber-nu.github.io/happenbankdemo/)
 
 Ten dashboards. The [Executive Scorecard](#user-content-area-exec), [Self-Service & Channel Shift](#user-content-area-self), [Service & Access Operations](#user-content-area-service), [Workforce Management](#user-content-area-workforce) and [Agent & Team Coaching](#user-content-area-coaching) have since had their own updates; the rest have had only the rounds below, all shared except the last. They share one design, so each round below improved several of them at once.
 
@@ -1501,6 +1531,7 @@ Ten dashboards. The [Executive Scorecard](#user-content-area-exec), [Self-Servic
 | [**Picked dates**](#user-content-ops-picked) | Workforce marked a picked day clearly, but other dashboards that let you pick a date didn't | One shared pattern on five dashboards: a box on the chart, a blue sticky chip and a "Click × to…" line, and a Style Guide rule | 1 |
 | [**Page help**](#user-content-ops-help) | "How to read this page" on Agent & Team Coaching didn't look clickable | A light-blue pill with an arrow on three dashboards, and a Style Guide rule | 1 |
 | [**No statistics terms**](#user-content-ops-plain) | After [Coaching v1.8](#user-content-coaching-v1-8), two other notes still said "3 standard errors" | Plain words on Customer Experience and Product Launch Impact, and a Style Guide rule | 1 |
+| [**Picked from a list**](#user-content-ops-listpick) | A team picked on Coaching didn't get the sticky chip a picked agent did | Anything picked from a list gets a sticky "… picked" chip and a clickable row, on seven dashboards, and a Style Guide rule | 1 |
 
 **The pattern:** because the dashboards share one design, fixing a problem once could improve several of them.
 
@@ -1525,6 +1556,23 @@ Ten dashboards. The [Executive Scorecard](#user-content-area-exec), [Self-Servic
 | **[Product Launch Impact](https://robbiegerber-nu.github.io/happenbankdemo/launch.html)** | What happens after a launch, and for how long? | 16 launches, weekly from 8 weeks before to week 12; volume against expected with seasons removed, handle time, resolution, satisfaction, repeats and service level; mix effects and overlapping launches shown; planned impact against what happened |
 | **[Customer & Persona Insights](https://robbiegerber-nu.github.io/happenbankdemo/personas.html)** | Who contacts us most, how, and who has the worst experience? | Eight measures by persona, segment, age band and digital enrollment, each group against the rest; gaps split into what they ask about and how it turned out; 13-month trends, channel mix, reasons and how often customers contact |
 | **[Self-Service & Channel Shift](https://robbiegerber-nu.github.io/happenbankdemo/selfservice.html)** | Are phone menus and digital channels absorbing demand? | Containment, requests that need no agent, channel share split into real moves and mix, menu tasks against calls for the same need, contacts before and after a menu session, phone reasons the menu doesn't cover |
+
+</details>
+
+<a name="ops-listpick"></a>
+
+<details>
+<summary><b>Picked from a list &middot; the same sticky chip everywhere</b> &nbsp;(1 change)</summary>
+
+**What I noticed:** on Agent & Team Coaching, a picked agent got a chip in the sticky filter bar, but a team picked from the team table showed as a chip under the title, which scrolls out of view. Workforce already put a picked team in the sticky bar; the other dashboards with lists that filter the page put the pick under the title.
+
+| Change | Why | Type |
+|---|---|---|
+| **Anything picked from a list gets a sticky "… picked" chip** with a "Click × to see all … again" line beside it, and clicking anywhere on its row picks it. Coaching: "Team picked". Service & Access: "Queue picked". Customer Experience and Customer & Persona Insights: whichever group the table lists ("Reason picked", "Persona picked", "Segment picked"…). Self-Service: "Persona picked". Performance Driver Explorer: the breakdown's member ("Queue picked"), including drill-downs and "More filters". Process Stability: the panel clicked ("Queue picked"). Ctrl + click picks read "2 queues picked: …". The chips under the title for these are gone. Subtitles say what to click: "Click a team to filter the whole page", "click a row to filter the whole page" | A pick stays named while you scroll, looks and clears the same way on every dashboard, and the row behaves as it looks | Consistency |
+
+Two shared helpers do the work: `Site.pickLabel` writes "Queue picked: …" or "2 queues picked: …", and `Site.rowButton` with the `.pickrows` table style makes a row act as its own button (site.js 4.3, site.css 1.15). Left as they are: Product Launch Impact's "click a name to open it", which chooses the launch the whole page is about and is already named in the sticky Launch menu; and Service & Access and Workforce's day-of-week and time-of-day chips, which come from clicking the heatmap, not a list. The Style Guide's picking rule now covers lists. Footers: Coaching v1.13, Service & Access v1.15, Customer Experience v1.9, Customer & Persona Insights v1.6, Self-Service v1.12, Driver Explorer v1.9, Process Stability v1.7. No landing page picture shows these tables, so none changed.
+
+**How it was checked:** on each of the seven dashboards, clicking a cell other than the name showed the sticky chip and its line, left nothing under the title, and × cleared it; Ctrl + click on Service & Access gave "2 queues picked"; Workforce's team chip is unchanged; no console errors on any of them.
 
 </details>
 

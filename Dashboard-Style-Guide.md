@@ -356,7 +356,7 @@ The disclaimer banner sits directly under the header on every page, followed by 
 
 - **Order, left to right:** date range first, then the dashboard's filters from broadest to narrowest (channel → queue → site → team), then "Reset to default".
 - **Active filters** show as removable chips with their value ("Channel: Chat ×"), under the page title. A filter left at its default shows no chip.
-- **A picked date is the exception:** a day or month clicked on a chart gets its chip in the sticky bar instead, so it stays in view while scrolling (see [Picking a date on a chart](#picking-a-date-on-a-chart)).
+- **A pick is the exception:** a day or month clicked on a chart, or a row picked from a list, gets its chip in the sticky bar instead, so it stays in view while scrolling (see [Picking from a chart or a list](#picking-from-a-chart-or-a-list)).
 - **Up to about 6 filters** in the bar. A dashboard that needs more (the Performance Driver Explorer) adds a "More filters" dropdown in the same bar rather than a side panel.
 - **Phones:** the bar collapses into a single "Filters (2)" button showing the number of active filters, which opens a full-screen sheet.
 - The bar uses `--surface` with a bottom border, so charts scroll underneath it cleanly in both themes.
@@ -469,14 +469,14 @@ Approved chart types:
 - **Hover (tap on phones):** a tooltip with the exact value, the period, the counts behind a rate ("412 of 5,190 offered"), and the target and status where relevant.
 - **Click a bar, point, cell or legend item:** filters every chart on the dashboard to that value. A chip appears in the filter bar ("Channel: Chat ×").
   - Click the same element again, or remove the chip, to clear it.
-  - **Clicking a month** on a monthly trend shows that month on the whole page. The trend keeps its later months in view, and the month is shown as in [Picking a date on a chart](#picking-a-date-on-a-chart). Clicking it again undoes it; removing the chip or clicking the latest month returns to the latest.
+  - **Clicking a month** on a monthly trend shows that month on the whole page. The trend keeps its later months in view, and the month is shown as in [Picking from a chart or a list](#picking-from-a-chart-or-a-list). Clicking it again undoes it; removing the chip or clicking the latest month returns to the latest.
   - **A clicked month is temporary.** Choosing another card or metric returns to the month in the Month list (the latest, unless one was picked), and it isn't carried to other dashboards. A month picked from the list stays, and is carried.
   - Ctrl/Cmd + click adds a second value to the same filter.
   - The clicked element stays fully colored and the others' marks fade to 30% (text turns muted instead, so it keeps its contrast), so the selection is visible on its own chart.
 - **Drill-down is only in the Performance Driver Explorer**, which adds it on top of click-to-filter through its own breadcrumb ("All channels › Phone › Fraud"). Other dashboards never change a chart's level on click.
 - Clickable elements show a pointer cursor and can be selected with the keyboard. The focus outline shows when using the keyboard, not after a mouse click, so a click never leaves a box behind.
 
-### Picking a date on a chart
+### Picking from a chart or a list
 
 **Decision:** a day or month clicked on a chart filters the whole page, and it's marked the same way on every dashboard. Today that's a day on Workforce Management and Service & Access Operations, and a month on Customer Experience, Self-Service & Channel Shift and the Performance Driver Explorer.
 
@@ -485,10 +485,11 @@ Approved chart types:
 - **Beside the chip,** a line says where × goes back to, naming it as the filter bar does: "Click × to see all of Nov 8–14, 2026 again" for a picked day, "Click × to go back to the latest month, Oct 2026" for a picked month. On phones the chip and the line each take their own row of the sticky bar.
 - **On every pane the date filters,** the title or subtitle names it in the same full form, and wording made for a period fits one date: "Thursday, Oct 8, 2026: required, scheduled and available staff", not "Average day … averaged over 1 day". A note under the tiles says why there's no comparison: "Showing Thursday, Oct 8, 2026 only, so there's no comparison with the previous month." Monthly pages already name the shown month on each pane.
 - **A date with no data,** reachable only by a link, says so on each pane ("No one was scheduled on Sunday, Oct 18, 2026."), instead of showing empty charts.
-- **A picked team works the same way.** On Workforce Management, a team clicked in the team table gets its own chip beside the date's ("Team picked: Team Atlas ×", or "2 teams picked: …" with Ctrl + click), with "Click × to see all phone teams again". Each chip clears only its own filter.
-- **A picked agent works the same way.** On Agent & Team Coaching, an agent clicked in any table or chart opens their detail and gets a chip in the sticky bar ("Agent picked: Andre Simmons ×") with "Click × to close their detail", not a chip under the title. Every table and chart with clickable agents says so in its subtitle: "click an agent to see their detail", or "click a dot…" on charts. Charts that compare agents keep everyone while an agent is picked: the agent gets a dark ring and their name beside it, an "Agent picked" key entry, and a subtitle line ("Aaron Roberts is marked; everyone else is shown for comparison", or "isn't on this chart…" when filtered out).
-- **A table row that filters is clickable anywhere on the row,** not just on its name, and clicking the picked row again clears it. The name stays a button for the keyboard.
-- **One implementation:** pages use `Site.pickChip` and the `.selbox` and `.chip.pick` styles in the shared files, so the pattern can't drift between dashboards.
+- **Anything picked from a list works the same way.** A row clicked in a table that filters the page gets its own chip in the sticky bar, beside any date's, never a chip under the title: "Team picked: Team Atlas ×", "Queue picked: General Servicing ×", "Persona picked: Digital Native Starter ×", or "2 queues picked: …" with Ctrl + click. Beside it: "Click × to see all phone teams again". Each chip clears only its own filter. The same chip shows when the filter was set from the filter bar's menu, so a filter is always shown one way. Today: teams on Workforce and Coaching, queues on Service & Access, the listed group on Customer Experience and Customer & Persona Insights, personas on Self-Service, the breakdown on the Performance Driver Explorer, and the panel picked on Process Stability.
+- **A picked agent** on Agent & Team Coaching opens their detail and gets "Agent picked: Andre Simmons ×" with "Click × to close their detail". Every table and chart with clickable agents says so in its subtitle: "click an agent to see their detail", or "click a dot…" on charts. Charts that compare agents keep everyone while an agent is picked: the agent gets a dark ring and their name beside it, an "Agent picked" key entry, and a subtitle line ("Aaron Roberts is marked; everyone else is shown for comparison", or "isn't on this chart…" when filtered out).
+- **A table row that filters is clickable anywhere on the row,** not just on its name, with a pointer and a light blue hover, and clicking the picked row again clears it. The name stays a button for the keyboard. The subtitle says what to click: "Click a queue to filter the whole page".
+- **Not a pick:** a list that chooses what the whole page is about, such as the launch on Product Launch Impact, is named by its menu in the sticky bar and needs no chip. Day-of-week and time-of-day picked on a heatmap stay as chips under the title.
+- **One implementation:** pages use `Site.pickChip`, `Site.pickLabel`, `Site.rowButton` and the `.selbox`, `.chip.pick` and `.pickrows` styles in the shared files, so the pattern can't drift between dashboards.
 
 ### Export and sharing
 
