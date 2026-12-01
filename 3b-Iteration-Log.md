@@ -39,10 +39,10 @@
 | [**Service & Access Operations**](#user-content-area-service) | **13** | 16 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
 | [**Workforce Management**](#user-content-area-workforce) | **17** | 17 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
 | [**Agent & Team Coaching**](#user-content-area-coaching) | **12** | 12 | Making the guide to the page easy to find and understand, showing that agents can be clicked, and plainer column names |
-| [**Performance Driver Explorer**](#user-content-area-drivers) | **4** | 4 | Making the drill-down trail appear only when there's somewhere to go back to, naming the metric on the waterfall chart, and showing the change on the small panels in time order |
+| [**Performance Driver Explorer**](#user-content-area-drivers) | **5** | 5 | Making the drill-down trail appear only when there's somewhere to go back to, making the waterfall chart read as a walk of a named metric, and showing the change on the small panels in time order |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **26** | 73 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **126** | **284** | |
+| **Total** | **127** | **285** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -1602,7 +1602,7 @@ Part of the shared [page help](#user-content-ops-help) round, which gave Process
 
 ### Performance Driver Explorer
 
-**4 iterations · 4 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/drivers.html)
+**5 iterations · 5 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/drivers.html)
 
 Shows what changed in a KPI and what drove it: each change split exactly into a mix part and a rate part, with drill-down, cross-filtering and a 13-month trend.
 
@@ -1612,10 +1612,28 @@ Shows what changed in a KPI and what drove it: each change split exactly into a 
 | [**v1.11**](#user-content-drivers-v1-11) | I couldn't tell the waterfall chart was a walk of service level: it said "the result" and "a net change" without naming the metric | The title, subtitle, axis and key name the metric, and the subtitle says it's how the result got from one month to the next | 1 |
 | [**v1.12**](#user-content-drivers-v1-12) | In "Other ways to look at it", I couldn't tell what the black tick was, and a 3-point rise was only a few pixels | The bars show the change since the month before from a zero line named for that month, with the result beside each name and a key | 1 |
 | [**v1.13**](#user-content-drivers-v1-13) | The panel headings read "Oct 2026 · Sep 2026", later month first, which isn't how a chart axis reads | Left to right in time order: Sep 2026 on the zero line, then the Oct 2026 result, then the change | 1 |
+| [**v1.14**](#user-content-drivers-v1-14) | On the walk, "Sep 2026" and "Oct 2026" looked like any other row, so it wasn't clear they were the start and end | The two month labels are bold, like their values | 1 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 to 1.9 came from the shared rounds under [Operational dashboards](#user-content-area-ops), among them Month clicks, Temporary month clicks, Picked dates, Page help and Picked from a list, so this dashboard's own changes start at v1.10.
 
 #### Details
+
+<a name="drivers-v1-14"></a>
+
+<details>
+<summary><b>v1.14 &middot; The walk's start and end stand out</b> &nbsp;(1 change)</summary>
+
+**What I noticed:** on the walk chart, the first and last rows ("Sep 2026" and "Oct 2026") were in the same weight as the reasons between them. Nothing set them apart as the two results the walk goes between.
+
+| Change | Why | Type |
+|---|---|---|
+| **"Sep 2026" and "Oct 2026" are bold,** in the same weight as their values (87.1% and 87.6%) at the right | The start and end of the walk read as its anchors, and the rows between as the steps from one to the other | Clarity |
+
+The footer version is now v1.14. The landing page picture shows the walk's first row, so it was regenerated.
+
+**How it was checked:** in a headless browser on phone, chat, and email & secure message service level and net promoter score, with and without a drill-down; no console errors. A comment placed at the end of a line of code hid the rest of that line and broke the page in the first try; the page script is now syntax-checked before each check.
+
+</details>
 
 <a name="drivers-v1-13"></a>
 
