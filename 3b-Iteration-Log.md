@@ -36,11 +36,11 @@
 | [**Landing page**](#user-content-area-landing) | **4** | 8 | Putting content first, making every click do what its name says, and keeping the pictures current |
 | [**Executive Scorecard**](#user-content-area-exec) | **8** | 20 | Comparing quarters as well as months, clearer change labels and fairer, labelled charts |
 | [**Self-Service & Channel Shift**](#user-content-area-self) | **10** | 19 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
-| [**Service & Access Operations**](#user-content-area-service) | **10** | 12 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
+| [**Service & Access Operations**](#user-content-area-service) | **11** | 14 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
 | [**Workforce Management**](#user-content-area-workforce) | **12** | 12 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **15** | 45 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **25** | 72 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **94** | **250** | |
+| **Total** | **95** | **252** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -805,7 +805,7 @@ The containment trend also starts at zero now, with [every other chart](#user-co
 
 ### Service & Access Operations
 
-**10 iterations · 12 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/service.html)
+**11 iterations · 14 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/service.html)
 
 Shows when and where customers wait, one channel at a time.
 
@@ -821,10 +821,31 @@ Shows when and where customers wait, one channel at a time.
 | [**v1.10**](#user-content-service-v1-10) | I asked for a picked date to behave the same on every dashboard | A picked day is boxed, gets a blue chip in the sticky bar, and is named on every pane | 1 |
 | [**v1.11**](#user-content-service-v1-11) | I wanted the page to open on a month, not a week | Opens on the latest complete month | 1 |
 | [**v1.12**](#user-content-service-v1-12) | The Watch line in the ⓘ popovers read oddly ("just over 30 s to 40 s") | Exact Watch ranges and a new Off target line ([details](#user-content-ops-bands)) | 1 |
+| [**v1.13**](#user-content-service-v1-13) | I couldn't tell whether the time slot table's service level was for the late contacts only or the whole slot | A line saying what each row adds up, a Contacts in slot column, clearer two-line headers | 2 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 and 1.2 came from the shared rounds under [Operational dashboards](#user-content-area-ops), so this dashboard's own changes start at v1.3.
 
 #### Details
+
+<a name="service-v1-13"></a>
+
+<details>
+<summary><b>v1.13 &middot; A time slot table that says what it counts</b> &nbsp;(2 changes)</summary>
+
+**What I asked:** in "Time slots with contacts past the threshold", is the service level in each row only for the contacts past the threshold, or for the whole time slot?
+
+**The answer:** only the first column counts contacts past the threshold. Service level and every other rate are for all contacts in the slot, and each row adds up the same weekday and 15 minutes across the period. The table didn't say either.
+
+| Change | Why | Type |
+|---|---|---|
+| **A line under the title says what a row is:** "Each row adds up the same weekday and 15 minutes across the period: Friday, 12:00 pm – 12:15 pm covers 5 Fridays. Service level and the other rates are for all contacts in the slot, not only those past the threshold." The example follows the top row | Readers know a row is several days added together, and what the rates describe | Clarity |
+| **A Contacts in slot column, and two-line headers with clearer names:** Contacts / past threshold, Contacts / in slot, Share of all / past threshold, Service / level, Average speed / of answer, Abandon / rate, Staffing / gap, Versus / forecast | "208 past threshold of 274 in the slot" can be read straight off the row, and it matches the 24.1% service level (66 ÷ 274). The two-line headers keep nine columns on screen without scrolling | Clarity |
+
+Contacts in slot leaves out calls abandoned within 5 seconds, as service level does; the note under the table says so. The "Sort by" choice and the CSV (a new `contacts_in_slot` column) use the same names. The queue table further down keeps its headers.
+
+**How it was checked:** October, phone: 208 of 274 and 24.1% agree; all nine columns fit at desktop width; no console errors.
+
+</details>
 
 <a name="service-v1-12"></a>
 
