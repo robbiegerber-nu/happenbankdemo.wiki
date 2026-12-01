@@ -38,10 +38,10 @@
 | [**Self-Service & Channel Shift**](#user-content-area-self) | **11** | 20 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
 | [**Service & Access Operations**](#user-content-area-service) | **12** | 15 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
 | [**Workforce Management**](#user-content-area-workforce) | **17** | 17 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
-| [**Agent & Team Coaching**](#user-content-area-coaching) | **5** | 5 | Making the guide to the page easy to find and understand, showing that agents can be clicked, and plainer column names |
+| [**Agent & Team Coaching**](#user-content-area-coaching) | **6** | 6 | Making the guide to the page easy to find and understand, showing that agents can be clicked, and plainer column names |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **18** | 49 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **26** | 73 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **112** | **270** | |
+| **Total** | **113** | **271** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -1344,7 +1344,7 @@ The bars start at the target line, which is the zero of the gap, so the zoomed-a
 
 ### Agent & Team Coaching
 
-**5 iterations · 5 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/coaching.html)
+**6 iterations · 6 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/coaching.html)
 
 Shows who could use coaching, on what, and whether it's a real gap: each agent's measures against what the same contacts took the group, by name and never ranked.
 
@@ -1355,10 +1355,30 @@ Shows who could use coaching, on what, and whether it's a real gap: each agent's
 | [**v1.9**](#user-content-coaching-v1-9) | "Those 3 months must also fall after the agent's first 90 days" didn't say what it meant | New agents get their own bullet saying a gap can be consistent only after about 6 months, and the list says when an agent is too new to compare | 1 |
 | [**v1.10**](#user-content-coaching-v1-10) | Nothing said agents could be clicked, and the picked agent's chip sat under the title, out of sight | Every table and chart says to click an agent, whole rows work, and an "Agent picked" chip in the sticky bar, as on Workforce | 1 |
 | [**v1.11**](#user-content-coaching-v1-11) | "Seen" and "What's behind it" in the coaching list weren't clear, and "Seen" said "Consistent" on every row by default | "Where to look first" in plain words, and "In the 3 months before?" at the far right, shown only with new gaps included | 1 |
+| [**v1.12**](#user-content-coaching-v1-12) | With an agent picked, I couldn't tell whether the two comparison charts had changed | The agent is ringed and named on both charts, with a key entry and a line saying everyone else is shown for comparison | 1 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 to 1.6 came from the shared rounds under [Operational dashboards](#user-content-area-ops) (Zoomed trends, Dates on axes, Complete periods, Named comparisons, Status ranges and Low volume), so this dashboard's own changes start at v1.7.
 
 #### Details
+
+<a name="coaching-v1-12"></a>
+
+<details>
+<summary><b>v1.12 &middot; The picked agent among everyone else</b> &nbsp;(1 change)</summary>
+
+**What I noticed:** with an agent picked, the two comparison charts (each agent's gap by team, and handle time against resolution) looked the same as before. They marked the agent's dot with a thin black outline that was easy to miss, and nothing said they were still showing everyone.
+
+**What I weighed:** filtering the charts to the picked agent. Both charts exist to show one agent against their peers, so filtered they'd show a single dot. The agent's own trend and breakdown are already in their detail. I kept everyone and made the agent stand out instead.
+
+| Change | Why | Type |
+|---|---|---|
+| **The picked agent is ringed and named** on both charts: a dark ring around their dot and their name beside it, on a halo so it reads over other dots. The strip chart's key gets an "Agent picked" entry. Both subtitles add "Aaron Roberts is marked; everyone else is shown for comparison", or say the agent "isn't on this chart for these filters" (or "too few contacts to place" on the scatter) | You can find the agent at a glance and know the chart is deliberately unfiltered | Clarity |
+
+The Style Guide's "Picking a date on a chart" rule now covers agents on comparison charts. The landing page picture has no agent picked, so it didn't change. The footer version is now v1.12.
+
+**How it was checked:** an agent picked on both charts in light and dark themes; the name flips to the left near the right edge; an agent filtered out by team; no console errors.
+
+</details>
 
 <a name="coaching-v1-11"></a>
 
