@@ -37,10 +37,10 @@
 | [**Executive Scorecard**](#user-content-area-exec) | **9** | 21 | Comparing quarters as well as months, clearer change labels and fairer, labelled charts |
 | [**Self-Service & Channel Shift**](#user-content-area-self) | **11** | 20 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
 | [**Service & Access Operations**](#user-content-area-service) | **12** | 15 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
-| [**Workforce Management**](#user-content-area-workforce) | **13** | 13 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
+| [**Workforce Management**](#user-content-area-workforce) | **14** | 14 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **16** | 47 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **26** | 73 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **101** | **259** | |
+| **Total** | **102** | **260** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -1033,7 +1033,7 @@ A day counts as closed when the channel had no contacts at all that day, whateve
 
 ### Workforce Management
 
-**13 iterations · 13 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/workforce.html)
+**14 iterations · 14 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/workforce.html)
 
 Shows whether we have the right people at the right time: adherence, shrinkage, occupancy and staffing.
 
@@ -1052,10 +1052,30 @@ Shows whether we have the right people at the right time: adherence, shrinkage, 
 | [**v1.11**](#user-content-workforce-v1-11) | I wanted every dashboard with a time frame to open on a month | Opens on the latest complete month | 1 |
 | [**v1.12**](#user-content-workforce-v1-12) | The Watch line in the ⓘ popovers read oddly ("just over 30 s to 40 s") | Exact Watch ranges and a new Off target line ([details](#user-content-ops-bands)) | 1 |
 | [**v1.13**](#user-content-workforce-v1-13) | "Too few" next to a value didn't say what was missing | "Low volume", with a hover note giving the count against the minimum ([details](#user-content-ops-lowvol)) | 1 |
+| [**v1.14**](#user-content-workforce-v1-14) | Five small "Staff not available" charts were too short to show how far breaks and lunches strayed from the schedule | Taken minus scheduled for lunch, breaks and coaching, above and below a line; unplanned time and absence summed in a sentence | 1 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Its earlier changes came from the shared rounds under [Operational dashboards](#user-content-area-ops), so this dashboard's own changes start at v1.1.
 
 #### Details
+
+<a name="workforce-v1-14"></a>
+
+<details>
+<summary><b>v1.14 &middot; Breaks and lunches against the plan</b> &nbsp;(1 change)</summary>
+
+**What I noticed:** "Staff not available, by reason" was five charts about 50 pixels tall on one scale set by the busiest reason, Breaks. Every other reason lay flat along the bottom. Scheduled time was drawn as an outline behind the bar, so the gap between plan and actual, the point of the view, was nearly invisible.
+
+I chose from three mocked-up options: one stacked chart of everyone off the queue, taken minus scheduled, and a heatmap of reason by time of day.
+
+| Change | Why | Type |
+|---|---|---|
+| **"Breaks, lunches and coaching: taken vs scheduled."** For each planned reason, every 15 minutes shows staff off the queue minus staff scheduled to be off. Purple bars rise above the line when more were off than planned, and blue bars fall below it when fewer were. The three charts share one time axis and one scale, centered on zero. Hovering gives the time, staff off, staff scheduled and the difference. Unplanned unavailable and absent have no plan, so they're summed in a sentence underneath: the average and the busiest time. The table view and CSV now list scheduled beside taken for each planned reason | You can see at a glance where breaks drifted from the plan. For Nov 8–14, 5.4 more people were on break than scheduled at 2:30 pm, and 2.4 fewer at 9:45 am, while lunches tracked the plan closely | Clarity |
+
+The mockup used red for "more off". Red-orange means "off target" in the Style Guide, and these bars have no target, so they use brand purple instead. Up or down also shows the direction, so color isn't the only cue. The footer version is now v1.14.
+
+**How it was checked:** a week, a month, a picked day, chat agents, a phone-width screen, dark mode and the table view; no console errors. The landing page picture shows this section, so it was regenerated.
+
+</details>
 
 <a name="workforce-v1-13"></a>
 
