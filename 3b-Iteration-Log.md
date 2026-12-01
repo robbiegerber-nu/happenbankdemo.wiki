@@ -37,10 +37,10 @@
 | [**Executive Scorecard**](#user-content-area-exec) | **9** | 21 | Comparing quarters as well as months, clearer change labels and fairer, labelled charts |
 | [**Self-Service & Channel Shift**](#user-content-area-self) | **11** | 20 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
 | [**Service & Access Operations**](#user-content-area-service) | **12** | 15 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
-| [**Workforce Management**](#user-content-area-workforce) | **16** | 16 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
+| [**Workforce Management**](#user-content-area-workforce) | **17** | 17 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **16** | 47 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **26** | 73 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **104** | **262** | |
+| **Total** | **105** | **263** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -1033,7 +1033,7 @@ A day counts as closed when the channel had no contacts at all that day, whateve
 
 ### Workforce Management
 
-**16 iterations · 16 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/workforce.html)
+**17 iterations · 17 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/workforce.html)
 
 Shows whether we have the right people at the right time: adherence, shrinkage, occupancy and staffing.
 
@@ -1055,10 +1055,34 @@ Shows whether we have the right people at the right time: adherence, shrinkage, 
 | [**v1.14**](#user-content-workforce-v1-14) | Five small "Staff not available" charts were too short to show how far breaks and lunches strayed from the schedule | Taken minus scheduled for lunch, breaks and coaching, above and below a line; unplanned time and absence summed in a sentence | 1 |
 | [**v1.15**](#user-content-workforce-v1-15) | On one scale, lunch and coaching looked flat beside breaks | Lunch and coaching share a zoomed scale, said in a note and on each chart, with a button back to one scale | 1 |
 | [**v1.16**](#user-content-workforce-v1-16) | The zoom button and the "Zoomed" labels looked unrelated | All are the same light-blue pill, and the labels work as the button | 1 |
+| [**v1.17**](#user-content-workforce-v1-17) | Clicking a team filtered the panes above without saying so, and only the name could be clicked | A "Team picked" chip like the day's, and the whole row picks or clears the team | 1 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Its earlier changes came from the shared rounds under [Operational dashboards](#user-content-area-ops), so this dashboard's own changes start at v1.1.
 
 #### Details
+
+<a name="workforce-v1-17"></a>
+
+<details>
+<summary><b>v1.17 &middot; A picked team you can see, and rows you can click</b> &nbsp;(1 change)</summary>
+
+**What I noticed:**
+- Clicking a team in the table filtered every pane above it, but nothing up there said so.
+- Only the team's name was clickable. The highlighted row looked like a target, but clicking elsewhere on it did nothing.
+
+| Change | Why | Type |
+|---|---|---|
+| **A "Team picked: Team Atlas ×" chip in the sticky filter bar,** beside the "Day picked" chip, with "Click × to see all phone teams again". It says "2 teams picked: Team Keystone (Partner), Team Compass" when Ctrl + click adds a second team. Each chip clears only its own filter. The team chip under the title is gone. **The whole row is clickable:** any cell picks the team, clicking the picked row again clears it, and Ctrl + click adds. Rows show a pointer and a light hover, and the subtitle reads "Click a team to filter the whole page". The name stays a button, so the keyboard works as before | You can see that the page shows one team, and the row behaves the way it looks | Clarity |
+
+The shared chip helper (`Site.pickChip`) can now hold several chips, each with its own line. The other four dashboards using it are unchanged. On phones each line stays under its own chip. The Style Guide's "Picking a date on a chart" rule now covers a picked team and clickable rows. The footer version is now v1.17.
+
+**How it was checked:**
+- **Team table:** clicking a cell other than the name, clicking the picked row again, Ctrl + click on a second team, and clearing from the chip.
+- **Two chips at once:** a link with both a day and a team, on desktop and a phone-width screen.
+- **Other dashboards:** Service & Access, Customer Experience, Self-Service and the Driver Explorer still show their chips.
+- No console errors.
+
+</details>
 
 <a name="workforce-v1-16"></a>
 
