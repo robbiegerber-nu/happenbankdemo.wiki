@@ -34,13 +34,13 @@
 |---|:---:|:---:|---|
 | [**Data Quality Dashboard**](#user-content-area-dq) | **10** | 62 | Making results easy to find and understand, then making every warning worth acting on |
 | [**Landing page**](#user-content-area-landing) | **4** | 8 | Putting content first, making every click do what its name says, and keeping the pictures current |
-| [**Executive Scorecard**](#user-content-area-exec) | **7** | 19 | Comparing quarters as well as months, clearer change labels and fairer, labelled charts |
-| [**Self-Service & Channel Shift**](#user-content-area-self) | **9** | 18 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
-| [**Service & Access Operations**](#user-content-area-service) | **9** | 11 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
-| [**Workforce Management**](#user-content-area-workforce) | **11** | 11 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
-| [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **14** | 43 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
+| [**Executive Scorecard**](#user-content-area-exec) | **8** | 20 | Comparing quarters as well as months, clearer change labels and fairer, labelled charts |
+| [**Self-Service & Channel Shift**](#user-content-area-self) | **10** | 19 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
+| [**Service & Access Operations**](#user-content-area-service) | **10** | 12 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
+| [**Workforce Management**](#user-content-area-workforce) | **12** | 12 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
+| [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **15** | 45 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **25** | 72 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **89** | **244** | |
+| **Total** | **94** | **250** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -468,7 +468,7 @@ The other six showed no old labels, so they were left alone.
 
 ### Executive Scorecard
 
-**7 iterations · 19 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/executive.html)
+**8 iterations · 20 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/executive.html)
 
 One page for leaders: 17 KPIs against target.
 
@@ -481,10 +481,20 @@ One page for leaders: 17 KPIs against target.
 | [**v1.5**](#user-content-exec-v1-5) | Starting at zero made trends look like straight lines | Trends are zoomed in, say so, and can start at zero | 1 |
 | [**v1.6**](#user-content-exec-v1-6) | I asked that every axis mark show the year, as briefly as possible | Short numeric dates with the year on the trend axis (12/25, 1/26; quarters stay Q1 '26) | 1 |
 | [**v1.7**](#user-content-exec-v1-7) | I found the breakdown under each trend confusing: dashed lines with no explanation, no axis and no headings | Column headings, a value axis, a named target, and a gap-to-target column | 4 |
+| [**v1.8**](#user-content-exec-v1-8) | The Watch line in the ⓘ popovers read oddly ("just over 30 s to 40 s") | Exact Watch ranges and a new Off target line ([details](#user-content-ops-bands)) | 1 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). It was also part of the rounds under [Operational dashboards](#user-content-area-ops).
 
 #### Details
+
+<a name="exec-v1-8"></a>
+
+<details>
+<summary><b>v1.8 &middot; Exact status ranges in the ⓘ popovers</b> &nbsp;(1 change)</summary>
+
+**What I changed:** the Watch line in each metric's ⓘ popover is an exact range (for example 77.0–79.9%), and a new Off target line follows it (Below 77.0%). Part of the shared [status ranges](#user-content-ops-bands) round.
+
+</details>
 
 <a name="exec-v1-7"></a>
 
@@ -609,7 +619,7 @@ Part of a [change to every dashboard](#user-content-ops-viz).
 
 ### Self-Service & Channel Shift
 
-**9 iterations · 18 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/selfservice.html)
+**10 iterations · 19 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/selfservice.html)
 
 Follows requests from phone calls to phone menus and digital channels.
 
@@ -624,10 +634,20 @@ Follows requests from phone calls to phone menus and digital channels.
 | [**v1.7**](#user-content-self-v1-7) | Starting every axis at zero made many trends look like straight lines | The trend is zoomed in, says so in plain words, and can be switched to start at zero | 2 |
 | [**v1.8**](#user-content-self-v1-8) | I asked that every axis mark show the year, as briefly as possible | Short numeric dates with the year on the trend axis (both monthly charts: 10/25 … 10/26) | 1 |
 | [**v1.9**](#user-content-self-v1-9) | I asked for a picked date to behave the same on every dashboard | A picked month is boxed on the trend, with a blue "Month picked" chip in the sticky bar | 1 |
+| [**v1.10**](#user-content-self-v1-10) | The Watch line in the ⓘ popovers read oddly ("just over 30 s to 40 s") | Exact Watch ranges and a new Off target line ([details](#user-content-ops-bands)) | 1 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). It was also part of the rounds under [Operational dashboards](#user-content-area-ops).
 
 #### Details
+
+<a name="self-v1-10"></a>
+
+<details>
+<summary><b>v1.10 &middot; Exact status ranges in the ⓘ popovers</b> &nbsp;(1 change)</summary>
+
+**What I changed:** the Watch line in each metric's ⓘ popover is an exact range (for example 77.0–79.9%), and a new Off target line follows it (Below 77.0%). Part of the shared [status ranges](#user-content-ops-bands) round.
+
+</details>
 
 <a name="self-v1-9"></a>
 
@@ -785,7 +805,7 @@ The containment trend also starts at zero now, with [every other chart](#user-co
 
 ### Service & Access Operations
 
-**9 iterations · 11 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/service.html)
+**10 iterations · 12 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/service.html)
 
 Shows when and where customers wait, one channel at a time.
 
@@ -800,10 +820,20 @@ Shows when and where customers wait, one channel at a time.
 | [**v1.9**](#user-content-service-v1-9) | "Compared with the month before" didn't say which month | The comparison is named, with its dates | 1 |
 | [**v1.10**](#user-content-service-v1-10) | I asked for a picked date to behave the same on every dashboard | A picked day is boxed, gets a blue chip in the sticky bar, and is named on every pane | 1 |
 | [**v1.11**](#user-content-service-v1-11) | I wanted the page to open on a month, not a week | Opens on the latest complete month | 1 |
+| [**v1.12**](#user-content-service-v1-12) | The Watch line in the ⓘ popovers read oddly ("just over 30 s to 40 s") | Exact Watch ranges and a new Off target line ([details](#user-content-ops-bands)) | 1 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 and 1.2 came from the shared rounds under [Operational dashboards](#user-content-area-ops), so this dashboard's own changes start at v1.3.
 
 #### Details
+
+<a name="service-v1-12"></a>
+
+<details>
+<summary><b>v1.12 &middot; Exact status ranges in the ⓘ popovers</b> &nbsp;(1 change)</summary>
+
+**What I changed:** the Watch line in each metric's ⓘ popover is an exact range (for example 77.0–79.9%), and a new Off target line follows it (Below 77.0%). Part of the shared [status ranges](#user-content-ops-bands) round.
+
+</details>
 
 <a name="service-v1-11"></a>
 
@@ -951,7 +981,7 @@ A day counts as closed when the channel had no contacts at all that day, whateve
 
 ### Workforce Management
 
-**11 iterations · 11 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/workforce.html)
+**12 iterations · 12 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/workforce.html)
 
 Shows whether we have the right people at the right time: adherence, shrinkage, occupancy and staffing.
 
@@ -968,10 +998,20 @@ Shows whether we have the right people at the right time: adherence, shrinkage, 
 | [**v1.9**](#user-content-workforce-v1-9) | The shrinkage chart had no axis, and I couldn't tell how different the reasons were or what the tick meant | An axis, a key for the tick, each change in points, and unplanned and planned grouped with subtotals | 1 |
 | [**v1.10**](#user-content-workforce-v1-10) | The shrinkage chart's two number columns had no headers | Two-line headers: "Share / Nov 8–14" and "Change vs / Nov 1–7" | 1 |
 | [**v1.11**](#user-content-workforce-v1-11) | I wanted every dashboard with a time frame to open on a month | Opens on the latest complete month | 1 |
+| [**v1.12**](#user-content-workforce-v1-12) | The Watch line in the ⓘ popovers read oddly ("just over 30 s to 40 s") | Exact Watch ranges and a new Off target line ([details](#user-content-ops-bands)) | 1 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Its earlier changes came from the shared rounds under [Operational dashboards](#user-content-area-ops), so this dashboard's own changes start at v1.1.
 
 #### Details
+
+<a name="workforce-v1-12"></a>
+
+<details>
+<summary><b>v1.12 &middot; Exact status ranges in the ⓘ popovers</b> &nbsp;(1 change)</summary>
+
+**What I changed:** the Watch line in each metric's ⓘ popover is an exact range (for example 77.0–79.9%), and a new Off target line follows it (Below 77.0%). Part of the shared [status ranges](#user-content-ops-bands) round.
+
+</details>
 
 <a name="workforce-v1-11"></a>
 
@@ -1160,7 +1200,7 @@ The bars start at the target line, which is the zero of the gap, so the zoomed-a
 
 ### Operational dashboards
 
-**14 iterations · 43 changes** · [See all ten](https://robbiegerber-nu.github.io/happenbankdemo/)
+**15 iterations · 45 changes** · [See all ten](https://robbiegerber-nu.github.io/happenbankdemo/)
 
 Ten dashboards. The [Executive Scorecard](#user-content-area-exec), [Self-Service & Channel Shift](#user-content-area-self), [Service & Access Operations](#user-content-area-service) and [Workforce Management](#user-content-area-workforce) have since had their own updates; the rest have had only the rounds below, all shared except the last. They share one design, so each round below improved several of them at once.
 
@@ -1178,6 +1218,7 @@ Ten dashboards. The [Executive Scorecard](#user-content-area-exec), [Self-Servic
 | [**Dates on axes**](#user-content-ops-dates) | Trends that crossed into a new year hid the year on most marks | Every date axis shows the year in the shortest form (11/15/26, 1/26), on ten dashboards and the AI chat's charts, and a Style Guide rule | 2 |
 | [**Complete periods**](#user-content-ops-periods) | A period could end part-way through a week or month | Complete weeks and months only, on four dashboards, and a Style Guide rule | 3 |
 | [**Named comparisons**](#user-content-service-v1-9) | "Compared with the month before" didn't say which month | The subtitle names the earlier period and its dates, on three dashboards | 1 |
+| [**Status ranges**](#user-content-ops-bands) | The Watch line in the ⓘ popovers read oddly and started in lower case | Exact Watch ranges and an Off target line, on every dashboard | 2 |
 | **Persona line** | The [AI chat](#user-content-area-chat) now gives each persona's digital comfort, price sensitivity and typical ages, but readers couldn't check them on Customer & Persona Insights | Added all three to the line shown when you filter to one persona, and said that it's a definition, not a measured result | 1 |
 | [**Picked dates**](#user-content-ops-picked) | Workforce marked a picked day clearly, but other dashboards that let you pick a date didn't | One shared pattern on five dashboards: a box on the chart, a blue sticky chip and a "Click × to…" line, and a Style Guide rule | 1 |
 
@@ -1240,6 +1281,24 @@ Ten dashboards. The [Executive Scorecard](#user-content-area-exec), [Self-Servic
 The Executive Scorecard, Customer Experience, Self-Service and Driver Explorer already offered complete months only. Product Launch Impact counts weeks from launch day, so it is unchanged. The date-range menu mocked up earlier is kept for a later decision.
 
 **How it was checked:** the period logic on its own (latest week, 52 weeks, 1 and 3 months, the earliest choices, and moving between them); both dashboards switching week to month and back; links naming a month, a day or the latest period; carrying a week from Service & Access to Workforce; Stability and Coaching menus; no console errors. Two landing page pictures were updated.
+
+</details>
+
+<a name="ops-bands"></a>
+
+<details>
+<summary><b>Status ranges &middot; exact Watch and Off target lines</b> &nbsp;(2 changes)</summary>
+
+**What I noticed:** in the ⓘ popover, the Watch line read "just over 30 s to 40 s" or "77.0% to just under 80.0%". "Just over" didn't say where the line was, and it was the only line starting in lower case.
+
+| Change | Why | Type |
+|---|---|---|
+| **Watch is an exact range:** 77.0–79.9%, 31–40 s, 5.1–6.0%, +25 to +29, 72.0–74.9% or 85.1–88.0% | Status is judged on the value as shown, so 79.9% is Watch and 80.0% is On target. The edges are now the numbers a reader will see, and every line starts with a number | Clarity |
+| **A new Off target line:** "Below 77.0%", "Over 40 s", "Below 72.0% or over 88.0%" | The popover now covers all three statuses the tiles use, so nobody has to work out what lies beyond Watch | Clarity |
+
+The forecast error's Target line, "within ±10% a day", also started in lower case; popover lines now always start with a capital or a number (the subtitles keep "target within ±10% a day" mid-sentence). One shared function writes these lines for every metric with a target, on every dashboard: all twelve KPIs, plus the forecast error range on Service & Access and Workforce (Watch −15.0% to −10.1% or +10.1% to +15.0%).
+
+**How it was checked:** every KPI's lines worked out from its target and watch values; the popovers opened on the dashboards; no console errors. The shared script's version was raised so browsers load it.
 
 </details>
 
