@@ -374,6 +374,15 @@ The disclaimer banner sits directly under the header on every page, followed by 
 - Hovering the KPI label itself still shows the short one-line definition; the ⓘ icon is for the full detail.
 - The popover is reachable by keyboard and closes with Esc.
 
+### Page help
+
+**Decision:** an explanation of how to read a page ("How to read this page", "How the limits and signals work") is a **light-blue pill that opens a section in the page when clicked**. It is never a hover.
+
+- **Looks clickable:** brand-blue border and text on a pale blue fill, with a down arrow that turns up when the section is open. Blue text alone didn't read as something to click.
+- **Click, not hover:** the text is several bullets long, a hover box would cover the tiles and close when the mouse moves, and phones and keyboards can't hover. The ⓘ popovers and "View as table" open on click too.
+- **One style everywhere:** shared code (`details.how` in `site.css`) on Agent & Team Coaching, Process Stability Monitor and the Performance Driver Explorer. The same light-blue pill is used for Workforce's zoom controls.
+- Opens with Enter or Space, and is 44px tall on phones.
+
 ### Phone support
 
 **Decision:** phone support depends on the dashboard's job. Every page is readable at phone width (no horizontal page scroll, 16px side margins), but only some are fully interactive there.

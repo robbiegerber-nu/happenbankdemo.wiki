@@ -2,7 +2,7 @@
 
 [Home](Home) › 3 — Dashboards › **3b — Iteration Log**
 
-**On this page:** [1. How I iterate](#user-content-how-i-iterate) · [2. What I've iterated on](#user-content-at-a-glance) · [3. Lessons that became rules](#user-content-rules) · [4. The iterations, area by area](#user-content-areas): [Data Quality Dashboard](#user-content-area-dq) · [Landing page](#user-content-area-landing) · [Executive Scorecard](#user-content-area-exec) · [Self-Service & Channel Shift](#user-content-area-self) · [Service & Access Operations](#user-content-area-service) · [Workforce Management](#user-content-area-workforce) · [Operational dashboards](#user-content-area-ops) · [AI chat](#user-content-area-chat)
+**On this page:** [1. How I iterate](#user-content-how-i-iterate) · [2. What I've iterated on](#user-content-at-a-glance) · [3. Lessons that became rules](#user-content-rules) · [4. The iterations, area by area](#user-content-areas): [Data Quality Dashboard](#user-content-area-dq) · [Landing page](#user-content-area-landing) · [Executive Scorecard](#user-content-area-exec) · [Self-Service & Channel Shift](#user-content-area-self) · [Service & Access Operations](#user-content-area-service) · [Workforce Management](#user-content-area-workforce) · [Agent & Team Coaching](#user-content-area-coaching) · [Operational dashboards](#user-content-area-ops) · [AI chat](#user-content-area-chat)
 
 <a name="how-i-iterate"></a>
 
@@ -38,9 +38,10 @@
 | [**Self-Service & Channel Shift**](#user-content-area-self) | **11** | 20 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
 | [**Service & Access Operations**](#user-content-area-service) | **12** | 15 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
 | [**Workforce Management**](#user-content-area-workforce) | **17** | 17 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
-| [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **16** | 47 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
+| [**Agent & Team Coaching**](#user-content-area-coaching) | **1** | 1 | Making the guide to reading the page look like something to click |
+| [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **17** | 48 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **26** | 73 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **105** | **263** | |
+| **Total** | **107** | **265** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -60,6 +61,7 @@ Some fixes solve one problem. The best ones also make it harder for the problem 
 | **Cut-off axes made small changes look large** on line charts | I noticed on the containment chart | First, every axis started at zero, but many trends became straight lines. Now trends are zoomed in, say so in plain words and can be switched to start at zero; bars always start at zero ([details](#user-content-ops-zoom)) |
 | **The landing page pictures still showed "better" and "worse"** after the labels changed on the dashboards | I noticed on the landing page | Any change that affects a landing page picture also regenerates it; a script keeps the framing the same ([details](#user-content-landing-v2-1)) |
 | **A picked date scrolled out of view,** and each dashboard marked it differently | I lost track of the picked day on Workforce, then asked for it everywhere | A picked day or month gets the same box, sticky blue chip and "Click × to…" line on five dashboards, from shared code and a Style Guide rule ([details](#user-content-ops-picked)) |
+| **"How to read this page" didn't look clickable:** blue text with no arrow, and two other pages had the same in black | I couldn't tell it was a link on Agent & Team Coaching | Page help is a light-blue pill with an arrow that opens on click, never a hover, from shared code and a Style Guide rule ([details](#user-content-ops-help)) |
 | **A period could end part-way through a week or month,** so a half-month was compared with a full one | I asked for complete weeks and months only | Only complete Sunday-to-Saturday weeks and calendar months can be chosen ([details](#user-content-ops-periods)) |
 | **Scheduled staff were counted in the wrong 15 minutes** while all 100 checks passed | Building the Workforce dashboard | Check CON-018 compares the summary with agent schedules ([v3.4](#user-content-v3-4)) |
 | **Five warnings appeared on every run** about history already reviewed | I asked why they were there every day | Every check follows one standard for what counts as a failure or a warning ([v3.2](#user-content-v3-2)) |
@@ -1338,13 +1340,48 @@ The bars start at the target line, which is the zero of the gap, so the zoomed-a
 
 ---
 
+<a name="area-coaching"></a>
+
+### Agent & Team Coaching
+
+**1 iteration · 1 change** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/coaching.html)
+
+Shows who could use coaching, on what, and whether it's a real gap: each agent's measures against what the same contacts took the group, by name and never ranked.
+
+| Version | What prompted it | What I changed | Changes |
+|---|---|---|:---:|
+| [**v1.7**](#user-content-coaching-v1-7) | "How to read this page" didn't look like something to click | A light-blue pill with an arrow, the same on two other dashboards ([details](#user-content-ops-help)) | 1 |
+
+The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 to 1.6 came from the shared rounds under [Operational dashboards](#user-content-area-ops) (Zoomed trends, Dates on axes, Complete periods, Named comparisons, Status ranges and Low volume), so this dashboard's own changes start at v1.7.
+
+#### Details
+
+<a name="coaching-v1-7"></a>
+
+<details>
+<summary><b>v1.7 &middot; A guide to the page that looks clickable</b> &nbsp;(1 change)</summary>
+
+**What I noticed:** "How to read this page", under the title, was blue text with nothing showing it would open. Without an underline or an arrow it didn't read as something to click, so the six notes explaining how agents are compared were easy to miss.
+
+**What I weighed:** a hover instead of a click. The notes are six bullets long, so a hover box would cover the tiles and close as soon as the mouse moved. Phones and keyboards can't hover, and the ⓘ popovers on every dashboard already open on click. Three click styles were mocked up: an arrow with an underline, a light-blue pill, and a white button with an ⓘ. I chose the pill.
+
+| Change | Why | Type |
+|---|---|---|
+| **"How to read this page" is a light-blue pill:** brand-blue border and text on a pale blue fill, a little darker on hover, with a down arrow that turns up when the notes are open. The notes open below it, as before | It looks like something to click, matches the light-blue controls on Workforce, and still works with the keyboard and on phones | Clarity |
+
+Part of the shared [page help](#user-content-ops-help) round, which gave Process Stability and the Driver Explorer the same pill. The footer version is now v1.7.
+
+</details>
+
+---
+
 <a name="area-ops"></a>
 
 ### Operational dashboards
 
-**16 iterations · 47 changes** · [See all ten](https://robbiegerber-nu.github.io/happenbankdemo/)
+**17 iterations · 48 changes** · [See all ten](https://robbiegerber-nu.github.io/happenbankdemo/)
 
-Ten dashboards. The [Executive Scorecard](#user-content-area-exec), [Self-Service & Channel Shift](#user-content-area-self), [Service & Access Operations](#user-content-area-service) and [Workforce Management](#user-content-area-workforce) have since had their own updates; the rest have had only the rounds below, all shared except the last. They share one design, so each round below improved several of them at once.
+Ten dashboards. The [Executive Scorecard](#user-content-area-exec), [Self-Service & Channel Shift](#user-content-area-self), [Service & Access Operations](#user-content-area-service), [Workforce Management](#user-content-area-workforce) and [Agent & Team Coaching](#user-content-area-coaching) have since had their own updates; the rest have had only the rounds below, all shared except the last. They share one design, so each round below improved several of them at once.
 
 | Round | What prompted it | What I changed | Changes |
 |---|---|---|:---:|
@@ -1364,6 +1401,7 @@ Ten dashboards. The [Executive Scorecard](#user-content-area-exec), [Self-Servic
 | [**Low volume**](#user-content-ops-lowvol) | "Too few" next to a value wasn't intuitive | "Low volume" with a hover note giving the count, on every dashboard, and a Style Guide rule | 2 |
 | **Persona line** | The [AI chat](#user-content-area-chat) now gives each persona's digital comfort, price sensitivity and typical ages, but readers couldn't check them on Customer & Persona Insights | Added all three to the line shown when you filter to one persona, and said that it's a definition, not a measured result | 1 |
 | [**Picked dates**](#user-content-ops-picked) | Workforce marked a picked day clearly, but other dashboards that let you pick a date didn't | One shared pattern on five dashboards: a box on the chart, a blue sticky chip and a "Click × to…" line, and a Style Guide rule | 1 |
+| [**Page help**](#user-content-ops-help) | "How to read this page" on Agent & Team Coaching didn't look clickable | A light-blue pill with an arrow on three dashboards, and a Style Guide rule | 1 |
 
 **The pattern:** because the dashboards share one design, fixing a problem once could improve several of them.
 
@@ -1388,6 +1426,23 @@ Ten dashboards. The [Executive Scorecard](#user-content-area-exec), [Self-Servic
 | **[Product Launch Impact](https://robbiegerber-nu.github.io/happenbankdemo/launch.html)** | What happens after a launch, and for how long? | 16 launches, weekly from 8 weeks before to week 12; volume against expected with seasons removed, handle time, resolution, satisfaction, repeats and service level; mix effects and overlapping launches shown; planned impact against what happened |
 | **[Customer & Persona Insights](https://robbiegerber-nu.github.io/happenbankdemo/personas.html)** | Who contacts us most, how, and who has the worst experience? | Eight measures by persona, segment, age band and digital enrollment, each group against the rest; gaps split into what they ask about and how it turned out; 13-month trends, channel mix, reasons and how often customers contact |
 | **[Self-Service & Channel Shift](https://robbiegerber-nu.github.io/happenbankdemo/selfservice.html)** | Are phone menus and digital channels absorbing demand? | Containment, requests that need no agent, channel share split into real moves and mix, menu tasks against calls for the same need, contacts before and after a menu session, phone reasons the menu doesn't cover |
+
+</details>
+
+<a name="ops-help"></a>
+
+<details>
+<summary><b>Page help &middot; a pill that looks clickable</b> &nbsp;(1 change)</summary>
+
+**What I noticed:** on Agent & Team Coaching, "How to read this page" was blue text with no arrow, so it didn't look like something to click. Two other dashboards open a section of notes the same way: Process Stability's "How the limits and signals work" and the Driver Explorer's "How the drivers are calculated". Both were plain black text at the bottom of the page, also with no arrow. The page styles had removed the browser's own arrow on all three.
+
+| Change | Why | Type |
+|---|---|---|
+| **One light-blue pill for page help:** brand-blue border and text on a pale blue fill, darker on hover, with a down arrow that turns up when open. It still opens on click, with Enter or Space, and is 44px tall on phones | Readers can see the notes are there and that clicking opens them. A hover was ruled out: the notes are long, phones and keyboards can't hover, and the ⓘ popovers open on click too | Clarity |
+
+The style is shared code (`details.how` in `site.css`), replacing a separate rule on each page; the Workforce zoom controls use the same pill. The Style Guide has a new "Page help" section. Footers: Coaching v1.7, Process Stability v1.6, Driver Explorer v1.8. No landing page picture shows these sections, so none changed.
+
+**How it was checked:** opened and closed by mouse and keyboard on Coaching; Stability and Driver Explorer opened; light and dark themes; 44px tall at phone width; no console errors.
 
 </details>
 
