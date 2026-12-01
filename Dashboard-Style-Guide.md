@@ -525,8 +525,8 @@ Below the minimum, a value:
 **Decision:** pages that show individual agents compare them fairly and never rank them.
 
 - Agents are compared **only within their own group** (phone, chat or email). Handle time, resolution, transfers and satisfaction are compared with what the **same queues and contact reasons** took the group that month. Adherence and quality use the whole group's average.
-- A gap is marked only at **3 standard errors** or more and at the minimum sample or above. Otherwise it reads "similar" or "low volume".
-- A gap is **consistent** when it was also there in the 3 months before, and those months fall after the agent's first 90 days. Only consistent gaps are listed by default.
+- A gap is the difference between a person's result and the group's on the same kind of work. On the page it is called a **clear gap** only at **3 standard errors** or more (too big to be everyday ups and downs) and at the minimum sample or above. Otherwise it reads "similar" or "low volume". Pages say "clear gap", never "beyond chance" or "standard errors".
+- A clear gap is **consistent** when it was also there in the 3 months before, and those months fall after the agent's first 90 days. Only consistent gaps are listed by default.
 - Agents in their first 90 days read "ramping up" and are not listed. Agents who have left are not listed.
 - People and teams are listed **by name**. A short handle time is never marked as good, and occupancy isn't shown because agents don't control it.
 - Agent-level quality covers 3 months, because about four evaluations a month are recorded per agent.

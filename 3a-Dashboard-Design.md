@@ -93,7 +93,7 @@ Some things the building process itself found:
 | Question | What the data showed |
 |---|---|
 | When are we short of staff? | Phone staffing was above requirement overall, yet short around lunch, when breaks bunch together |
-| Who could use coaching? | In October 2026, 29 of 91 phone agents had a gap that was beyond chance and had lasted |
+| Who could use coaching? | In October 2026, 29 of 91 phone agents had a clear gap to the group that had lasted 3 months or more |
 | Why did satisfaction fall in February 2026? | The data points to the mobile app re-platform: −8.8 points for its contact reasons, −1.3 for others |
 | Who has the worst experience? | Credit Builder customers: 76.3% satisfied in Q3 2026, and only a small part of the gap is what they ask about |
 | Is self-service absorbing demand? | Not shown. Over a year menu containment rose 4.3 points, chat grew 16%, phone fell 7% and all requests grew 4.6%. These trends happened together; the simulated data can't show that one caused another |

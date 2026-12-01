@@ -38,10 +38,10 @@
 | [**Self-Service & Channel Shift**](#user-content-area-self) | **11** | 20 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
 | [**Service & Access Operations**](#user-content-area-service) | **12** | 15 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
 | [**Workforce Management**](#user-content-area-workforce) | **17** | 17 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
-| [**Agent & Team Coaching**](#user-content-area-coaching) | **1** | 1 | Making the guide to reading the page look like something to click |
+| [**Agent & Team Coaching**](#user-content-area-coaching) | **2** | 2 | Making the guide to reading the page easy to find and easy to understand |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **17** | 48 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **26** | 73 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **107** | **265** | |
+| **Total** | **108** | **266** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -1344,17 +1344,37 @@ The bars start at the target line, which is the zero of the gap, so the zoomed-a
 
 ### Agent & Team Coaching
 
-**1 iteration · 1 change** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/coaching.html)
+**2 iterations · 2 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/coaching.html)
 
 Shows who could use coaching, on what, and whether it's a real gap: each agent's measures against what the same contacts took the group, by name and never ranked.
 
 | Version | What prompted it | What I changed | Changes |
 |---|---|---|:---:|
 | [**v1.7**](#user-content-coaching-v1-7) | "How to read this page" didn't look like something to click | A light-blue pill with an arrow, the same on two other dashboards ([details](#user-content-ops-help)) | 1 |
+| [**v1.8**](#user-content-coaching-v1-8) | I didn't understand what a "gap" was, and "3 standard errors" was too technical | A gap is defined in plain words, and "clear gap" replaces "beyond chance" across the page | 1 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 to 1.6 came from the shared rounds under [Operational dashboards](#user-content-area-ops) (Zoomed trends, Dates on axes, Complete periods, Named comparisons, Status ranges and Low volume), so this dashboard's own changes start at v1.7.
 
 #### Details
+
+<a name="coaching-v1-8"></a>
+
+<details>
+<summary><b>v1.8 &middot; What a gap is, in plain words</b> &nbsp;(1 change)</summary>
+
+**What I noticed:** "A gap is marked only when it is well beyond chance (3 standard errors)" never said what a gap was, and "standard errors" is statistics, not business language. I first read it as standard deviations. The page does use standard errors: they measure how far an agent's average could move by luck, and they shrink as the agent handles more contacts. A standard deviation measures how much single contacts vary. The rule was right, but the reader needed it in plain words.
+
+**What I weighed:** adding the odds ("less than a 1-in-300 chance it's luck"). It's concrete, but with about 100 agents and six measures, a gap or two would still be marked by luck, which is why only consistent gaps are listed. I left the number out.
+
+| Change | Why | Type |
+|---|---|---|
+| **A gap is defined, and "clear gap" is the one plain term for a marked gap.** How to read this page: "A gap is the difference between an agent's result and the group's on the same kind of work. Small gaps come and go by luck, especially with few contacts, so a gap is called clear only when it's too big to be everyday ups and downs and there are enough contacts, surveys, days or evaluations to judge." The same words run through the page: a consistent gap is "the same clear gap" seen in the 3 months before; the strengths subtitle reads "Clearly more favorable than the group"; the handle time and resolution chart says "diamonds have a clear gap"; the chart key reads "Clear gap to look at" and "Clearly more favorable"; and with new gaps included the list says "agents have a clear gap" or "No clear gaps for these filters" | A business reader knows what a gap is and when one counts, without statistics, and the page uses the same words everywhere | Clarity |
+
+The Style Guide's "Comparing people" rule now defines a gap and a clear gap, keeps 3 standard errors as the rule for analysts, and says pages never show "beyond chance" or "standard errors". Customer Experience and the AI chat still say "3 standard errors"; they were left for now. The landing page picture was updated for the new key. The footer version is now v1.8.
+
+**How it was checked:** the page text read in the browser, with no "chance" or "standard error" left; the subtitle with "Include new this period" on and off; the chart key; no console errors.
+
+</details>
 
 <a name="coaching-v1-7"></a>
 
