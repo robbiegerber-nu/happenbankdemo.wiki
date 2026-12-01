@@ -39,10 +39,10 @@
 | [**Service & Access Operations**](#user-content-area-service) | **13** | 16 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
 | [**Workforce Management**](#user-content-area-workforce) | **17** | 17 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
 | [**Agent & Team Coaching**](#user-content-area-coaching) | **12** | 12 | Making the guide to the page easy to find and understand, showing that agents can be clicked, and plainer column names |
-| [**Performance Driver Explorer**](#user-content-area-drivers) | **1** | 1 | Making the drill-down trail appear only when there's somewhere to go back to |
+| [**Performance Driver Explorer**](#user-content-area-drivers) | **2** | 2 | Making the drill-down trail appear only when there's somewhere to go back to, and naming the metric on the waterfall chart |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **26** | 73 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **123** | **281** | |
+| **Total** | **124** | **282** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -1602,17 +1602,35 @@ Part of the shared [page help](#user-content-ops-help) round, which gave Process
 
 ### Performance Driver Explorer
 
-**1 iteration · 1 change** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/drivers.html)
+**2 iterations · 2 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/drivers.html)
 
 Shows what changed in a KPI and what drove it: each change split exactly into a mix part and a rate part, with drill-down, cross-filtering and a 13-month trend.
 
 | Version | What prompted it | What I changed | Changes |
 |---|---|---|:---:|
 | [**v1.10**](#user-content-drivers-v1-10) | "All contacts › By queue" under the title looked like something to click, but did nothing before a drill-down | The trail shows only after a drill-down, says "Drilled down to:", and has one "Back" button | 1 |
+| [**v1.11**](#user-content-drivers-v1-11) | I couldn't tell the waterfall chart was a walk of service level: it said "the result" and "a net change" without naming the metric | The title, subtitle, axis and key name the metric, and the subtitle says it's how the result got from one month to the next | 1 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 to 1.9 came from the shared rounds under [Operational dashboards](#user-content-area-ops), among them Month clicks, Temporary month clicks, Picked dates, Page help and Picked from a list, so this dashboard's own changes start at v1.10.
 
 #### Details
+
+<a name="drivers-v1-11"></a>
+
+<details>
+<summary><b>v1.11 &middot; A walk that says what it's walking</b> &nbsp;(1 change)</summary>
+
+**What I noticed:** the waterfall chart was titled "Account Servicing contributed +0.30 pts to a net change of +0.42 pts in Oct 2026". Nothing on it said which measure had changed: the key said "Raised the result" and "Result for the month", the axis said "Change since Sep 2026", and the metric appeared only as "SL, chat" in the subtitle. I had to ask whether it was a walk of service level.
+
+| Change | Why | Type |
+|---|---|---|
+| **The chart names its metric everywhere.** Title: "Chat service level, Sep 2026 to Oct 2026: Account Servicing contributed +0.30 pts of the +0.42 pts change" (with "for Chat – General Servicing" after a drill-down). Subtitle: "How chat service level got from 87.1% in Sep 2026 to 87.5% in Oct 2026: each reason group's part of the change, largest first". Axis: "Change in chat service level since Sep 2026". Key: "Raised chat service level (+)", "Lowered chat service level (−)", "Chat service level for the month". The chart's spoken name starts with the metric too | The chart reads as a walk from one month's result to the next, and says which result, whatever metric is picked | Clarity |
+
+The footer version is now v1.11. The landing page picture shows this chart's title, so it was regenerated.
+
+**How it was checked:** in a headless browser on phone, chat, email & secure message service level and net promoter score, by queue and by reason group, with and without a drill-down; narrow width (axis shortens to "Change"); no console errors.
+
+</details>
 
 <a name="drivers-v1-10"></a>
 
