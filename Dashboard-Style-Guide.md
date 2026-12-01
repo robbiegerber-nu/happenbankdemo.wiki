@@ -334,7 +334,7 @@ The disclaimer banner sits directly under the header on every page, followed by 
 | **Operations** | Service & Access · Workforce Management · Agent & Team Coaching |
 | **Analysis** | Performance Driver Explorer · Process Stability Monitor |
 | **Customers** | Customer Experience · Customer & Persona Insights · Product Launch Impact · Self-Service & Channel Shift |
-| **Data** | Data Quality Dashboard |
+| **Data** | Forecasting & Staffing · Data Quality Dashboard |
 
 - The current dashboard is marked in the nav with brand blue and an underline, not color alone.
 - On phones the nav collapses into a menu button.
@@ -491,6 +491,16 @@ Approved chart types:
 - **A table row that filters is clickable anywhere on the row,** not just on its name, with a pointer and a light blue hover, and clicking the picked row again clears it. The name stays a button for the keyboard. The subtitle says what to click: "Click a queue to filter the whole page".
 - **Not a pick:** a list that chooses what the whole page is about, such as the launch on Product Launch Impact, is named by its menu in the sticky bar and needs no chip. Day-of-week and time-of-day picked on a heatmap stay as chips under the title.
 - **One implementation:** pages use `Site.pickChip`, `Site.pickLabel`, `Site.rowButton` and the `.selbox`, `.chip.pick` and `.pickrows` styles in the shared files, so the pattern can't drift between dashboards.
+
+### What-if sliders
+
+**Decision:** every slider that changes an input looks and works the same way, so none starts at the left while another starts in the middle. Used on Forecasting & Staffing.
+
+- **It starts in the middle, at the starting value,** marked by a short line, with an even range either side: "Fewer · Start · More" (or Shorter / Longer, Lower / Higher) under the track.
+- **− on the left and + on the right** move it one notch; dragging still works. A button at the end of the range is dimmed.
+- **The handle is brand blue,** with a white ring, so it stands out on the gray track.
+- **The track fills from the middle:** purple to the right (more than the start), blue to the left (less), the same colors as the what-if bars. Not red or green, which mean on or off target.
+- **The value says how far it is from the start,** in the same color: "+10%", "−10%", "No change", or for a level "75% (−5 pts)" and "80% (start)". Screen readers hear the same text.
 
 ### Export and sharing
 
