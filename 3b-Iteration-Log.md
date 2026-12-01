@@ -40,10 +40,10 @@
 | [**Workforce Management**](#user-content-area-workforce) | **17** | 17 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
 | [**Agent & Team Coaching**](#user-content-area-coaching) | **12** | 12 | Making the guide to the page easy to find and understand, showing that agents can be clicked, and plainer column names |
 | [**Performance Driver Explorer**](#user-content-area-drivers) | **5** | 5 | Making the drill-down trail appear only when there's somewhere to go back to, making the waterfall chart read as a walk of a named metric, and showing the change on the small panels in time order |
-| [**Forecasting & Staffing**](#user-content-area-forecast) | **3** | 12 | A first version that walks through the forecast, handle time, Erlang C and shrinkage, with every input linked to the answer |
+| [**Forecasting & Staffing**](#user-content-area-forecast) | **4** | 15 | A first version that walks through the forecast, handle time, Erlang C and shrinkage, with every input linked to the answer |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **26** | 73 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **130** | **297** | |
+| **Total** | **131** | **300** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -1714,7 +1714,7 @@ The Style Guide's drill-down rule now describes the trail. The footer version is
 
 ### Forecasting & Staffing
 
-**3 iterations · 12 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/forecast.html)
+**4 iterations · 15 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/forecast.html)
 
 Walks through how a staffing number is built, one step at a time: the call forecast, handle time, Erlang C and shrinkage. Every input can be changed, and a bar at the top shows each step's result and how far it moved.
 
@@ -1723,8 +1723,28 @@ Walks through how a staffing number is built, one step at a time: the call forec
 | [**v1.0**](#user-content-forecast-v1-0) | I wanted one page under Data that shows every forecasting input, why it matters and how the inputs are linked, simply enough for anyone to follow | A new six-step dashboard on real phone history, with a live chain from calls to agents to schedule | 8 |
 | [**v1.1**](#user-content-forecast-v1-1) | After "View as table" and then "View as chart", the daily chart came back narrower than its card | The chart is shown again before it measures its width | 1 |
 | [**v1.2**](#user-content-forecast-v1-2) | I liked the walk-through in the top bar, but it wasn't clear it was the result of the inputs below | The bar is labelled "Live result", each box carries its step number and flashes when it changes, and each step says its inputs update the bar | 3 |
+| [**v1.3**](#user-content-forecast-v1-3) | I asked why a black box sat on the daily chart by default: nothing said what it was | The box is named ("Staffing Mon, Oct 5 (busiest day)" or "(your pick)"), stops at the chart's edge and has a key; overlapping date marks on a phone are fixed | 3 |
 
 #### Details
+
+<a name="forecast-v1-3"></a>
+
+<details>
+<summary><b>v1.3 &middot; The picked day says what it is</b> &nbsp;(3 changes)</summary>
+
+**What I noticed:** a black box sat over one day of the daily chart as soon as the page opened, with nothing saying why. It marks the day the steps below staff (the busiest forecast day, until another is clicked), but only the subtitle's "Click a day to staff it" hinted at that. It also reached down to the date marks, next to "10/4/26", so it seemed to belong to that Sunday.
+
+| Change | Why | Type |
+|---|---|---|
+| **A label over the box:** "Staffing Mon, Oct 5 (busiest day)", or "(your pick)" after a click, kept inside the chart at either edge | The box explains itself, and says whether the page or the reader chose the day | Clarity |
+| **The box stops at the bottom of the plot,** clear of the date marks, and **the key has a box: "The day the steps below staff. Click another day to change it."** | It no longer looks attached to a date mark, and the key says what to do with it | Clarity |
+| **On a phone, the 1st of the month has no date mark when the first Sunday is too close,** so "10/1/26" and "10/4/26" no longer overlap | Found while checking the label at phone width | Fixes & polish |
+
+The footer version is now v1.3. The landing page picture shows step 3, so it didn't change.
+
+**How it was checked:** in the browser at desktop and phone width: the label for the busiest day and after clicking Oct 29, the label kept inside the chart, the date marks at both widths; no sideways scrolling and no console errors.
+
+</details>
 
 <a name="forecast-v1-2"></a>
 
