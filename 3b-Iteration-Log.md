@@ -38,10 +38,10 @@
 | [**Self-Service & Channel Shift**](#user-content-area-self) | **12** | 21 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
 | [**Service & Access Operations**](#user-content-area-service) | **13** | 16 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
 | [**Workforce Management**](#user-content-area-workforce) | **17** | 17 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
-| [**Agent & Team Coaching**](#user-content-area-coaching) | **10** | 10 | Making the guide to the page easy to find and understand, showing that agents can be clicked, and plainer column names |
+| [**Agent & Team Coaching**](#user-content-area-coaching) | **11** | 11 | Making the guide to the page easy to find and understand, showing that agents can be clicked, and plainer column names |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **26** | 73 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **120** | **278** | |
+| **Total** | **121** | **279** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -1364,7 +1364,7 @@ The bars start at the target line, which is the zero of the gap, so the zoomed-a
 
 ### Agent & Team Coaching
 
-**10 iterations · 10 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/coaching.html)
+**11 iterations · 11 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/coaching.html)
 
 Shows who could use coaching, on what, and whether it's a real gap: each agent's measures against what the same contacts took the group, by name and never ranked.
 
@@ -1380,10 +1380,30 @@ Shows who could use coaching, on what, and whether it's a real gap: each agent's
 | [**v1.14**](#user-content-coaching-v1-14) | I couldn't tell what the 0 line on the comparison charts was | The 0 line is labelled on the chart, direction labels sit under the axis, and the titles say "each agent against the group" | 1 |
 | [**v1.15**](#user-content-coaching-v1-15) | "Group, same contacts" still didn't say what the benchmark was | "Group average for their mix" everywhere the page names it | 1 |
 | [**v1.16**](#user-content-coaching-v1-16) | The small black ◆ and ▲ in the tables were hard to tell apart, and "above" or "below" didn't say whether that was good | Coloured pills that say "Gap" or "Strength" first, in the charts' colours | 1 |
+| [**v1.17**](#user-content-coaching-v1-17) | I wanted to sort the "All agents" table or filter it to gaps and strengths | A "Show … on …" filter that keeps the list by name, instead of a sort that would rank agents | 1 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 to 1.6 came from the shared rounds under [Operational dashboards](#user-content-area-ops) (Zoomed trends, Dates on axes, Complete periods, Named comparisons, Status ranges and Low volume), so this dashboard's own changes start at v1.7.
 
 #### Details
+
+<a name="coaching-v1-17"></a>
+
+<details>
+<summary><b>v1.17 &middot; Find gaps and strengths without ranking anyone</b> &nbsp;(1 change)</summary>
+
+**What I noticed:** the "All agents" table lists everyone by name, so finding the agents with a gap on one measure meant scrolling through all of them.
+
+**What I weighed:** a "Sort by", as most other dashboards have. When "Sort by" was added across six dashboards, Coaching was left out so nobody is ranked, and sorting agents by handle time or quality would put a best and a worst at either end. A filter answers the same questions ("who has a gap on handle time?", "who could others learn from?") and keeps the list by name.
+
+| Change | Why | Type |
+|---|---|---|
+| **"Show [All agents ▾] on [any measure ▾]"** beside Find. Show: All agents, With a clear gap, With a strength, or Ramping up. "On" appears for gaps and strengths: any measure, or one of the six. The line under the title counts what's shown: "17 of 99 phone agents with a clear gap on AHT · by name · click an agent…". It works with Find, the download has only the agents shown, the link keeps the choice (`?show=worse&on=aht`), and Reset clears it. "With a strength on AHT" explains why it's empty: "Short handle time is never marked as a strength, because it can mean rushed contacts." | A coach can go straight to the agents to talk to, and nobody is ranked | Clarity |
+
+The Style Guide's list rule now says why Coaching filters instead of sorting. The landing page picture doesn't show the table, so it didn't change. The footer version is now v1.17.
+
+**How it was checked:** each Show and On choice among phone agents in Oct 2026 (33 with a clear gap, 17 on AHT, 8 ramping up), every row shown having the pill filtered for; opening a link with the filter; the link dropping "on" for Ramping up; Find with no match; no console errors.
+
+</details>
 
 <a name="coaching-v1-16"></a>
 
