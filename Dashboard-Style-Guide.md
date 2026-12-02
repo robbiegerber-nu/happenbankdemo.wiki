@@ -500,7 +500,7 @@ Approved chart types:
 - **− on the left and + on the right** move it one notch; dragging still works. A button at the end of the range is dimmed.
 - **The handle is brand blue,** with a white ring, so it stands out on the gray track.
 - **The track fills from the middle:** purple to the right (more than the start), blue to the left (less), the same colors as the what-if bars. Not red or green, which mean on or off target.
-- **The value says how far it is from the start,** in the same color: "+10%", "−10%", "No change", or for a level "75% (−5 pts)" and "80% (start)". Screen readers hear the same text.
+- **The value rides in a bubble above the handle,** pointing at it, so it's clear which slider it belongs to; it never sits at the end of a row, where it could read as a total. It says how far it is from the start, in the same color: "+10%", "−10%", "No change", or for a level "75% (−5 pts)" and "80% (start)". At either end of the range it stays inside the track. Screen readers hear the same text.
 
 ### Export and sharing
 
