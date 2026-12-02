@@ -41,10 +41,10 @@
 | [**Agent & Team Coaching**](#user-content-area-coaching) | **12** | 12 | Making the guide to the page easy to find and understand, showing that agents can be clicked, and plainer column names |
 | [**Performance Driver Explorer**](#user-content-area-drivers) | **5** | 5 | Making the drill-down trail appear only when there's somewhere to go back to, making the waterfall chart read as a walk of a named metric, and showing the change on the small panels in time order |
 | [**Forecasting & Staffing**](#user-content-area-forecast) | **19** | 46 | A first version that walks through the forecast, handle time, Erlang C and shrinkage, with every input linked to the answer |
-| [**Process Stability Monitor**](#user-content-area-stability) | **3** | 7 | Explaining the σ limits, why they step in and out and how long the baseline is |
+| [**Process Stability Monitor**](#user-content-area-stability) | **4** | 10 | Explaining the σ limits, why they step in and out, how long the baseline is, and which points each count counts |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **26** | 73 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **149** | **338** | |
+| **Total** | **150** | **341** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -2105,7 +2105,7 @@ The page is in the Data menu, has a card and picture on the landing page (tools/
 
 ### Process Stability Monitor
 
-**3 iterations · 7 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/stability.html)
+**4 iterations · 10 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/stability.html)
 
 Tells a real change from normal variation: control charts for 17 KPIs, with limits from 1.0 to 3.0 sigma, run rules, small panels by queue or other dimension, and weekly or daily points.
 
@@ -2114,10 +2114,30 @@ Tells a real change from normal variation: control charts for 17 KPIs, with limi
 | [**v1.8**](#user-content-stability-v1-8) | I asked whether "3σ" in the chart title meant 3 standard deviations, whether that's the industry standard, and whether readers could change it. They could, with the Limits slider, but nothing near the chart said so | A line under the subtitle says what the setting means in words and how often a stable process crosses it by chance, with a "Change the limits ↑" button that takes you to the slider | 2 |
 | [**v1.9**](#user-content-stability-v1-9) | I asked why the upper and lower limits on phone service level weren't straight lines. Nothing on the chart said they follow each week's call volume, and the calls behind each week weren't shown | A line under the chart explains why the limits step in and out; the hover and the table show each point's calls (or chats, surveys…) | 3 |
 | [**v1.10**](#user-content-stability-v1-10) | The baseline was shaded gray, but nothing said how many weeks it held. Adding the count showed 25 weeks in a band that held 26 points: the week of Apr 26 was shaded but not used | The band, subtitle and key give the baseline's length, and a week that starts before the period now counts in the baseline | 2 |
+| [**v1.11**](#user-content-stability-v1-11) | A queue panel said "3 outside", but I could see 5 red diamonds. I guessed the baseline points weren't counted, and asked for the count to show which points it meant | Baseline signals are drawn hollow and named in the key; hovering any count lists its points, enlarges them on the chart and says what it leaves out | 3 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 to 1.7 came from the shared rounds under [Operational dashboards](#user-content-area-ops), among them Zoomed trends, Dates on axes, Complete periods, Page help and Picked from a list, so this dashboard's own changes start at v1.8.
 
 #### Details
+
+<a name="stability-v1-11"></a>
+
+<details>
+<summary><b>v1.11 &middot; Counts that show what they count</b> &nbsp;(3 changes)</summary>
+
+**What I noticed:** on the "by queue" panels, Phone – General Servicing said "3 outside", but I could see 5 red diamonds: 2 in the gray baseline and 3 after it. I suspected the baseline points weren't counted, and that was right: the counts cover only the period, but signals in the baseline were drawn the same way as the ones counted. The main chart had the same mismatch ("2 weeks outside the limits", 4 diamonds).
+
+| Change | Why | Type |
+|---|---|---|
+| **Signals in the baseline are drawn hollow:** an outlined diamond for outside the limits, an outlined amber ring for a run rule, with a key entry "Signal in the baseline (not counted)". Their hover adds "in the baseline, not counted" | Filled marks are the ones counted, so the counts match what you see. Baseline signals stay visible, because they're still worth knowing about when trusting the limits | Clarity |
+| **Hovering or tabbing to a count explains it:** the "3 outside" and "22 run rules" chips on each panel, and the "2 weeks outside the limits" and "23 run-rule signals" phrases on the main chart (now dotted-underlined). The note lists the weeks and values, oldest first (the latest 6, with the rule for run rules), and ends "Not counted: 2 weeks in the baseline, drawn hollow." It sits above the count, so the chart stays in view | The count names its points, and what it leaves out, where the question comes up | Clarity |
+| **The points a count refers to are enlarged** with a dark outline while its note is open, and the other points fade. The page help now says counts cover the period only | You can see which marks the count means without reading dates | Clarity |
+
+The footer version is now v1.11. The landing page picture shows the main chart, so it was regenerated.
+
+**How it was checked:** in the browser: the General Servicing chip lists May 3, 10 and 17, 2026 and the 2 baseline weeks it leaves out; Lending & Mortgage's 21 run rules list the latest 6 and "15 earlier weeks not listed"; the main chart's phrases and key; the enlarged points and faded others; dark mode; phone width (panels hidden as before, main chart phrases still work); no console errors.
+
+</details>
 
 <a name="stability-v1-10"></a>
 
