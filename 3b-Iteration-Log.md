@@ -41,10 +41,10 @@
 | [**Agent & Team Coaching**](#user-content-area-coaching) | **12** | 12 | Making the guide to the page easy to find and understand, showing that agents can be clicked, and plainer column names |
 | [**Performance Driver Explorer**](#user-content-area-drivers) | **5** | 5 | Making the drill-down trail appear only when there's somewhere to go back to, making the waterfall chart read as a walk of a named metric, and showing the change on the small panels in time order |
 | [**Forecasting & Staffing**](#user-content-area-forecast) | **19** | 46 | A first version that walks through the forecast, handle time, Erlang C and shrinkage, with every input linked to the answer |
-| [**Process Stability Monitor**](#user-content-area-stability) | **1** | 2 | Explaining what the σ limits mean and where to change them |
+| [**Process Stability Monitor**](#user-content-area-stability) | **2** | 5 | Explaining what the σ limits mean, where to change them and why they step in and out |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **26** | 73 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **147** | **333** | |
+| **Total** | **148** | **336** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -2105,17 +2105,37 @@ The page is in the Data menu, has a card and picture on the landing page (tools/
 
 ### Process Stability Monitor
 
-**1 iteration · 2 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/stability.html)
+**2 iterations · 5 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/stability.html)
 
 Tells a real change from normal variation: control charts for 17 KPIs, with limits from 1.0 to 3.0 sigma, run rules, small panels by queue or other dimension, and weekly or daily points.
 
 | Version | What prompted it | What I changed | Changes |
 |---|---|---|:---:|
 | [**v1.8**](#user-content-stability-v1-8) | I asked whether "3σ" in the chart title meant 3 standard deviations, whether that's the industry standard, and whether readers could change it. They could, with the Limits slider, but nothing near the chart said so | A line under the subtitle says what the setting means in words and how often a stable process crosses it by chance, with a "Change the limits ↑" button that takes you to the slider | 2 |
+| [**v1.9**](#user-content-stability-v1-9) | I asked why the upper and lower limits on phone service level weren't straight lines. Nothing on the chart said they follow each week's call volume, and the calls behind each week weren't shown | A line under the chart explains why the limits step in and out; the hover and the table show each point's calls (or chats, surveys…) | 3 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 to 1.7 came from the shared rounds under [Operational dashboards](#user-content-area-ops), among them Zoomed trends, Dates on axes, Complete periods, Page help and Picked from a list, so this dashboard's own changes start at v1.8.
 
 #### Details
+
+<a name="stability-v1-9"></a>
+
+<details>
+<summary><b>v1.9 &middot; Why the limits step in and out</b> &nbsp;(3 changes)</summary>
+
+**What I noticed:** on phone service level, the dashed upper and lower limits stepped up and down from week to week instead of running straight. I had to ask why. The reason is that a percentage from fewer calls swings more by chance, so a Laney p′ chart widens each week's limits when there are fewer calls. The widest weeks were holiday weeks: the week of Jun 28, 2026 (July 4) had 12,907 calls against 16,722 the week before, and its 3σ limits ran from 53.4% to 92.6%. The only explanation was one line in the page help at the bottom of the page, and the hover gave the volume as "n = 20,432".
+
+| Change | Why | Type |
+|---|---|---|
+| **A line under the limits line explains the steps,** on every percentage chart: "Why the limits step in and out: each week's limits come from that week's number of calls. Fewer calls make the percentage swing more by chance, so the limits widen, as in holiday weeks. Hover over a point to see its calls." The daily version mentions weekends and holidays. Each metric names its own volume: chats, surveys, IVR sessions and so on. Charts whose limits are straight (times, counts, NPS, adherence, occupancy) don't show it | The reader sees the reason at the chart, in words, without opening the page help | Clarity |
+| **The hover names the volume in words:** "20,432 calls" instead of "n = 20,432" | "n" is a statistics term; the Style Guide keeps those off the dashboards | Clarity |
+| **The table has a volume column** ("Calls", "Surveys", "Answered calls"…) between the metric and the center line, on every metric that has one. The page help now says the limits step with each week's or day's volume | The numbers behind each week's limits can be read without hovering | Clarity |
+
+The footer version is now v1.9. The landing page picture starts at this chart's card, so it was regenerated.
+
+**How it was checked:** in the browser: phone service level weekly (line shown, hover "20,432 calls", Calls column, the July 4 week at 12,907); CSAT daily (the daily wording with "surveys", Surveys column); handle time (line hidden, Answered calls column); contacts (line hidden, no volume column); no console errors.
+
+</details>
 
 <a name="stability-v1-8"></a>
 
