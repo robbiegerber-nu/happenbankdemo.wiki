@@ -40,10 +40,10 @@
 | [**Workforce Management**](#user-content-area-workforce) | **17** | 17 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
 | [**Agent & Team Coaching**](#user-content-area-coaching) | **12** | 12 | Making the guide to the page easy to find and understand, showing that agents can be clicked, and plainer column names |
 | [**Performance Driver Explorer**](#user-content-area-drivers) | **5** | 5 | Making the drill-down trail appear only when there's somewhere to go back to, making the waterfall chart read as a walk of a named metric, and showing the change on the small panels in time order |
-| [**Forecasting & Staffing**](#user-content-area-forecast) | **11** | 31 | A first version that walks through the forecast, handle time, Erlang C and shrinkage, with every input linked to the answer |
+| [**Forecasting & Staffing**](#user-content-area-forecast) | **12** | 33 | A first version that walks through the forecast, handle time, Erlang C and shrinkage, with every input linked to the answer |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **26** | 73 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **138** | **316** | |
+| **Total** | **139** | **318** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -1714,7 +1714,7 @@ The Style Guide's drill-down rule now describes the trail. The footer version is
 
 ### Forecasting & Staffing
 
-**11 iterations · 31 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/forecast.html)
+**12 iterations · 33 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/forecast.html)
 
 Walks through how a staffing number is built, one step at a time: the call forecast, handle time, Erlang C and shrinkage. Every input can be changed, and a bar at the top shows each step's result and how far it moved.
 
@@ -1731,8 +1731,27 @@ Walks through how a staffing number is built, one step at a time: the call forec
 | [**v1.8**](#user-content-forecast-v1-8) | I wanted to change handle time for one reason too, and to see in the table when handle time was changed | "Handle time for [All calls or a reason]" works like the calls slider, and the table shows each reason's handle time as before → after with a Change in handle time column | 3 |
 | [**v1.9**](#user-content-forecast-v1-9) | I wanted "All calls" in the calls menu too, as the handle time menu has | "Calls for" opens on All calls, which changes every reason by the same share, on top of each reason's own change | 1 |
 | [**v1.10**](#user-content-forecast-v1-10) | Each click on − or + for calls moved 5%, but handle time moves 1% | Calls move 1% a click too | 1 |
+| [**v1.11**](#user-content-forecast-v1-11) | The calls changes showed only as percentages; I wanted the number of calls they create on the picked day, as handle time shows minutes | A "Calls on Mon, Oct 5" column shows each reason's calls that day, before → after; each change column now comes before the number it changes | 2 |
 
 #### Details
+
+<a name="forecast-v1-11"></a>
+
+<details>
+<summary><b>v1.11 &middot; Calls on the picked day</b> &nbsp;(2 changes)</summary>
+
+**What I noticed:** the table showed handle time changes in minutes ("6m 52s → 7m 09s"), but calls only as a percentage ("+10%"). I wanted to see how many calls a change adds or takes away on the day picked in step 1.
+
+| Change | Why | Type |
+|---|---|---|
+| **A "Calls on Mon, Oct 5" column** after Share of calls, named for the day picked in step 1. Each reason shows its calls that day, and when changed reads "1,132 → 1,245" in purple (more) or blue (fewer); the All calls row reads "3,795 → 4,018". The subtitle says the half hour staffed below gets its usual share of them (6.6%) | A percentage becomes a number of calls a planner can picture, as the handle time column already does | Clarity |
+| **Each change comes before what it changes:** Share of calls, **Change in calls**, Calls on Mon, Oct 5, Share after the change, then **Change in handle time**, Average handle time. I asked for this after seeing the first draft, which had the numbers first | The table reads left to right as cause, then effect, for calls and for handle time alike | Clarity |
+
+The day's calls include any extra calls for planned events from step 1, so the column starts from the same total as the forecast. The footer version is now v1.11. The landing page picture shows step 3, so it didn't change.
+
+**How it was checked:** in the browser with all calls +10%, Card −20% and Card handle time +5%: the column order, each row, the total and the subtitle; no console errors.
+
+</details>
 
 <a name="forecast-v1-10"></a>
 
