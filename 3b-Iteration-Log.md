@@ -40,10 +40,10 @@
 | [**Workforce Management**](#user-content-area-workforce) | **17** | 17 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
 | [**Agent & Team Coaching**](#user-content-area-coaching) | **12** | 12 | Making the guide to the page easy to find and understand, showing that agents can be clicked, and plainer column names |
 | [**Performance Driver Explorer**](#user-content-area-drivers) | **5** | 5 | Making the drill-down trail appear only when there's somewhere to go back to, making the waterfall chart read as a walk of a named metric, and showing the change on the small panels in time order |
-| [**Forecasting & Staffing**](#user-content-area-forecast) | **10** | 30 | A first version that walks through the forecast, handle time, Erlang C and shrinkage, with every input linked to the answer |
+| [**Forecasting & Staffing**](#user-content-area-forecast) | **11** | 31 | A first version that walks through the forecast, handle time, Erlang C and shrinkage, with every input linked to the answer |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **26** | 73 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **137** | **315** | |
+| **Total** | **138** | **316** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -1714,7 +1714,7 @@ The Style Guide's drill-down rule now describes the trail. The footer version is
 
 ### Forecasting & Staffing
 
-**10 iterations · 30 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/forecast.html)
+**11 iterations · 31 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/forecast.html)
 
 Walks through how a staffing number is built, one step at a time: the call forecast, handle time, Erlang C and shrinkage. Every input can be changed, and a bar at the top shows each step's result and how far it moved.
 
@@ -1730,8 +1730,26 @@ Walks through how a staffing number is built, one step at a time: the call forec
 | [**v1.7**](#user-content-forecast-v1-7) | Only fraud & dispute calls could be changed; I wanted to pick any reason for calling and change each one | A "Calls for" menu picks the reason, a click on its row does the same, and every reason keeps its own change, shown in a new column | 3 |
 | [**v1.8**](#user-content-forecast-v1-8) | I wanted to change handle time for one reason too, and to see in the table when handle time was changed | "Handle time for [All calls or a reason]" works like the calls slider, and the table shows each reason's handle time as before → after with a Change in handle time column | 3 |
 | [**v1.9**](#user-content-forecast-v1-9) | I wanted "All calls" in the calls menu too, as the handle time menu has | "Calls for" opens on All calls, which changes every reason by the same share, on top of each reason's own change | 1 |
+| [**v1.10**](#user-content-forecast-v1-10) | Each click on − or + for calls moved 5%, but handle time moves 1% | Calls move 1% a click too | 1 |
 
 #### Details
+
+<a name="forecast-v1-10"></a>
+
+<details>
+<summary><b>v1.10 &middot; Calls move 1% a click</b> &nbsp;(1 change)</summary>
+
+**What I noticed:** in step 2, each click on − or + under "Calls for" moved the change 5%, while the handle time slider beside it moved 1%.
+
+| Change | Why | Type |
+|---|---|---|
+| **The calls slider moves 1% a click,** for All calls and for each reason, still from −50% to +50% | The two sliders in step 2 behave the same, and small changes can be tried | Usability |
+
+The footer version is now v1.10. The landing page picture shows step 3, so it didn't change.
+
+**How it was checked:** in the browser: +1%, +2%, +3% on All calls, then −1% on Card; the link keeps both; no console errors.
+
+</details>
 
 <a name="forecast-v1-9"></a>
 
