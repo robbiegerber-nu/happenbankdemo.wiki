@@ -2,7 +2,7 @@
 
 [Home](Home) › 3 — Dashboards › **3b — Iteration Log**
 
-**On this page:** [1. How I iterate](#user-content-how-i-iterate) · [2. What I've iterated on](#user-content-at-a-glance) · [3. Lessons that became rules](#user-content-rules) · [4. The iterations, area by area](#user-content-areas): [Data Quality Dashboard](#user-content-area-dq) · [Landing page](#user-content-area-landing) · [Executive Scorecard](#user-content-area-exec) · [Self-Service & Channel Shift](#user-content-area-self) · [Service & Access Operations](#user-content-area-service) · [Workforce Management](#user-content-area-workforce) · [Agent & Team Coaching](#user-content-area-coaching) · [Performance Driver Explorer](#user-content-area-drivers) · [Forecasting & Staffing](#user-content-area-forecast) · [Operational dashboards](#user-content-area-ops) · [AI chat](#user-content-area-chat)
+**On this page:** [1. How I iterate](#user-content-how-i-iterate) · [2. What I've iterated on](#user-content-at-a-glance) · [3. Lessons that became rules](#user-content-rules) · [4. The iterations, area by area](#user-content-areas): [Data Quality Dashboard](#user-content-area-dq) · [Landing page](#user-content-area-landing) · [Executive Scorecard](#user-content-area-exec) · [Self-Service & Channel Shift](#user-content-area-self) · [Service & Access Operations](#user-content-area-service) · [Workforce Management](#user-content-area-workforce) · [Agent & Team Coaching](#user-content-area-coaching) · [Performance Driver Explorer](#user-content-area-drivers) · [Forecasting & Staffing](#user-content-area-forecast) · [Process Stability Monitor](#user-content-area-stability) · [Operational dashboards](#user-content-area-ops) · [AI chat](#user-content-area-chat)
 
 <a name="how-i-iterate"></a>
 
@@ -41,9 +41,10 @@
 | [**Agent & Team Coaching**](#user-content-area-coaching) | **12** | 12 | Making the guide to the page easy to find and understand, showing that agents can be clicked, and plainer column names |
 | [**Performance Driver Explorer**](#user-content-area-drivers) | **5** | 5 | Making the drill-down trail appear only when there's somewhere to go back to, making the waterfall chart read as a walk of a named metric, and showing the change on the small panels in time order |
 | [**Forecasting & Staffing**](#user-content-area-forecast) | **19** | 46 | A first version that walks through the forecast, handle time, Erlang C and shrinkage, with every input linked to the answer |
+| [**Process Stability Monitor**](#user-content-area-stability) | **1** | 2 | Explaining what the σ limits mean and where to change them |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **26** | 73 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **146** | **331** | |
+| **Total** | **147** | **333** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -2100,13 +2101,49 @@ The page is in the Data menu, has a card and picture on the landing page (tools/
 
 ---
 
+<a name="area-stability"></a>
+
+### Process Stability Monitor
+
+**1 iteration · 2 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/stability.html)
+
+Tells a real change from normal variation: control charts for 17 KPIs, with limits from 1.0 to 3.0 sigma, run rules, small panels by queue or other dimension, and weekly or daily points.
+
+| Version | What prompted it | What I changed | Changes |
+|---|---|---|:---:|
+| [**v1.8**](#user-content-stability-v1-8) | I asked whether "3σ" in the chart title meant 3 standard deviations, whether that's the industry standard, and whether readers could change it. They could, with the Limits slider, but nothing near the chart said so | A line under the subtitle says what the setting means in words and how often a stable process crosses it by chance, with a "Change the limits ↑" button that takes you to the slider | 2 |
+
+The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 to 1.7 came from the shared rounds under [Operational dashboards](#user-content-area-ops), among them Zoomed trends, Dates on axes, Complete periods, Page help and Picked from a list, so this dashboard's own changes start at v1.8.
+
+#### Details
+
+<a name="stability-v1-8"></a>
+
+<details>
+<summary><b>v1.8 &middot; Limits that explain themselves</b> &nbsp;(2 changes)</summary>
+
+**What I noticed:** the chart title read "Phone service level, weekly, 3σ limits". I had to ask whether 3σ meant 3 standard deviations, whether 3 was the industry standard, and whether a reader could change it to suit their tolerance. The Limits slider was already in the filter bar (1σ to 3σ in half steps), but nothing on the chart pointed to it, and the explanation was in the page help at the bottom of the page.
+
+| Change | Why | Type |
+|---|---|---|
+| **A line under the subtitle explains the setting in words,** and changes with the slider. At 3σ: "3σ limits (the industry standard): 3 standard deviations either side of the center line. On a stable process, only about 3 points in 1,000 fall outside by chance." At 2σ, about 1 point in 20, "often used as an early warning"; at 1σ, about 1 in 3, "so most signals at this setting are false alarms". The page help now says 3σ, the default, is the industry standard | A reader sees what the symbol means and what the trade-off is, at the chart, whatever setting they pick | Clarity |
+| **A "Change the limits ↑" button** after the line moves focus to the Limits slider and briefly highlights it. The slider now reads "3 standard deviations" to screen readers instead of "3". On phones, where the filters are hidden, the button is hidden too | The control is easy to find from where the question comes up | Clarity |
+
+The σ symbol stays in the title, the limit labels and the key, which are short and now explained. The footer version is now v1.8. The landing page picture starts at this chart's card, so it was regenerated.
+
+**How it was checked:** in the browser: the line at each setting; the button moves focus to the slider, which then changes with the arrow keys and updates the title, line and link; one line under the subtitle at 1600 pixels, with the buttons still on the right; phone width in dark mode, with the button hidden; no console errors.
+
+</details>
+
+---
+
 <a name="area-ops"></a>
 
 ### Operational dashboards
 
 **19 iterations · 50 changes** · [See all ten](https://robbiegerber-nu.github.io/happenbankdemo/)
 
-Ten dashboards. The [Executive Scorecard](#user-content-area-exec), [Self-Service & Channel Shift](#user-content-area-self), [Service & Access Operations](#user-content-area-service), [Workforce Management](#user-content-area-workforce), [Agent & Team Coaching](#user-content-area-coaching) and the [Performance Driver Explorer](#user-content-area-drivers) have since had their own updates; the rest have had only the rounds below, all shared except the last. They share one design, so each round below improved several of them at once.
+Ten dashboards. The [Executive Scorecard](#user-content-area-exec), [Self-Service & Channel Shift](#user-content-area-self), [Service & Access Operations](#user-content-area-service), [Workforce Management](#user-content-area-workforce), [Agent & Team Coaching](#user-content-area-coaching) the [Performance Driver Explorer](#user-content-area-drivers) and the [Process Stability Monitor](#user-content-area-stability) have since had their own updates; the rest have had only the rounds below, all shared except the last. They share one design, so each round below improved several of them at once.
 
 | Round | What prompted it | What I changed | Changes |
 |---|---|---|:---:|
