@@ -40,10 +40,10 @@
 | [**Workforce Management**](#user-content-area-workforce) | **17** | 17 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
 | [**Agent & Team Coaching**](#user-content-area-coaching) | **12** | 12 | Making the guide to the page easy to find and understand, showing that agents can be clicked, and plainer column names |
 | [**Performance Driver Explorer**](#user-content-area-drivers) | **5** | 5 | Making the drill-down trail appear only when there's somewhere to go back to, making the waterfall chart read as a walk of a named metric, and showing the change on the small panels in time order |
-| [**Forecasting & Staffing**](#user-content-area-forecast) | **18** | 45 | A first version that walks through the forecast, handle time, Erlang C and shrinkage, with every input linked to the answer |
+| [**Forecasting & Staffing**](#user-content-area-forecast) | **19** | 46 | A first version that walks through the forecast, handle time, Erlang C and shrinkage, with every input linked to the answer |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **26** | 73 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **145** | **330** | |
+| **Total** | **146** | **331** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -1714,7 +1714,7 @@ The Style Guide's drill-down rule now describes the trail. The footer version is
 
 ### Forecasting & Staffing
 
-**18 iterations · 45 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/forecast.html)
+**19 iterations · 46 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/forecast.html)
 
 Walks through how a staffing number is built, one step at a time: the call forecast, handle time, Erlang C and shrinkage. Every input can be changed, and a bar at the top shows each step's result and how far it moved.
 
@@ -1738,8 +1738,26 @@ Walks through how a staffing number is built, one step at a time: the call forec
 | [**v1.15**](#user-content-forecast-v1-15) | In step 5, "Target raised to 90%" didn't say which target, and the what-if sizes were fixed. I wanted to change them without confusing them with the plan's inputs, and picked from two mockups | Each row has its own test size in a gray dashed stepper, under a "Stress test your plan" banner; the target row names the service level | 3 |
 | [**v1.16**](#user-content-forecast-v1-16) | I couldn't square a 17-second average wait with a target of 80% within 30 seconds, or see how occupancy was worked out | Each step 3 tile shows how it's worked out with this half hour's numbers, and a bar and two short paragraphs explain who waits and how busy agents are, in plain words | 2 |
 | [**v1.17**](#user-content-forecast-v1-17) | The accuracy table's headings (WAPE, MAPE, bias) were acronyms a business reader wouldn't know. I asked what they stood for and picked from three mockups | Plain names with a one-line meaning and an ⓘ that gives the full name, what it means and how it's worked out; each error also in calls | 2 |
+| [**v1.18**](#user-content-forecast-v1-18) | The "Test only" tag on the step 5 table repeated what the banner above it already said | Removed; the banner and the gray test steppers make the point | 1 |
 
 #### Details
+
+<a name="forecast-v1-18"></a>
+
+<details>
+<summary><b>v1.18 &middot; One way to say "test only"</b> &nbsp;(1 change)</summary>
+
+**What I noticed:** the step 5 table had a small "Test only" tag next to "What if…". The banner right above it already says the tests change only this table, the gray dashed steppers look nothing like the plan's sliders, and the subtitle says each row tests one change on its own.
+
+| Change | Why | Type |
+|---|---|---|
+| **Removed the "Test only" tag** | It repeated the banner, and its small capitals drew the eye away from the "What if…" heading | Fixes & polish |
+
+The footer version is now v1.18. The landing page picture shows step 3, so it didn't change.
+
+**How it was checked:** in the browser: the table heading reads "What if…", the four rows and the banner are unchanged; no console errors.
+
+</details>
 
 <a name="forecast-v1-17"></a>
 
