@@ -40,10 +40,10 @@
 | [**Workforce Management**](#user-content-area-workforce) | **17** | 17 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
 | [**Agent & Team Coaching**](#user-content-area-coaching) | **12** | 12 | Making the guide to the page easy to find and understand, showing that agents can be clicked, and plainer column names |
 | [**Performance Driver Explorer**](#user-content-area-drivers) | **5** | 5 | Making the drill-down trail appear only when there's somewhere to go back to, making the waterfall chart read as a walk of a named metric, and showing the change on the small panels in time order |
-| [**Forecasting & Staffing**](#user-content-area-forecast) | **15** | 38 | A first version that walks through the forecast, handle time, Erlang C and shrinkage, with every input linked to the answer |
+| [**Forecasting & Staffing**](#user-content-area-forecast) | **16** | 41 | A first version that walks through the forecast, handle time, Erlang C and shrinkage, with every input linked to the answer |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **26** | 73 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **142** | **323** | |
+| **Total** | **143** | **326** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -1714,7 +1714,7 @@ The Style Guide's drill-down rule now describes the trail. The footer version is
 
 ### Forecasting & Staffing
 
-**15 iterations · 38 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/forecast.html)
+**16 iterations · 41 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/forecast.html)
 
 Walks through how a staffing number is built, one step at a time: the call forecast, handle time, Erlang C and shrinkage. Every input can be changed, and a bar at the top shows each step's result and how far it moved.
 
@@ -1735,8 +1735,30 @@ Walks through how a staffing number is built, one step at a time: the call forec
 | [**v1.12**](#user-content-forecast-v1-12) | After an All calls change, picking a reason put its slider back at zero, so + started from nothing | A reason's slider starts from the All calls change and adds to it, for calls and for handle time | 2 |
 | [**v1.13**](#user-content-forecast-v1-13) | Each slider's value sat at the right end of its row, under the table's last column, so it looked like a row total | The value rides in a bubble above the handle on every slider | 1 |
 | [**v1.14**](#user-content-forecast-v1-14) | The service level target moved 5 points a click, and the answer time offered only 20, 30 or 60 seconds | The target moves 1 point a click, and the answer time runs 5 to 60 seconds in steps of 5 | 2 |
+| [**v1.15**](#user-content-forecast-v1-15) | In step 5, "Target raised to 90%" didn't say which target, and the what-if sizes were fixed. I wanted to change them without confusing them with the plan's inputs, and picked from two mockups | Each row has its own test size in a gray dashed stepper, under a "Stress test your plan" banner; the target row names the service level | 3 |
 
 #### Details
+
+<a name="forecast-v1-15"></a>
+
+<details>
+<summary><b>v1.15 &middot; Stress tests you can size</b> &nbsp;(3 changes)</summary>
+
+**What I noticed:** in step 5, "Target raised to 90%" didn't say it was the service level target. Every row's size was fixed (10% more calls, 5 points of shrinkage). I wanted to try other sizes, but without them being mistaken for the plan's inputs above.
+
+**Options I picked from:** a mockup showed **A**, a size in each row as a small gray stepper, and **B**, one shared size for every row. I picked A.
+
+| Change | Why | Type |
+|---|---|---|
+| **Each row's size sits inside its sentence, in a small gray dashed box with − and +:** "Calls come in [+10%] vs the forecast", "Handle time changes by [+10%]", "Shrinkage changes by [+5 pts]", "Service level target changes by [+5 pts] (to 85% in 30 seconds)". Sizes go both ways, so the old "10% less time (agent assist)" row is now the handle time row set below zero | Any size can be tested, one row at a time, from the current plan | Usability |
+| **Kept apart from the plan:** a dashed "Stress test your plan" banner says the tests change only this table, not the inputs above or the live result at the top; the table header has a "Test only" label; "Reset tests" puts the sizes back. The steppers look nothing like the blue round sliders, the tests aren't in the link, and the top bar doesn't move | Nobody mistakes a test for a change to the plan | Clarity |
+| **The last row names the service level target and where it moves to,** and the last column is now "Service level with today's schedule", judged against the target in that row: a higher target shows today's service level against the new one | Every row says exactly what it changes | Clarity |
+
+The page's Reset also resets the tests. The footer version is now v1.15. The landing page picture shows step 3, so it didn't change.
+
+**How it was checked:** in the browser at desktop and phone width: handle time from +10% down to −10% (83 agents instead of 101), the target from +5 to +8 points (to 88%), Reset tests; the top bar and the link don't change; no sideways scrolling of the page and no console errors.
+
+</details>
 
 <a name="forecast-v1-14"></a>
 
