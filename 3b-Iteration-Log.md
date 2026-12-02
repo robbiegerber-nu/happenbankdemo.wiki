@@ -40,10 +40,10 @@
 | [**Workforce Management**](#user-content-area-workforce) | **17** | 17 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
 | [**Agent & Team Coaching**](#user-content-area-coaching) | **12** | 12 | Making the guide to the page easy to find and understand, showing that agents can be clicked, and plainer column names |
 | [**Performance Driver Explorer**](#user-content-area-drivers) | **5** | 5 | Making the drill-down trail appear only when there's somewhere to go back to, making the waterfall chart read as a walk of a named metric, and showing the change on the small panels in time order |
-| [**Forecasting & Staffing**](#user-content-area-forecast) | **9** | 29 | A first version that walks through the forecast, handle time, Erlang C and shrinkage, with every input linked to the answer |
+| [**Forecasting & Staffing**](#user-content-area-forecast) | **10** | 30 | A first version that walks through the forecast, handle time, Erlang C and shrinkage, with every input linked to the answer |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **26** | 73 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **136** | **314** | |
+| **Total** | **137** | **315** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -1714,7 +1714,7 @@ The Style Guide's drill-down rule now describes the trail. The footer version is
 
 ### Forecasting & Staffing
 
-**9 iterations · 29 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/forecast.html)
+**10 iterations · 30 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/forecast.html)
 
 Walks through how a staffing number is built, one step at a time: the call forecast, handle time, Erlang C and shrinkage. Every input can be changed, and a bar at the top shows each step's result and how far it moved.
 
@@ -1729,8 +1729,26 @@ Walks through how a staffing number is built, one step at a time: the call forec
 | [**v1.6**](#user-content-forecast-v1-6) | The sliders were confusing: some started at zero on the left, others in the middle. I asked for − on the left and + on the right, picked from three mockups, and asked for a blue handle | Every slider starts in the middle at its starting value, with − and + buttons, a fill from the middle and a blue handle | 3 |
 | [**v1.7**](#user-content-forecast-v1-7) | Only fraud & dispute calls could be changed; I wanted to pick any reason for calling and change each one | A "Calls for" menu picks the reason, a click on its row does the same, and every reason keeps its own change, shown in a new column | 3 |
 | [**v1.8**](#user-content-forecast-v1-8) | I wanted to change handle time for one reason too, and to see in the table when handle time was changed | "Handle time for [All calls or a reason]" works like the calls slider, and the table shows each reason's handle time as before → after with a Change in handle time column | 3 |
+| [**v1.9**](#user-content-forecast-v1-9) | I wanted "All calls" in the calls menu too, as the handle time menu has | "Calls for" opens on All calls, which changes every reason by the same share, on top of each reason's own change | 1 |
 
 #### Details
+
+<a name="forecast-v1-9"></a>
+
+<details>
+<summary><b>v1.9 &middot; All calls in the calls menu</b> &nbsp;(1 change)</summary>
+
+**What I noticed:** after v1.8, the handle time menu offered "All calls", but the calls menu only listed the reasons, so the two sliders worked differently.
+
+| Change | Why | Type |
+|---|---|---|
+| **"Calls for" has All calls first, and opens on it,** like "Handle time for". It changes every reason's calls by the same share, on top of each reason's own change (Card −20% with all calls +10% shows −12% for Card and +5.9% overall). The hint says it leaves the mix and the average handle time as they are, and works like extra calls from planned events in step 1; the sentence lists it with the others: "With 20% fewer Card calls and 10% more calls for every reason…" | The two sliders in step 2 now work the same way | Usability |
+
+The link keeps it as `cal=10`; links with a reason picked, or the older `fr=`, open as before. The footer version is now v1.9. The landing page picture shows step 3, so it didn't change.
+
+**How it was checked:** in the browser: All calls +10%, then Card −20% on top; the table, the sentence and the top bar; an older `fr=10` link; no console errors.
+
+</details>
 
 <a name="forecast-v1-8"></a>
 
