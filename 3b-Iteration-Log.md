@@ -42,10 +42,10 @@
 | [**Performance Driver Explorer**](#user-content-area-drivers) | **5** | 5 | Making the drill-down trail appear only when there's somewhere to go back to, making the waterfall chart read as a walk of a named metric, and showing the change on the small panels in time order |
 | [**Forecasting & Staffing**](#user-content-area-forecast) | **19** | 46 | A first version that walks through the forecast, handle time, Erlang C and shrinkage, with every input linked to the answer |
 | [**Process Stability Monitor**](#user-content-area-stability) | **5** | 12 | Explaining the σ limits, why they step in and out, how long the baseline is, which points each count counts, and which way each signal points |
-| [**Customer Experience**](#user-content-area-cx) | **11** | 30 | Making each card tell its story in business language: what each gap means, what each group or problem is worth to the overall result, which changes are clear, who isn't satisfied, and why |
+| [**Customer Experience**](#user-content-area-cx) | **12** | 31 | Making each card tell its story in business language: what each gap means, what each group or problem is worth to the overall result, which changes are clear, who isn't satisfied, and why |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **27** | 74 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **163** | **374** | |
+| **Total** | **164** | **375** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -2226,7 +2226,7 @@ The σ symbol stays in the title, the limit labels and the key, which are short 
 
 ### Customer Experience
 
-**11 iterations · 30 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/cx.html)
+**12 iterations · 31 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/cx.html)
 
 How customers feel, and what drives it: satisfaction, NPS, first contact resolution and four more measures over 13 months, each group's pull on the overall result, what goes with higher scores, comment themes, and complaints by category, cause and severity.
 
@@ -2243,10 +2243,28 @@ How customers feel, and what drives it: satisfaction, NPS, first contact resolut
 | [**v1.18**](#user-content-cx-v1-18) | I hadn't known what CES stood for. The tiles gave full names and the tables gave short ones, with nothing tying them together | The tiles show each short name ("CSAT · Target ≥ 80.0%"); table headings with a short name show the full name under it; the "What goes with" title spells it out | 3 |
 | [**v1.19**](#user-content-cx-v1-19) | When I scrolled "What customers said", the answer-group row slid under the column headers and the two overlapped | Group rows now scroll with the table, and the headers stay clean | 1 |
 | [**v1.20**](#user-content-cx-v1-20) | "Complaints by category" said "within chance" on every row and had no headline. I asked what the story was | A takeaway line: where complaints come from, which are most serious, which are slowest to close, and whether any changed clearly. Unclear changes are gray, with no "within chance" line; the note says what high severity means | 4 |
+| [**v1.21**](#user-content-cx-v1-21) | I asked what "Regulatory" meant on the complaints card. The note said "flagged as a regulatory matter", which didn't explain it | The note says "Regulatory is the share the bank must report to a regulator." | 1 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 to 1.9 came from the shared rounds under [Operational dashboards](#user-content-area-ops), among them Month clicks, Temporary month clicks, Picked dates, No statistics terms and Picked from a list, so this dashboard's own changes start at v1.10.
 
 #### Details
+
+<a name="cx-v1-21"></a>
+
+<details>
+<summary><b>v1.21 &middot; What "Regulatory" means</b> &nbsp;(1 change)</summary>
+
+**What I noticed:** after v1.20 explained severity, I asked what the Regulatory column meant. The note said "the share flagged as a regulatory matter", which repeats the word instead of explaining it.
+
+| Change | Why | Type |
+|---|---|---|
+| **The note now reads "Regulatory is the share the bank must report to a regulator."** This is the data dictionary's definition ("True if reportable to a regulator") in plain words | Readers can tell it apart from the Regulator Referral row under "Received through", which counts complaints that came in through a regulator | Clarity |
+
+The footer version is now v1.21. The landing page picture doesn't show this card, so it didn't change.
+
+**How it was checked:** in the browser, the complaints note reads the new sentence; no console errors.
+
+</details>
 
 <a name="cx-v1-20"></a>
 
