@@ -44,10 +44,10 @@
 | [**Process Stability Monitor**](#user-content-area-stability) | **5** | 12 | Explaining the σ limits, why they step in and out, how long the baseline is, which points each count counts, and which way each signal points |
 | [**Customer Experience**](#user-content-area-cx) | **12** | 31 | Making each card tell its story in business language: what each gap means, what each group or problem is worth to the overall result, which changes are clear, who isn't satisfied, and why |
 | [**Customer & Persona Insights**](#user-content-area-personas) | **15** | 45 | Explaining what each column, persona and segment means, and what each group and chart line is compared with, without adding clutter |
-| [**Product Launch Impact**](#user-content-area-launch) | **1** | 4 | Making it clear which launch is shown and that you can open another |
+| [**Product Launch Impact**](#user-content-area-launch) | **2** | 9 | Making it clear which launch is shown and that you can open another, and telling who each launch reached as a story |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **27** | 74 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **180** | **424** | |
+| **Total** | **181** | **429** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -2816,17 +2816,39 @@ The footer version is now v1.7. The landing page picture shows the small trend c
 
 ### Product Launch Impact
 
-**1 iteration · 4 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/launch.html)
+**2 iterations · 9 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/launch.html)
 
 What happens after a launch, and for how long: 16 launches, weekly from 8 weeks before to week 12, with volume against expected (seasons removed), handle time, resolution, satisfaction, repeats and service level, mix effects and overlapping launches, and planned impact against what happened.
 
 | Version | What prompted it | What I changed | Changes |
 |---|---|---|:---:|
 | [**v1.6**](#user-content-launch-v1-6) | It wasn't clear which launch was shown (AI Chat Assistant), or that you could pick another: the name was only in a gray line under a general title, and the menu was a small "Launch" box | The launch name is in the page title, in blue; a timeline of all 16 launches with the shown one filled and named, a click on any other opens it, and Earlier and Later buttons; the menu is labelled "Launch shown". Chosen from four mockups (Option C) | 4 |
+| [**v1.7**](#user-content-launch-v1-7) | "Who contacted about it, and how" was three plain tables you had to read cell by cell to see whether the launch reached the customers it was aimed at | A three-line headline (who, how, complaints); for each persona and channel, an arrow from its usual share to its share of the launch's contacts, blue for more and teal for less; target personas tagged; the tables one click away. Chosen from four mockups (Option A, with arrows) | 5 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 to 1.5 came from the shared rounds under [Operational dashboards](#user-content-area-ops): Sort by, Zoomed trends, Status ranges, Low volume and No statistics terms, so this dashboard's own changes start at v1.6.
 
 #### Details
+
+<a name="launch-v1-7"></a>
+
+<details>
+<summary><b>v1.7 &middot; Who contacted about each launch, told as a story</b> &nbsp;(5 changes)</summary>
+
+**What I noticed:** "Who contacted about it, and how" was three tables: persona, channel and complaints, each with contacts, share, usual share and difference. The story was there, for example that Small Business Owners made a third of the Business Rewards Credit Card's contacts against 9% usually, but you had to find it in the numbers. I asked for mockups and chose Option A, a usual dot and a launch dot on each row (the others were "× usual" bars, before-and-after stacked bars, and big numbers above the tables). I then asked for the launch dot to be an arrow, so it shows which way the share moved, and for the less-than-usual arrow to be a different color from the gray dot. I chose teal from light blue, teal and orange.
+
+| Change | Why | Type |
+|---|---|---|
+| **A three-line headline,** written from the figures for each launch. For the Business Rewards Credit Card: "**Who:** Small Business Owners, who it was aimed at, made 1 in 3 of its contacts (33%), 3.6× their usual share." "**How:** More by email (19% against 8%) and secure message (6% against 3%), and less by chat (31% against 45%)." "**Complaints:** 10 complaints, all about account opening." Channels count as more or less at 3 points or more. Launches aimed at all customers get their own "Who" sentence, and high severity is given only for 30 complaints or more | The reader gets the answer before the chart. Each line is a whole sentence, ready for translation | Storytelling |
+| **Arrows from the usual share to the launch's share** for every persona and channel: a gray dot at the usual share, and an arrow to the share of the launch's contacts, blue for more than usual and teal for less. Under 1 point, a small tick at the dot instead. Rows stay in order of launch contacts, largest first; the difference is at the end of each row, bold at 3 points or more | The length and direction of each arrow show how far and which way each group moved, without reading the numbers. Teal is clearly different from the gray dot and the blue arrows, and isn't a status color, since fewer contacts from a group isn't good or bad in itself | Storytelling |
+| **Target personas are tagged** "TARGET" in purple beside their names, with a key below the charts (not for the launch aimed at all customers) | Shows at once whether the launch reached who it was meant for | Clarity |
+| **Pointing to a row shows its figures:** the share of the launch's contacts and the count, the usual share and the difference | The exact numbers are there without crowding the chart | Clarity |
+| **"View as table" shows the previous tables,** including complaints by category and high severity; the CSV is unchanged | Every number is still one click away, and the chart has a text alternative | Consistency |
+
+**How it was checked:** in the browser for all 16 launches, including those with one, two and three target personas and the one aimed at all customers; the table view and back, the hover notes, light and dark mode; no console errors. The figures match the table view. The Home page picture stops above this card, so it didn't change.
+
+The footer version is now v1.7.
+
+</details>
 
 <a name="launch-v1-6"></a>
 
