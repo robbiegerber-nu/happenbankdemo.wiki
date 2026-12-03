@@ -42,10 +42,10 @@
 | [**Performance Driver Explorer**](#user-content-area-drivers) | **5** | 5 | Making the drill-down trail appear only when there's somewhere to go back to, making the waterfall chart read as a walk of a named metric, and showing the change on the small panels in time order |
 | [**Forecasting & Staffing**](#user-content-area-forecast) | **19** | 46 | A first version that walks through the forecast, handle time, Erlang C and shrinkage, with every input linked to the answer |
 | [**Process Stability Monitor**](#user-content-area-stability) | **5** | 12 | Explaining the σ limits, why they step in and out, how long the baseline is, which points each count counts, and which way each signal points |
-| [**Customer Experience**](#user-content-area-cx) | **3** | 7 | Making the results-by-group table readable for business users: what each gap means, what each group is worth to the overall result, what the counts count, and which changes are clear |
+| [**Customer Experience**](#user-content-area-cx) | **4** | 12 | Making the tables readable for business users: what each gap means, what each group or problem is worth to the overall result, what the counts count, and which changes are clear |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **27** | 74 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **155** | **351** | |
+| **Total** | **156** | **356** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -2226,7 +2226,7 @@ The σ symbol stays in the title, the limit labels and the key, which are short 
 
 ### Customer Experience
 
-**3 iterations · 7 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/cx.html)
+**4 iterations · 12 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/cx.html)
 
 How customers feel, and what drives it: satisfaction, NPS, first contact resolution and four more measures over 13 months, each group's pull on the overall result, what goes with higher scores, comment themes, and complaints by category, cause and severity.
 
@@ -2235,10 +2235,41 @@ How customers feel, and what drives it: satisfaction, NPS, first contact resolut
 | [**v1.10**](#user-content-cx-v1-10) | I found three columns of the "by contact reason" table hard to read for business users: "Reading", "Pull on overall" and "n" | The gap and whether it's clear share one column; "Effect on overall CSAT" is in points, with a hover sentence and a key; a takeaway line names the biggest drag; "n" is "Surveys" or "Contacts" | 4 |
 | [**v1.11**](#user-content-cx-v1-11) | Every row in the "vs prior month" column said "within chance". I asked why, and whether it meant anything | Changes that aren't clear are gray with no label; clear ones keep "Improved" or "Slipped"; the note says how big a change a typical group needs | 2 |
 | [**v1.12**](#user-content-cx-v1-12) | I found the note's sentence on "No clear difference" confusing: "…that it could be" left the reader to work out what "it" was | The sentence says it outright: the gap could just be everyday ups and downs, because it is small or based on few surveys | 1 |
+| [**v1.13**](#user-content-cx-v1-13) | I liked the story in "What goes with higher scores", but "Share that did not" and "Overall if all matched" were hard to follow, and I asked for a clarity check of the whole table | Rows name the problem; columns read how often → score when it happened and when it didn't → gap → effect on overall, as in the table above; a takeaway line; a note that the effects overlap; a full CSV | 5 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 to 1.9 came from the shared rounds under [Operational dashboards](#user-content-area-ops), among them Month clicks, Temporary month clicks, Picked dates, No statistics terms and Picked from a list, so this dashboard's own changes start at v1.10.
 
 #### Details
+
+<a name="cx-v1-13"></a>
+
+<details>
+<summary><b>v1.13 &middot; What goes with lower scores, in plain words</b> &nbsp;(5 changes)</summary>
+
+**What I noticed:** two columns, "Share that did not" and "Overall if all matched", were hard to understand, so I asked for a check of the whole table. It found seven problems:
+- Row names mixed good outcomes ("Resolved on first contact") with missing bad ones ("Not transferred"), so "When it did not" on "Not transferred" meant *was* transferred.
+- "Share that did not" didn't say what didn't happen.
+- "Overall if all matched" was the same idea as "Effect on overall" in the table above (how often × the gap: 23.9% × 34.6 = 8.3 pts), under another name.
+- The five "+" figures added to 14 pts, which would put CSAT at 97%. They overlap, and nothing said so.
+- How often and what it costs were at the far right.
+- "Difference" still said "within chance".
+- The CSV left out the share and overall columns.
+
+I mocked up a fix (docs/_mockup-cx-goeswith.html) and chose it.
+
+| Change | Why | Type |
+|---|---|---|
+| **Rows name what went wrong:** Not resolved on first contact · Contacted us again within 7 days · Answered after the service level · Transferred · Escalated. The title is "What goes with lower scores: CSAT" ("a harder experience" for effort) | "When it happened" always means the problem: no double negatives | Clarity |
+| **Columns read as the story:** How often (share of surveys) → CSAT when it happened → When it didn't → Gap (−34.6 pts) → Effect on overall CSAT. Sorted by how often, most first, as the [sorting rule](Dashboard-Style-Guide) asks, and the subtitle says so | The two facts a reader needs first are no longer at the far right, and the order is easy to see | Clarity |
+| **"Overall if all matched" is "Effect on overall CSAT"** (−8.3 pts), with the same bar, key and hover as the table above: "Surveys where this happened take 8.3 pts off overall CSAT. If they had scored like the rest, overall would be 91.7%." Gaps that aren't clear say "No clear difference" | One name and one look for one idea across the page | Consistency |
+| **A takeaway line above the table:** "Not resolved on first contact goes with the biggest drop: it happened on 23.9% of surveys, which scored 34.6 pts lower, taking 8.3 pts off overall CSAT." It names the largest clear effect | The main point without reading the columns | Clarity |
+| **The note says the effects overlap and can't be added up**, and that fixing a problem may not win back all of its effect, because they show what goes together, not causes. The CSV now has every column: share, both scores and counts, gap, effect and whether the gap is clear | Stops readers adding the effects or reading them as a promise; the download matches the table | Accuracy |
+
+Also fixed: the subtitle on non-survey measures said "because fcr isn't a survey score"; it now keeps short names in capitals ("FCR"). The footer version is now v1.13. The landing page picture shows only the tiles, so it didn't need regenerating.
+
+**How it was checked:** in the browser, CSAT, NPS, effort score, and FCR and repeat contacts (which show CSAT), with the hover, at desktop and phone widths, in light and dark mode; no console errors.
+
+</details>
 
 <a name="cx-v1-12"></a>
 
