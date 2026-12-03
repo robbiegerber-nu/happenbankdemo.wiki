@@ -43,10 +43,10 @@
 | [**Forecasting & Staffing**](#user-content-area-forecast) | **19** | 46 | A first version that walks through the forecast, handle time, Erlang C and shrinkage, with every input linked to the answer |
 | [**Process Stability Monitor**](#user-content-area-stability) | **5** | 12 | Explaining the σ limits, why they step in and out, how long the baseline is, which points each count counts, and which way each signal points |
 | [**Customer Experience**](#user-content-area-cx) | **12** | 31 | Making each card tell its story in business language: what each gap means, what each group or problem is worth to the overall result, which changes are clear, who isn't satisfied, and why |
-| [**Customer & Persona Insights**](#user-content-area-personas) | **2** | 6 | Explaining what each column, persona and segment means, without adding clutter |
+| [**Customer & Persona Insights**](#user-content-area-personas) | **3** | 10 | Explaining what each column, persona and segment means, and what each group is compared with, without adding clutter |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **27** | 74 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **166** | **381** | |
+| **Total** | **167** | **385** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -2498,7 +2498,7 @@ The CSV columns are now `effect_on_overall`, `clearly_different` and `surveys` o
 
 ### Customer & Persona Insights
 
-**2 iterations · 6 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/personas.html)
+**3 iterations · 10 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/personas.html)
 
 Who contacts us most, how, and who has the worst experience: eight measures by persona, segment, age band and digital enrollment, each group against the rest, with the reasons behind each gap.
 
@@ -2506,10 +2506,31 @@ Who contacts us most, how, and who has the worst experience: eight measures by p
 |---|---|---|:---:|
 | [**v1.7**](#user-content-personas-v1-7) | Many column names were familiar, but a newer reader might not know what Reach or FCR meant, what each persona stood for, or what the segments were | Hover or tap notes on every column heading and on each persona, segment and digital-enrollment name: what it means, who is in it, and for segments what the name usually means at a bank | 5 |
 | [**v1.8**](#user-content-personas-v1-8) | I found the last sentence of the segment notes, "Happen Bank's data doesn't record its own definition", unnecessary | The sentence is gone; "In banking, … usually means" already says it's the usual meaning | 1 |
+| [**v1.9**](#user-content-personas-v1-9) | I didn't think it was clear what the group table compared each value with | One comparison in plain words: "compared with all customers" in the title, a short description, the All customers row moved to the top and shaded, and a hover note on each small number | 4 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 to 1.6 came from the shared rounds under [Operational dashboards](#user-content-area-ops): Sort by, Zoomed trends, Persona line, Dates on axes, Status ranges, Low volume and Picked from a list, so this dashboard's own changes start at v1.7.
 
 #### Details
+
+<a name="personas-v1-9"></a>
+
+<details>
+<summary><b>v1.9 &middot; What each group is compared with</b> &nbsp;(4 changes)</summary>
+
+**What I noticed:** in "Each group against the rest", I couldn't tell what the numbers were compared with. The table made two comparisons without saying which was which: the small number under each value was the difference from the "All shown" row at the bottom, but the ◆ and ▲ marks tested each group against everyone else, which is what the title's "the rest" meant. The two always point the same way, so readers only need one idea: compared with all customers.
+
+| Change | Why | Type |
+|---|---|---|
+| **The title says what the comparison is:** "Each segment compared with all customers" (or persona, age band, or "Enrolled and not enrolled customers"). With other filters on, it ends "compared with all customers shown" | "Against the rest" named a comparison the small numbers didn't use | Clarity |
+| **The description is short sentences:** "The small number under each value is the gap to All customers, the first row. ▲ clearly better, ◆ clearly worse; no mark means the gap could be everyday ups and downs. Sorted by customers, most first. Click a row to filter the page." | It replaces a long line joined by dots, and drops "the rest" and "beyond chance". The "clearly" wording matches Customer Experience | Clarity |
+| **The comparison row is first, shaded, and called "All customers"** ("All shown" with other filters on). It was the last row | Readers see what everything is compared with before they read the groups, and it no longer scrolls out of view below them | Usability |
+| **Each small number has a hover note,** for example "Mass, CSAT: 83.4%, against 83.7% for all customers (−0.3 pts). Clearly worse than everyone else (84.6%)." Unmarked gaps say "No clear difference." There is no underline, so the table looks the same | A small gap can still be clear for a large group: Mass is 73% of customers, so it pulls the overall figure toward itself. Giving everyone else's figure shows why | Clarity |
+
+**How it was checked:** in the browser, by segment with no filters and with a persona picked (title, description and "All shown"), every hover note on the Mass row, light and dark mode, and phone width. The test behind the marks didn't change. No console errors.
+
+The footer version is now v1.9. The landing page picture shows the trend charts, not this table, so it didn't change.
+
+</details>
 
 <a name="personas-v1-8"></a>
 
