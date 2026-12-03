@@ -43,10 +43,10 @@
 | [**Forecasting & Staffing**](#user-content-area-forecast) | **19** | 46 | A first version that walks through the forecast, handle time, Erlang C and shrinkage, with every input linked to the answer |
 | [**Process Stability Monitor**](#user-content-area-stability) | **5** | 12 | Explaining the σ limits, why they step in and out, how long the baseline is, which points each count counts, and which way each signal points |
 | [**Customer Experience**](#user-content-area-cx) | **12** | 31 | Making each card tell its story in business language: what each gap means, what each group or problem is worth to the overall result, which changes are clear, who isn't satisfied, and why |
-| [**Customer & Persona Insights**](#user-content-area-personas) | **3** | 10 | Explaining what each column, persona and segment means, and what each group is compared with, without adding clutter |
+| [**Customer & Persona Insights**](#user-content-area-personas) | **4** | 13 | Explaining what each column, persona and segment means, and what each group and chart line is compared with, without adding clutter |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **27** | 74 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **167** | **385** | |
+| **Total** | **168** | **388** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -2498,7 +2498,7 @@ The CSV columns are now `effect_on_overall`, `clearly_different` and `surveys` o
 
 ### Customer & Persona Insights
 
-**3 iterations · 10 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/personas.html)
+**4 iterations · 13 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/personas.html)
 
 Who contacts us most, how, and who has the worst experience: eight measures by persona, segment, age band and digital enrollment, each group against the rest, with the reasons behind each gap.
 
@@ -2507,10 +2507,30 @@ Who contacts us most, how, and who has the worst experience: eight measures by p
 | [**v1.7**](#user-content-personas-v1-7) | Many column names were familiar, but a newer reader might not know what Reach or FCR meant, what each persona stood for, or what the segments were | Hover or tap notes on every column heading and on each persona, segment and digital-enrollment name: what it means, who is in it, and for segments what the name usually means at a bank | 5 |
 | [**v1.8**](#user-content-personas-v1-8) | I found the last sentence of the segment notes, "Happen Bank's data doesn't record its own definition", unnecessary | The sentence is gone; "In banking, … usually means" already says it's the usual meaning | 1 |
 | [**v1.9**](#user-content-personas-v1-9) | I didn't think it was clear what the group table compared each value with | One comparison in plain words: "compared with all customers" in the title, a short description, the All customers row moved to the top and shaded, and a hover note on each small number | 4 |
+| [**v1.10**](#user-content-personas-v1-10) | On the small trend charts, a segment sat above the "All shown" line. I couldn't see how a group could be higher than all of them | The gray line is "All customers together", the subtitle says it's the same line in every chart and that groups above it raise the overall figure, and "All shown" is "All customers" everywhere on the page | 3 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 to 1.6 came from the shared rounds under [Operational dashboards](#user-content-area-ops): Sort by, Zoomed trends, Persona line, Dates on axes, Status ranges, Low volume and Picked from a list, so this dashboard's own changes start at v1.7.
 
 #### Details
+
+<a name="personas-v1-10"></a>
+
+<details>
+<summary><b>v1.10 &middot; What the gray line is</b> &nbsp;(3 changes)</summary>
+
+**What I noticed:** on "Repeat contact rate by segment, 13 months", Small Business ran above the "All shown" line. "All shown" read like a total, and a part can't be bigger than its total. The line is the rate for all customers together, a weighted average, so some groups sit above it and some below.
+
+| Change | Why | Type |
+|---|---|---|
+| **The subtitle explains the lines:** "Blue is each segment; gray is all customers together, the same line in every chart. A segment above the gray line raises the overall figure, and one below lowers it." It's in short sentences, and the notes on reach and contact rate are sentences too | Says outright that the gray line is an overall figure groups can be above or below | Clarity |
+| **The key says "Segment" (or Persona, Age band, Group) and "All customers together",** not "Group" and "All shown" | Names both lines in the reader's terms | Clarity |
+| **"All shown" is "All customers" everywhere on the page** when no other filter is on: the trend table, chart hover notes, spoken labels and "How often customers contact". With another filter on, it stays "All shown" | Matches the "All customers" row added in v1.9, so one name means one thing | Consistency |
+
+**How it was checked:** in the browser, repeat contacts by segment: subtitle, key, hover and spoken labels, and the "How often" table. No console errors.
+
+The footer version is now v1.10. The landing page picture shows the trend charts' key, so it was regenerated.
+
+</details>
 
 <a name="personas-v1-9"></a>
 
