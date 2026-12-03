@@ -43,10 +43,10 @@
 | [**Forecasting & Staffing**](#user-content-area-forecast) | **19** | 46 | A first version that walks through the forecast, handle time, Erlang C and shrinkage, with every input linked to the answer |
 | [**Process Stability Monitor**](#user-content-area-stability) | **5** | 12 | Explaining the σ limits, why they step in and out, how long the baseline is, which points each count counts, and which way each signal points |
 | [**Customer Experience**](#user-content-area-cx) | **12** | 31 | Making each card tell its story in business language: what each gap means, what each group or problem is worth to the overall result, which changes are clear, who isn't satisfied, and why |
-| [**Customer & Persona Insights**](#user-content-area-personas) | **8** | 22 | Explaining what each column, persona and segment means, and what each group and chart line is compared with, without adding clutter |
+| [**Customer & Persona Insights**](#user-content-area-personas) | **9** | 24 | Explaining what each column, persona and segment means, and what each group and chart line is compared with, without adding clutter |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **27** | 74 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **172** | **397** | |
+| **Total** | **173** | **399** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -2498,7 +2498,7 @@ The CSV columns are now `effect_on_overall`, `clearly_different` and `surveys` o
 
 ### Customer & Persona Insights
 
-**8 iterations · 22 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/personas.html)
+**9 iterations · 24 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/personas.html)
 
 Who contacts us most, how, and who has the worst experience: eight measures by persona, segment, age band and digital enrollment, each group against the rest, with the reasons behind each gap.
 
@@ -2512,10 +2512,29 @@ Who contacts us most, how, and who has the worst experience: eight measures by p
 | [**v1.12**](#user-content-personas-v1-12) | After I clicked Reset, the Customer satisfaction tile was still outlined as selected. I wanted the default view clear of all selections | No tile is selected at first or after Reset; the cards below show customer satisfaction until a tile is clicked, and clicking the selected tile again clears it | 2 |
 | [**v1.13**](#user-content-personas-v1-13) | Nothing said the cards at the top could be clicked to change the tables and charts below, and nothing in the sticky bar showed when a measure was picked | A line above the cards says what clicking one does; a picked measure gets a "Measure picked" chip in the sticky bar, beside any picked persona or segment | 2 |
 | [**v1.14**](#user-content-personas-v1-14) | I picked "Customers who contacted", but the trend charts showed contacts per 100 customers. The card and the chart didn't match | The trend charts show the picked measure for every card: reach by quarter, the rest by month | 1 |
+| [**v1.15**](#user-content-personas-v1-15) | Two cards were named differently from their table columns: "Customers who contacted" (Reach) and "Contacts per 100 customers a month" (Contact rate) | "Customers who contacted (reach)" and "Contact rate", with the full meaning of contact rate in its ⓘ popover and column note | 2 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 to 1.6 came from the shared rounds under [Operational dashboards](#user-content-area-ops): Sort by, Zoomed trends, Persona line, Dates on axes, Status ranges, Low volume and Picked from a list, so this dashboard's own changes start at v1.7.
 
 #### Details
+
+<a name="personas-v1-15"></a>
+
+<details>
+<summary><b>v1.15 &middot; Card names that match the table</b> &nbsp;(2 changes)</summary>
+
+**What I noticed:** the card called "Customers who contacted" is the group table's "Reach" column, and "Contacts per 100 customers a month" is its "Contact rate" column. Nothing tied them together.
+
+| Change | Why | Type |
+|---|---|---|
+| **The card reads "Customers who contacted (reach)".** The same name is used in the "Measure picked" chip, the line above the cards, the trend title and the ⓘ popover | Readers can match the card to the Reach column in the table | Clarity |
+| **"Contacts per 100 customers a month" is now "Contact rate"** on the card, chip, line above the cards and trend title. Its ⓘ popover and column note keep the full meaning: "Contacts per 100 customers a month: how many times identified customers contacted us, for every 100 customers on the books. No target; it shows who needs help most often." | The card matches the table column and is short, and the long name is one click or hover away | Clarity |
+
+**How it was checked:** in the browser, with reach and then contact rate picked: card, chip, line above the cards, trend title, popover and column note. On a desktop-width screen "Customers who contacted (reach)" fits on one line; on narrower ones it wraps to two. No console errors.
+
+The footer version is now v1.15. The landing page picture doesn't show the cards, so it didn't change.
+
+</details>
 
 <a name="personas-v1-14"></a>
 
