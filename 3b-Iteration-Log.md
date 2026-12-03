@@ -42,10 +42,10 @@
 | [**Performance Driver Explorer**](#user-content-area-drivers) | **5** | 5 | Making the drill-down trail appear only when there's somewhere to go back to, making the waterfall chart read as a walk of a named metric, and showing the change on the small panels in time order |
 | [**Forecasting & Staffing**](#user-content-area-forecast) | **19** | 46 | A first version that walks through the forecast, handle time, Erlang C and shrinkage, with every input linked to the answer |
 | [**Process Stability Monitor**](#user-content-area-stability) | **5** | 12 | Explaining the σ limits, why they step in and out, how long the baseline is, which points each count counts, and which way each signal points |
-| [**Customer Experience**](#user-content-area-cx) | **10** | 26 | Making each card tell its story in business language: what each gap means, what each group or problem is worth to the overall result, which changes are clear, who isn't satisfied, and why |
+| [**Customer Experience**](#user-content-area-cx) | **11** | 30 | Making each card tell its story in business language: what each gap means, what each group or problem is worth to the overall result, which changes are clear, who isn't satisfied, and why |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **27** | 74 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **162** | **370** | |
+| **Total** | **163** | **374** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -2226,7 +2226,7 @@ The σ symbol stays in the title, the limit labels and the key, which are short 
 
 ### Customer Experience
 
-**10 iterations · 26 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/cx.html)
+**11 iterations · 30 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/cx.html)
 
 How customers feel, and what drives it: satisfaction, NPS, first contact resolution and four more measures over 13 months, each group's pull on the overall result, what goes with higher scores, comment themes, and complaints by category, cause and severity.
 
@@ -2242,10 +2242,33 @@ How customers feel, and what drives it: satisfaction, NPS, first contact resolut
 | [**v1.17**](#user-content-cx-v1-17) | "What customers said" had no headline or story, its CSAT column was always 100% or 0%, and I didn't know what CES stood for | Themes grouped under satisfied, neutral and dissatisfied, with a takeaway line; the CSAT column removed; "Effort score (CES)" explained; unclear changes gray | 4 |
 | [**v1.18**](#user-content-cx-v1-18) | I hadn't known what CES stood for. The tiles gave full names and the tables gave short ones, with nothing tying them together | The tiles show each short name ("CSAT · Target ≥ 80.0%"); table headings with a short name show the full name under it; the "What goes with" title spells it out | 3 |
 | [**v1.19**](#user-content-cx-v1-19) | When I scrolled "What customers said", the answer-group row slid under the column headers and the two overlapped | Group rows now scroll with the table, and the headers stay clean | 1 |
+| [**v1.20**](#user-content-cx-v1-20) | "Complaints by category" said "within chance" on every row and had no headline. I asked what the story was | A takeaway line: where complaints come from, which are most serious, which are slowest to close, and whether any changed clearly. Unclear changes are gray, with no "within chance" line; the note says what high severity means | 4 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 to 1.9 came from the shared rounds under [Operational dashboards](#user-content-area-ops), among them Month clicks, Temporary month clicks, Picked dates, No statistics terms and Picked from a list, so this dashboard's own changes start at v1.10.
 
 #### Details
+
+<a name="cx-v1-20"></a>
+
+<details>
+<summary><b>v1.20 &middot; Complaints, with a story</b> &nbsp;(4 changes)</summary>
+
+**What I noticed:** every row of "vs prior month" on "Complaints by category" said "within chance", the same problem v1.11 fixed in the by-group table. The card also had ten columns and no headline, so I asked what its story was.
+
+**What the data says (Oct 2026):** three categories make up 84% of complaints, and Fees & Charges alone is about 2 in 5. Fraud & Disputes complaints are the most serious: 22% are high severity, about twice the 10% average. Cards & Payments complaints are the slowest to close: 56% closed within 7 days, against 65% overall. No category changed clearly from Sep 2026.
+
+| Change | Why | Type |
+|---|---|---|
+| **A takeaway line above the table** that tells that story for whichever view is picked. By category, root cause or channel: the three largest and their share, the biggest one as a plain fraction, the most serious (if its high-severity share is at least 1.5 times the average), the slowest to close (if it is at least 7 points behind overall), and any clear change. By severity: how many complaints were high severity, and how much longer they take to close. Groups with fewer than 30 complaints are left out of "most serious" and "slowest" | The reader gets the point before reading ten columns | Clarity |
+| **Unclear changes are gray**, with no "within chance" line under them, as in the by-group table since v1.11. Clear changes keep "Improved" or "Slipped". The column heading says what is compared: "change in per 1,000" | Only real changes stand out | Clarity |
+| **The note says what gray means:** "Gray changes are too small to tell apart from everyday ups and downs." | The same words as the other cards | Clarity |
+| **The note says what severity means:** "Severity is how serious the complaint is: High means the customer lost money, couldn't get to their account, or the bank faces legal risk." I asked what high severity meant; the data only labels each complaint Low, Medium or High, so this is the usual meaning at a bank | The takeaway and a column lean on "high severity", and nothing on the page said what it was | Clarity |
+
+Compared with the same month last year, the line names the clear changes, for example "Chat rose clearly from Oct 2025 (+3.11 per 1,000 contacts)". The footer version is now v1.20. The landing page picture shows the tiles and the trend chart, so it didn't change.
+
+**How it was checked:** in the browser, all four views (category, root cause, severity, channel), compared with both the prior month and the same month last year. This caught a severity sentence that named low severity instead of high, and a borderline "slowest to close" (Callback, 60% against 65%); both were fixed. No console errors.
+
+</details>
 
 <a name="cx-v1-19"></a>
 
