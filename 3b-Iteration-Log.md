@@ -43,10 +43,10 @@
 | [**Forecasting & Staffing**](#user-content-area-forecast) | **19** | 46 | A first version that walks through the forecast, handle time, Erlang C and shrinkage, with every input linked to the answer |
 | [**Process Stability Monitor**](#user-content-area-stability) | **5** | 12 | Explaining the σ limits, why they step in and out, how long the baseline is, which points each count counts, and which way each signal points |
 | [**Customer Experience**](#user-content-area-cx) | **12** | 31 | Making each card tell its story in business language: what each gap means, what each group or problem is worth to the overall result, which changes are clear, who isn't satisfied, and why |
-| [**Customer & Persona Insights**](#user-content-area-personas) | **10** | 28 | Explaining what each column, persona and segment means, and what each group and chart line is compared with, without adding clutter |
+| [**Customer & Persona Insights**](#user-content-area-personas) | **11** | 30 | Explaining what each column, persona and segment means, and what each group and chart line is compared with, without adding clutter |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **27** | 74 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **174** | **403** | |
+| **Total** | **175** | **405** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -2498,7 +2498,7 @@ The CSV columns are now `effect_on_overall`, `clearly_different` and `surveys` o
 
 ### Customer & Persona Insights
 
-**10 iterations · 28 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/personas.html)
+**11 iterations · 30 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/personas.html)
 
 Who contacts us most, how, and who has the worst experience: eight measures by persona, segment, age band and digital enrollment, each group against the rest, with the reasons behind each gap.
 
@@ -2514,10 +2514,29 @@ Who contacts us most, how, and who has the worst experience: eight measures by p
 | [**v1.14**](#user-content-personas-v1-14) | I picked "Customers who contacted", but the trend charts showed contacts per 100 customers. The card and the chart didn't match | The trend charts show the picked measure for every card: reach by quarter, the rest by month | 1 |
 | [**v1.15**](#user-content-personas-v1-15) | Two cards were named differently from their table columns: "Customers who contacted" (Reach) and "Contacts per 100 customers a month" (Contact rate) | "Customers who contacted (reach)" and "Contact rate", with the full meaning of contact rate in its ⓘ popover and column note | 2 |
 | [**v1.16**](#user-content-personas-v1-16) | On "How each group contacts", I didn't know how Phone and Callback differed, and the preferred-channel line under the chart was hard to read | Hover notes on each channel in the key; each persona's preferred channel beside its bar ("Prefers chat"); a note that the preference is a definition and the bars show what they actually used | 4 |
+| [**v1.17**](#user-content-personas-v1-17) | The "Prefers" labels disappeared when the chart was shown by segment | Every grouping gets a "Prefers" label: for segments, age bands and digital groups, it's the channel most of their customers' personas are defined as preferring | 2 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 to 1.6 came from the shared rounds under [Operational dashboards](#user-content-area-ops): Sort by, Zoomed trends, Persona line, Dates on axes, Status ranges, Low volume and Picked from a list, so this dashboard's own changes start at v1.7.
 
 #### Details
+
+<a name="personas-v1-17"></a>
+
+<details>
+<summary><b>v1.17 &middot; "Prefers" for every grouping</b> &nbsp;(2 changes)</summary>
+
+**What I noticed:** after v1.16, "Prefers chat" and the other labels showed beside each persona's bar, but disappeared when the chart was shown by segment, age band or digital enrollment.
+
+| Change | Why | Type |
+|---|---|---|
+| **Every group's bar has a "Prefers" label,** in the chart, its hover note and the table view. For a segment, age band or digital group, it's the preferred channel shared by most of its customers' personas, for the picked quarter. The hover note gives the share, for example Mass: "Prefers phone: 58% of its customers belong to personas defined as preferring phone" | The labels work the same way whichever grouping is picked. Only personas have a defined preference, so other groups take theirs from the personas their customers belong to. Mass customers mostly prefer phone but used chat most in Q3 2026 (50% against 41%) | Consistency |
+| **The note under the chart explains it for each grouping:** "'Prefers' is the channel most customers in each segment are expected to prefer, based on the personas they belong to. It is not a measured result. The bars show the channels they actually used." On narrow screens, it says to point to or tap a bar | People can see where the label comes from without opening a hover note | Clarity |
+
+**How it was checked:** in the browser by persona, segment, age band and digital enrollment (a label beside every bar), the hover notes and the note under the chart. No new console errors.
+
+The footer version is now v1.17. The landing page picture doesn't show this card, so it didn't change.
+
+</details>
 
 <a name="personas-v1-16"></a>
 
