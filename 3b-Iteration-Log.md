@@ -44,10 +44,10 @@
 | [**Process Stability Monitor**](#user-content-area-stability) | **5** | 12 | Explaining the σ limits, why they step in and out, how long the baseline is, which points each count counts, and which way each signal points |
 | [**Customer Experience**](#user-content-area-cx) | **12** | 31 | Making each card tell its story in business language: what each gap means, what each group or problem is worth to the overall result, which changes are clear, who isn't satisfied, and why |
 | [**Customer & Persona Insights**](#user-content-area-personas) | **15** | 45 | Explaining what each column, persona and segment means, and what each group and chart line is compared with, without adding clutter |
-| [**Product Launch Impact**](#user-content-area-launch) | **2** | 9 | Making it clear which launch is shown and that you can open another, and telling who each launch reached as a story |
+| [**Product Launch Impact**](#user-content-area-launch) | **3** | 13 | Making it clear which launch is shown and that you can open another, and telling who each launch reached and how it compared with its plan as stories |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **27** | 74 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **181** | **429** | |
+| **Total** | **182** | **433** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -2816,7 +2816,7 @@ The footer version is now v1.7. The landing page picture shows the small trend c
 
 ### Product Launch Impact
 
-**2 iterations · 9 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/launch.html)
+**3 iterations · 13 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/launch.html)
 
 What happens after a launch, and for how long: 16 launches, weekly from 8 weeks before to week 12, with volume against expected (seasons removed), handle time, resolution, satisfaction, repeats and service level, mix effects and overlapping launches, and planned impact against what happened.
 
@@ -2824,10 +2824,31 @@ What happens after a launch, and for how long: 16 launches, weekly from 8 weeks 
 |---|---|---|:---:|
 | [**v1.6**](#user-content-launch-v1-6) | It wasn't clear which launch was shown (AI Chat Assistant), or that you could pick another: the name was only in a gray line under a general title, and the menu was a small "Launch" box | The launch name is in the page title, in blue; a timeline of all 16 launches with the shown one filled and named, a click on any other opens it, and Earlier and Later buttons; the menu is labelled "Launch shown". Chosen from four mockups (Option C) | 4 |
 | [**v1.7**](#user-content-launch-v1-7) | "Who contacted about it, and how" was three plain tables you had to read cell by cell to see whether the launch reached the customers it was aimed at | A three-line headline (who, how, complaints); for each persona and channel, an arrow from its usual share to its share of the launch's contacts, blue for more and teal for less; target personas tagged; the tables one click away. Chosen from four mockups (Option A, with arrows) | 5 |
+| [**v1.8**](#user-content-launch-v1-8) | "Planned impact against what happened" was a chart of unnamed dots: you had to hover each one to know which launch it was, and nothing said whether the plan had been right | A two-line headline (how many launches peaked in line with their plan, and the surprises); one card per planned level with its typical peak, range, a strip of dots and its launches named and clickable; surprises in purple. Chosen from four mockups (Option D) and four headline wordings (1) | 4 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 to 1.5 came from the shared rounds under [Operational dashboards](#user-content-area-ops): Sort by, Zoomed trends, Status ranges, Low volume and No statistics terms, so this dashboard's own changes start at v1.6.
 
 #### Details
+
+<a name="launch-v1-8"></a>
+
+<details>
+<summary><b>v1.8 &middot; Planned impact against what happened, told as a story</b> &nbsp;(4 changes)</summary>
+
+**What I noticed:** the card plotted each launch's peak week in a row for its planned impact (Low, Medium, High, Very High), but the dots had no names, so you had to hover each one to know which launch it was. Nothing said whether the planned impact had been a good guide, or which launches had surprised us. I asked for mockups and chose Option D, one card per planned level (the others were today's rows with names and ranges, all launches ranked by peak, and a grid of planned against how each launch behaved), with headline 1 of four wordings.
+
+| Change | Why | Type |
+|---|---|---|
+| **A two-line headline,** written from the figures: "**The plan was a good guide:** 14 of 16 launches peaked in line with the impact planned for them. Typical peaks: low +46%, medium +119%, high +179%, very high +193%." and "**Surprises:** Fee Schedule Change (planned high) peaked like a very high launch (+230%); Small Business Digital Onboarding (planned medium) peaked like a low launch (+66%)." | The reader gets the answer first. It updates as launches are added | Storytelling |
+| **One card per planned level,** Low to Very High: the number of launches, the typical peak in big numbers, the range, and a small strip of the launches' peaks on the same 0% to +250% scale in every card. The level with one launch says "peak of its one launch" instead of a range | Answers "what should we expect if we plan a launch at this level?" | Storytelling |
+| **Every launch is named in its card,** largest peak first, with its peak. Clicking a name or a dot opens that launch; the shown launch is in bold and ringed on its strip; pointing to a dot gives its date, planned impact and peak week | No more hovering to find out which dot is which, and names are keyboard buttons | Clarity |
+| **Surprises are purple,** in the list ("· like very high") and on the strip, and a note under the cards explains the rule in plain words: typical is the middle launch's peak for its level, and a launch "peaked like" another level when its peak is closer to that level's typical peak than to its own | Makes the launches that didn't behave as planned stand out, and says how they were picked | Clarity |
+
+**How it was checked:** in the browser: clicking names and dots opens the launch and updates the bold name and ring; hover notes; light and dark mode; no console errors. The figures match the All launches table. The Home page picture stops above this card, so it didn't change.
+
+The footer version is now v1.8.
+
+</details>
 
 <a name="launch-v1-7"></a>
 
