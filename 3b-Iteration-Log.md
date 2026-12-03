@@ -41,10 +41,10 @@
 | [**Agent & Team Coaching**](#user-content-area-coaching) | **12** | 12 | Making the guide to the page easy to find and understand, showing that agents can be clicked, and plainer column names |
 | [**Performance Driver Explorer**](#user-content-area-drivers) | **5** | 5 | Making the drill-down trail appear only when there's somewhere to go back to, making the waterfall chart read as a walk of a named metric, and showing the change on the small panels in time order |
 | [**Forecasting & Staffing**](#user-content-area-forecast) | **19** | 46 | A first version that walks through the forecast, handle time, Erlang C and shrinkage, with every input linked to the answer |
-| [**Process Stability Monitor**](#user-content-area-stability) | **4** | 10 | Explaining the σ limits, why they step in and out, how long the baseline is, and which points each count counts |
+| [**Process Stability Monitor**](#user-content-area-stability) | **5** | 12 | Explaining the σ limits, why they step in and out, how long the baseline is, which points each count counts, and which way each signal points |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **26** | 73 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **150** | **341** | |
+| **Total** | **151** | **343** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -2105,7 +2105,7 @@ The page is in the Data menu, has a card and picture on the landing page (tools/
 
 ### Process Stability Monitor
 
-**4 iterations · 10 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/stability.html)
+**5 iterations · 12 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/stability.html)
 
 Tells a real change from normal variation: control charts for 17 KPIs, with limits from 1.0 to 3.0 sigma, run rules, small panels by queue or other dimension, and weekly or daily points.
 
@@ -2115,10 +2115,31 @@ Tells a real change from normal variation: control charts for 17 KPIs, with limi
 | [**v1.9**](#user-content-stability-v1-9) | I asked why the upper and lower limits on phone service level weren't straight lines. Nothing on the chart said they follow each week's call volume, and the calls behind each week weren't shown | A line under the chart explains why the limits step in and out; the hover and the table show each point's calls (or chats, surveys…) | 3 |
 | [**v1.10**](#user-content-stability-v1-10) | The baseline was shaded gray, but nothing said how many weeks it held. Adding the count showed 25 weeks in a band that held 26 points: the week of Apr 26 was shaded but not used | The band, subtitle and key give the baseline's length, and a week that starts before the period now counts in the baseline | 2 |
 | [**v1.11**](#user-content-stability-v1-11) | A queue panel said "3 outside", but I could see 5 red diamonds. I guessed the baseline points weren't counted, and asked for the count to show which points it meant | Baseline signals are drawn hollow and named in the key; hovering any count lists its points, enlarges them on the chart and says what it leaves out | 3 |
+| [**v1.12**](#user-content-stability-v1-12) | I asked whether run rules were using baseline weeks: 2 of the 23 counted signals came from a run that started in the baseline. Then I noticed "on one side" didn't say above or below | Runs that reach back into the baseline still count, and say so ("including 3 baseline weeks"); every signal says which way it points ("8 in a row above the center line") | 2 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 to 1.7 came from the shared rounds under [Operational dashboards](#user-content-area-ops), among them Zoomed trends, Dates on axes, Complete periods, Page help and Picked from a list, so this dashboard's own changes start at v1.8.
 
 #### Details
+
+<a name="stability-v1-12"></a>
+
+<details>
+<summary><b>v1.12 &middot; Signals that say which way, and where they started</b> &nbsp;(2 changes)</summary>
+
+**What I noticed:** on phone service level, the run rules seemed to include baseline weeks. Checking showed two things. The hollow rings in the gray band were baseline signals, which v1.11 already leaves uncounted. But the rules read every point in order, so a pattern could start in the baseline and finish in the period: May 31 and Jun 7, 2026 were flagged "8 in a row" because service level had been above the center since the week of Apr 12. Counting period weeks only would give 21 run-rule signals instead of 23. While looking at these, I also noticed "8 in a row on one side" didn't say whether the weeks were above or below the center line.
+
+**What I weighed:** cutting runs at the start of the period, or keeping them. Applying the rules to the unbroken sequence against the same center line is the usual practice, and cutting the run would hide a shift that was already under way until 8 period weeks had passed. I chose to keep them and say so.
+
+| Change | Why | Type |
+|---|---|---|
+| **A period signal whose pattern reaches back into the baseline says how far:** "8 in a row above the center line, including 3 baseline weeks" (May 31), "…including 2 baseline weeks" (Jun 7), "2 of 3 beyond 2σ above the center line, including 1 baseline week" (May 3). For "2 of 3", only the baseline weeks the pattern needs are counted. It shows in the point hover, the table, the count notes and the summary line; the page help explains it. The count stays at 23 | The reader can see why a week early in the period completes an 8-week run, without the rule changing | Clarity |
+| **Every signal says which way it points:** "Above the upper limit" or "Below the lower limit" instead of "Outside the limits"; "8 in a row above (or below) the center line" instead of "on one side"; "6 in a row rising (or falling)"; "2 of 3 beyond 2σ above (or below) the center line". Multiple rules are separated by semicolons. The page help's rule list uses the same words | Whether a metric shifted up or down is the first thing a reader needs; for handle time, "below the lower limit" means faster calls | Clarity |
+
+The footer version is now v1.12. The landing page picture shows the summary line, so it was regenerated.
+
+**How it was checked:** in the browser: phone service level's table and notes (May 3, May 10, May 31, Jun 7 and Jun 14, 2026; baseline weeks rising, falling and below the lower limit); handle time ("below the lower limit; 8 in a row below the center line"); the count stays 23 and the outside count 2; no console errors. A cached copy of the page first hid the change, so the page was reloaded fresh before checking.
+
+</details>
 
 <a name="stability-v1-11"></a>
 
