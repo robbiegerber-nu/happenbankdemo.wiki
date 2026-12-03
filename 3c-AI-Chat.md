@@ -66,7 +66,7 @@ Together they cover 24 KPIs.
 
 ## Charts
 
-Asked how something has changed, or for a chart, the chat can show one. **The AI chooses what to chart; the page draws it.** The AI never supplies a value, and can't change one.
+**A chart is shown whenever it helps, without being asked:** a line chart for a question about change over time, and a bar chart for a KPI split into three or more groups. A single figure, a comparison of two periods, and anything about teams get none. **The AI chooses what to chart; the page draws it.** The AI never supplies a value, and can't change one.
 
 | Chart | Use | Built to the same rules as the dashboards |
 |---|---|---|
@@ -252,6 +252,12 @@ Run 6 was asked in two parts, because it reached its $1 spending limit after 54 
 |---|---|---|
 | 7 | 55 of 61: every figure right, six wording or behavior problems | No overlap claimed unless the data lists one; no staffing split offered; "what happened after" a launch, never "affected"; a chart's values not repeated; times of day "not available here" |
 | 8 | 61 of 61 | – |
+
+**Charts became the default on December 2, 2026,** with three more questions, making 64: two that should get a chart without asking, and one that shouldn't.
+
+| Run | Passed | Main fixes after it |
+|---|---|---|
+| 9 | 64 of 64 | – |
 
 | Other checks | Result |
 |---|---|
