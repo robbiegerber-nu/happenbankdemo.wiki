@@ -42,10 +42,10 @@
 | [**Performance Driver Explorer**](#user-content-area-drivers) | **5** | 5 | Making the drill-down trail appear only when there's somewhere to go back to, making the waterfall chart read as a walk of a named metric, and showing the change on the small panels in time order |
 | [**Forecasting & Staffing**](#user-content-area-forecast) | **19** | 46 | A first version that walks through the forecast, handle time, Erlang C and shrinkage, with every input linked to the answer |
 | [**Process Stability Monitor**](#user-content-area-stability) | **5** | 12 | Explaining the σ limits, why they step in and out, how long the baseline is, which points each count counts, and which way each signal points |
-| [**Customer Experience**](#user-content-area-cx) | **4** | 12 | Making the tables readable for business users: what each gap means, what each group or problem is worth to the overall result, what the counts count, and which changes are clear |
+| [**Customer Experience**](#user-content-area-cx) | **5** | 13 | Making the tables readable for business users: what each gap means, what each group or problem is worth to the overall result, what the counts count, and which changes are clear |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **27** | 74 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **156** | **356** | |
+| **Total** | **157** | **357** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -2226,7 +2226,7 @@ The σ symbol stays in the title, the limit labels and the key, which are short 
 
 ### Customer Experience
 
-**4 iterations · 12 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/cx.html)
+**5 iterations · 13 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/cx.html)
 
 How customers feel, and what drives it: satisfaction, NPS, first contact resolution and four more measures over 13 months, each group's pull on the overall result, what goes with higher scores, comment themes, and complaints by category, cause and severity.
 
@@ -2236,10 +2236,28 @@ How customers feel, and what drives it: satisfaction, NPS, first contact resolut
 | [**v1.11**](#user-content-cx-v1-11) | Every row in the "vs prior month" column said "within chance". I asked why, and whether it meant anything | Changes that aren't clear are gray with no label; clear ones keep "Improved" or "Slipped"; the note says how big a change a typical group needs | 2 |
 | [**v1.12**](#user-content-cx-v1-12) | I found the note's sentence on "No clear difference" confusing: "…that it could be" left the reader to work out what "it" was | The sentence says it outright: the gap could just be everyday ups and downs, because it is small or based on few surveys | 1 |
 | [**v1.13**](#user-content-cx-v1-13) | I liked the story in "What goes with higher scores", but "Share that did not" and "Overall if all matched" were hard to follow, and I asked for a clarity check of the whole table | Rows name the problem; columns read how often → score when it happened and when it didn't → gap → effect on overall, as in the table above; a takeaway line; a note that the effects overlap; a full CSV | 5 |
+| [**v1.14**](#user-content-cx-v1-14) | I found the new note under "What goes with lower scores" confusing and asked for plain business language | Four short sentences: where problems are counted, what the effect means, don't add the rows up, and problems that go with lower scores don't always cause them | 1 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 to 1.9 came from the shared rounds under [Operational dashboards](#user-content-area-ops), among them Month clicks, Temporary month clicks, Picked dates, No statistics terms and Picked from a list, so this dashboard's own changes start at v1.10.
 
 #### Details
+
+<a name="cx-v1-14"></a>
+
+<details>
+<summary><b>v1.14 &middot; The note in plain business language</b> &nbsp;(1 change)</summary>
+
+**What I noticed:** the v1.13 note was accurate but hard going: "Effect on overall is how much lower (or higher) overall CSAT is because these surveys scored differently: how often it happened times the gap. The effects overlap…" It explained the arithmetic and used analyst words ("overlap", "what causes what").
+
+| Change | Why | Type |
+|---|---|---|
+| **The note now reads:** "Problems are counted on the surveyed contact or in the 7 days after it. Effect on overall is how much each problem lowers overall CSAT. Don't add the rows up: one contact can have several problems, such as not being resolved and then a repeat contact. And a problem that goes with lower scores doesn't always cause them: difficult issues get transferred more and score lower anyway, so fixing a problem may win back less than its effect." | Each sentence makes one point, in words a manager would use, and the warnings say what to do ("don't add the rows up") | Clarity |
+
+The footer version is now v1.14. The landing page picture shows only the tiles, so it didn't need regenerating.
+
+**How it was checked:** in the browser, the note on CSAT and effort score; no console errors.
+
+</details>
 
 <a name="cx-v1-13"></a>
 
