@@ -42,10 +42,10 @@
 | [**Performance Driver Explorer**](#user-content-area-drivers) | **5** | 5 | Making the drill-down trail appear only when there's somewhere to go back to, making the waterfall chart read as a walk of a named metric, and showing the change on the small panels in time order |
 | [**Forecasting & Staffing**](#user-content-area-forecast) | **19** | 46 | A first version that walks through the forecast, handle time, Erlang C and shrinkage, with every input linked to the answer |
 | [**Process Stability Monitor**](#user-content-area-stability) | **5** | 12 | Explaining the σ limits, why they step in and out, how long the baseline is, which points each count counts, and which way each signal points |
-| [**Customer Experience**](#user-content-area-cx) | **2** | 6 | Making the results-by-group table readable for business users: what each gap means, what each group is worth to the overall result, what the counts count, and which changes are clear |
+| [**Customer Experience**](#user-content-area-cx) | **3** | 7 | Making the results-by-group table readable for business users: what each gap means, what each group is worth to the overall result, what the counts count, and which changes are clear |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **27** | 74 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **154** | **350** | |
+| **Total** | **155** | **351** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -2226,7 +2226,7 @@ The σ symbol stays in the title, the limit labels and the key, which are short 
 
 ### Customer Experience
 
-**2 iterations · 6 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/cx.html)
+**3 iterations · 7 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/cx.html)
 
 How customers feel, and what drives it: satisfaction, NPS, first contact resolution and four more measures over 13 months, each group's pull on the overall result, what goes with higher scores, comment themes, and complaints by category, cause and severity.
 
@@ -2234,10 +2234,28 @@ How customers feel, and what drives it: satisfaction, NPS, first contact resolut
 |---|---|---|:---:|
 | [**v1.10**](#user-content-cx-v1-10) | I found three columns of the "by contact reason" table hard to read for business users: "Reading", "Pull on overall" and "n" | The gap and whether it's clear share one column; "Effect on overall CSAT" is in points, with a hover sentence and a key; a takeaway line names the biggest drag; "n" is "Surveys" or "Contacts" | 4 |
 | [**v1.11**](#user-content-cx-v1-11) | Every row in the "vs prior month" column said "within chance". I asked why, and whether it meant anything | Changes that aren't clear are gray with no label; clear ones keep "Improved" or "Slipped"; the note says how big a change a typical group needs | 2 |
+| [**v1.12**](#user-content-cx-v1-12) | I found the note's sentence on "No clear difference" confusing: "…that it could be" left the reader to work out what "it" was | The sentence says it outright: the gap could just be everyday ups and downs, because it is small or based on few surveys | 1 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 to 1.9 came from the shared rounds under [Operational dashboards](#user-content-area-ops), among them Month clicks, Temporary month clicks, Picked dates, No statistics terms and Picked from a list, so this dashboard's own changes start at v1.10.
 
 #### Details
+
+<a name="cx-v1-12"></a>
+
+<details>
+<summary><b>v1.12 &middot; A plainer note on "No clear difference"</b> &nbsp;(1 change)</summary>
+
+**What I noticed:** the note under the by-group table said: "'No clear difference' means the gap is small enough, or based on few enough surveys, that it could be." The sentence ended on "it could be", which only made sense by reading back to the sentence before.
+
+| Change | Why | Type |
+|---|---|---|
+| **The sentence now reads:** "'No clear difference' means the gap could just be everyday ups and downs, because it is small or based on few surveys." ("contacts" for the measures counted by contact) | It says what it means first, then why, without leaning on the sentence before | Clarity |
+
+The footer version is now v1.12. The landing page picture shows only the tiles, so it didn't need regenerating.
+
+**How it was checked:** in the browser, the note on CSAT by contact reason; no console errors.
+
+</details>
 
 <a name="cx-v1-11"></a>
 
