@@ -2,7 +2,7 @@
 
 [Home](Home) › 3 — Dashboards › **3b — Iteration Log**
 
-**On this page:** [1. How I iterate](#user-content-how-i-iterate) · [2. What I've iterated on](#user-content-at-a-glance) · [3. Lessons that became rules](#user-content-rules) · [4. The iterations, area by area](#user-content-areas): [Data Quality Dashboard](#user-content-area-dq) · [Landing page](#user-content-area-landing) · [Executive Scorecard](#user-content-area-exec) · [Self-Service & Channel Shift](#user-content-area-self) · [Service & Access Operations](#user-content-area-service) · [Workforce Management](#user-content-area-workforce) · [Agent & Team Coaching](#user-content-area-coaching) · [Performance Driver Explorer](#user-content-area-drivers) · [Forecasting & Staffing](#user-content-area-forecast) · [Process Stability Monitor](#user-content-area-stability) · [Customer Experience](#user-content-area-cx) · [Customer & Persona Insights](#user-content-area-personas) · [Operational dashboards](#user-content-area-ops) · [AI chat](#user-content-area-chat)
+**On this page:** [1. How I iterate](#user-content-how-i-iterate) · [2. What I've iterated on](#user-content-at-a-glance) · [3. Lessons that became rules](#user-content-rules) · [4. The iterations, area by area](#user-content-areas): [Data Quality Dashboard](#user-content-area-dq) · [Landing page](#user-content-area-landing) · [Executive Scorecard](#user-content-area-exec) · [Self-Service & Channel Shift](#user-content-area-self) · [Service & Access Operations](#user-content-area-service) · [Workforce Management](#user-content-area-workforce) · [Agent & Team Coaching](#user-content-area-coaching) · [Performance Driver Explorer](#user-content-area-drivers) · [Forecasting & Staffing](#user-content-area-forecast) · [Process Stability Monitor](#user-content-area-stability) · [Customer Experience](#user-content-area-cx) · [Customer & Persona Insights](#user-content-area-personas) · [Product Launch Impact](#user-content-area-launch) · [Operational dashboards](#user-content-area-ops) · [AI chat](#user-content-area-chat)
 
 <a name="how-i-iterate"></a>
 
@@ -44,9 +44,10 @@
 | [**Process Stability Monitor**](#user-content-area-stability) | **5** | 12 | Explaining the σ limits, why they step in and out, how long the baseline is, which points each count counts, and which way each signal points |
 | [**Customer Experience**](#user-content-area-cx) | **12** | 31 | Making each card tell its story in business language: what each gap means, what each group or problem is worth to the overall result, which changes are clear, who isn't satisfied, and why |
 | [**Customer & Persona Insights**](#user-content-area-personas) | **15** | 45 | Explaining what each column, persona and segment means, and what each group and chart line is compared with, without adding clutter |
+| [**Product Launch Impact**](#user-content-area-launch) | **1** | 4 | Making it clear which launch is shown and that you can open another |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **27** | 74 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **179** | **420** | |
+| **Total** | **180** | **424** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -2811,13 +2812,51 @@ The footer version is now v1.7. The landing page picture shows the small trend c
 
 ---
 
+<a name="area-launch"></a>
+
+### Product Launch Impact
+
+**1 iteration · 4 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/launch.html)
+
+What happens after a launch, and for how long: 16 launches, weekly from 8 weeks before to week 12, with volume against expected (seasons removed), handle time, resolution, satisfaction, repeats and service level, mix effects and overlapping launches, and planned impact against what happened.
+
+| Version | What prompted it | What I changed | Changes |
+|---|---|---|:---:|
+| [**v1.6**](#user-content-launch-v1-6) | It wasn't clear which launch was shown (AI Chat Assistant), or that you could pick another: the name was only in a gray line under a general title, and the menu was a small "Launch" box | The launch name is in the page title, in blue; a timeline of all 16 launches with the shown one filled and named, a click on any other opens it, and Earlier and Later buttons; the menu is labelled "Launch shown". Chosen from four mockups (Option C) | 4 |
+
+The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 to 1.5 came from the shared rounds under [Operational dashboards](#user-content-area-ops): Sort by, Zoomed trends, Status ranges, Low volume and No statistics terms, so this dashboard's own changes start at v1.6.
+
+#### Details
+
+<a name="launch-v1-6"></a>
+
+<details>
+<summary><b>v1.6 &middot; Which launch is shown, and how to open another</b> &nbsp;(4 changes)</summary>
+
+**What I noticed:** the page opened on AI Chat Assistant (In-App), but nothing made that stand out. The title was a general "Product launch impact", the launch's name was only in the small gray line beneath it, and the menu that picks it was a small box labelled "Launch" in the sticky bar. Nothing said there were 16 launches to choose from. I asked for mockups and chose Option C, a timeline of launches (the others were the name as the title with a "Change launch" button, a bigger picker with ‹ › buttons, and a "Launch picked" chip).
+
+| Change | Why | Type |
+|---|---|---|
+| **The page title names the launch,** in blue: "Product launch impact: AI Chat Assistant (In-App)". The line beneath gives its type, launch date and the weeks shown | The launch shown is the first thing you read | Clarity |
+| **A timeline of all 16 launches** above the summary, 2024 to 2026: each launch is a dot, and the shown one is filled blue and named with its date. Pointing to a dot shows its name, date, type, planned impact and peak week; clicking it opens that launch. With the keyboard, the shown dot is one tab stop, and the left and right arrow keys open the earlier or later launch | You can see that there are other launches and when they were, and open any of them in one click | Discoverability |
+| **"‹ Earlier" and "Later ›" buttons** above the timeline step through the launches in date order; each is greyed out at the end of the list | Lets you walk through the launches without aiming at a dot | Discoverability |
+| **The sticky menu is labelled "Launch shown"** | Says what the menu holds, and it's still there after you scroll down. On phones the timeline is hidden and this menu is the way to change the launch | Clarity |
+
+**How it was checked:** in the browser: clicking dots, Earlier and Later (disabled at the first and newest launch), arrow keys (focus moves to the new dot), the menu, Reset and the saved link (?l=). No focus box is left on a dot after a mouse click. Light and dark mode, desktop and phone widths; no console errors. The Home page picture starts at the tiles, below the timeline, so it didn't change.
+
+The footer version is now v1.6.
+
+</details>
+
+---
+
 <a name="area-ops"></a>
 
 ### Operational dashboards
 
 **19 iterations · 50 changes** · [See all ten](https://robbiegerber-nu.github.io/happenbankdemo/)
 
-Ten dashboards. The [Executive Scorecard](#user-content-area-exec), [Self-Service & Channel Shift](#user-content-area-self), [Service & Access Operations](#user-content-area-service), [Workforce Management](#user-content-area-workforce), [Agent & Team Coaching](#user-content-area-coaching) the [Performance Driver Explorer](#user-content-area-drivers), the [Process Stability Monitor](#user-content-area-stability) [Customer Experience](#user-content-area-cx) and [Customer & Persona Insights](#user-content-area-personas) have since had their own updates; the rest have had only the rounds below, all shared except the last. They share one design, so each round below improved several of them at once.
+Ten dashboards. The [Executive Scorecard](#user-content-area-exec), [Self-Service & Channel Shift](#user-content-area-self), [Service & Access Operations](#user-content-area-service), [Workforce Management](#user-content-area-workforce), [Agent & Team Coaching](#user-content-area-coaching) the [Performance Driver Explorer](#user-content-area-drivers), the [Process Stability Monitor](#user-content-area-stability) [Customer Experience](#user-content-area-cx) [Customer & Persona Insights](#user-content-area-personas) and [Product Launch Impact](#user-content-area-launch) have since had their own updates; the rest have had only the rounds below, all shared except the last. They share one design, so each round below improved several of them at once.
 
 | Round | What prompted it | What I changed | Changes |
 |---|---|---|:---:|
