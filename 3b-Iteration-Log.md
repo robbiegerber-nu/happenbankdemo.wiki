@@ -42,10 +42,10 @@
 | [**Performance Driver Explorer**](#user-content-area-drivers) | **5** | 5 | Making the drill-down trail appear only when there's somewhere to go back to, making the waterfall chart read as a walk of a named metric, and showing the change on the small panels in time order |
 | [**Forecasting & Staffing**](#user-content-area-forecast) | **19** | 46 | A first version that walks through the forecast, handle time, Erlang C and shrinkage, with every input linked to the answer |
 | [**Process Stability Monitor**](#user-content-area-stability) | **5** | 12 | Explaining the σ limits, why they step in and out, how long the baseline is, which points each count counts, and which way each signal points |
-| [**Customer Experience**](#user-content-area-cx) | **1** | 4 | Making the results-by-group table readable for business users: what each gap means, what each group is worth to the overall result, and what the counts count |
+| [**Customer Experience**](#user-content-area-cx) | **2** | 6 | Making the results-by-group table readable for business users: what each gap means, what each group is worth to the overall result, what the counts count, and which changes are clear |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **27** | 74 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **153** | **348** | |
+| **Total** | **154** | **350** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -2226,17 +2226,38 @@ The σ symbol stays in the title, the limit labels and the key, which are short 
 
 ### Customer Experience
 
-**1 iteration · 4 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/cx.html)
+**2 iterations · 6 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/cx.html)
 
 How customers feel, and what drives it: satisfaction, NPS, first contact resolution and four more measures over 13 months, each group's pull on the overall result, what goes with higher scores, comment themes, and complaints by category, cause and severity.
 
 | Version | What prompted it | What I changed | Changes |
 |---|---|---|:---:|
 | [**v1.10**](#user-content-cx-v1-10) | I found three columns of the "by contact reason" table hard to read for business users: "Reading", "Pull on overall" and "n" | The gap and whether it's clear share one column; "Effect on overall CSAT" is in points, with a hover sentence and a key; a takeaway line names the biggest drag; "n" is "Surveys" or "Contacts" | 4 |
+| [**v1.11**](#user-content-cx-v1-11) | Every row in the "vs prior month" column said "within chance". I asked why, and whether it meant anything | Changes that aren't clear are gray with no label; clear ones keep "Improved" or "Slipped"; the note says how big a change a typical group needs | 2 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 to 1.9 came from the shared rounds under [Operational dashboards](#user-content-area-ops), among them Month clicks, Temporary month clicks, Picked dates, No statistics terms and Picked from a list, so this dashboard's own changes start at v1.10.
 
 #### Details
+
+<a name="cx-v1-11"></a>
+
+<details>
+<summary><b>v1.11 &middot; Only clear changes stand out</b> &nbsp;(2 changes)</summary>
+
+**What I noticed:** in October every contact reason's change against the prior month said "within chance", even −8.7 pts on P2P Payments Help. I asked why, and whether the label was worth showing.
+
+**What I found:** the test was right; one reason in one month just has too few surveys. P2P Payments Help has about 200 a month, so a change needs to be about 13 pts to clear 3 standard errors. Across all 34 months and every contact reason, 11 of 1,254 month-to-month changes were clear, and a typical reason needed about 9 pts. Overall CSAT, with about 16,000 surveys, shows clear changes often (−5.4 pts in Feb 2026). A looser test (2 standard errors) would flag 93, about 2 reasons a month by chance alone among roughly 38, so I kept the test and changed how the column shows it. The bold numbers made noise look important, and a "within chance" line on every row said nothing.
+
+| Change | Why | Type |
+|---|---|---|
+| **Changes that aren't clear are gray and plain, with no label.** Clear ones keep their color and "Improved" or "Slipped". Feb 2026 now shows two slips (Mobile App Error −7.4 pts, Password Reset / Locked Out −8.2 pts) among 36 gray rows. A clear change on response rate, which has no better direction, is tagged "Clear change" | The column points to the few changes worth acting on | Clarity |
+| **The note under the table says how big a change needs to be:** "Changes against the prior month in gray are too small to tell apart from everyday ups and downs: a typical contact reason here needs to change by about 8 pts to be clear." It's worked out from the groups in the table, in the measure's unit (pts, effort score, or per 1,000 contacts) | Readers know why most rows are gray, and what would count | Clarity |
+
+The footer version is now v1.11. The landing page picture shows only the tiles, so it didn't need regenerating.
+
+**How it was checked:** in the browser, CSAT for Oct, Feb and Mar 2026, effort score for Feb 2026 (12 clear slips), response rate and complaints; no console errors.
+
+</details>
 
 <a name="cx-v1-10"></a>
 
