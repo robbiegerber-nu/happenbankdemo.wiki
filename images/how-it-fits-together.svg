@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="1000" height="620" role="img" aria-labelledby="t d" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">How the pieces fit together</title>
+  <desc id="d">PostgreSQL on my computer exports summaries as JSON files. They are pushed to GitHub, which hosts the dashboards as plain files. A reader's browser downloads a page and its JSON and works out every figure. For the AI chat, the browser talks to a small Cloudflare server that holds the API key and passes questions to Claude; Claude asks the page for figures. Questions are logged and copied back to PostgreSQL for checking. The live site never connects to the database.</desc>
+  <style>
+    .bg{fill:#FFFFFF}
+    .zone{fill:#F6F4F2;stroke:rgba(35,34,34,.12)}
+    .box{fill:#FFFFFF;stroke:#2626FF;stroke-width:1.5}
+    .boxalt{fill:#FFFFFF;stroke:#AD11E3;stroke-width:1.5}
+    .h{fill:#232222;font-size:17px;font-weight:600}
+    .sub{fill:#636363;font-size:12.5px}
+    .bt{fill:#232222;font-size:15px;font-weight:600}
+    .b{fill:#333333;font-size:12.5px}
+    .lbl{fill:#232222;font-size:12.5px;font-weight:600}
+    .ln{stroke:#2626FF;stroke-width:2;fill:none}
+    .lnalt{stroke:#AD11E3;stroke-width:2;fill:none}
+    .dash{stroke:#636363;stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+    .num{fill:#2626FF}
+    .numalt{fill:#AD11E3}
+    .numgrey{fill:#636363}
+    .nt{fill:#FFFFFF;font-size:12px;font-weight:700}
+    .tip{fill:#EEEEFF;stroke:#2626FF}
+    .head{fill:#2626FF}
+    .headalt{fill:#AD11E3}
+    .headgrey{fill:#636363}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#1B1A1A}
+      .zone{fill:#242323;stroke:rgba(247,241,237,.12)}
+      .box,.boxalt{fill:#1B1A1A}
+      .box{stroke:#8080FF}.boxalt{stroke:#C95BF0}
+      .h,.bt,.lbl{fill:#F7F1ED}
+      .b{fill:#D6D0CC}.sub{fill:#9E9A97}
+      .ln{stroke:#8080FF}.lnalt{stroke:#C95BF0}.dash{stroke:#9E9A97}
+      .num,.head{fill:#8080FF}.numalt,.headalt{fill:#C95BF0}.numgrey,.headgrey{fill:#9E9A97}
+      .nt{fill:#1B1A1A}
+      .tip{fill:#25254A;stroke:#8080FF}
+    }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker>
+    <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="headalt"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="headgrey"/></marker>
+  </defs>
+
+  <rect class="bg" width="1000" height="620" rx="12"/>
+  <text class="h" x="30" y="42" font-size="21">How the pieces fit together</text>
+  <text class="sub" x="30" y="64">Blue: the dashboards · Purple: the AI chat · Grey dashes: checking the chat afterwards</text>
+
+  <!-- zones -->
+  <rect class="zone" x="20" y="85" width="225" height="380" rx="10"/>
+  <rect class="zone" x="270" y="85" width="225" height="380" rx="10"/>
+  <rect class="zone" x="520" y="85" width="225" height="380" rx="10"/>
+  <rect class="zone" x="770" y="85" width="210" height="380" rx="10"/>
+  <text class="h" x="132" y="113" text-anchor="middle">My computer</text>
+  <text class="sub" x="132" y="131" text-anchor="middle">where the data lives</text>
+  <text class="h" x="382" y="113" text-anchor="middle">GitHub</text>
+  <text class="sub" x="382" y="131" text-anchor="middle">code, website and wiki</text>
+  <text class="h" x="632" y="113" text-anchor="middle">Reader's browser</text>
+  <text class="sub" x="632" y="131" text-anchor="middle">where every figure is worked out</text>
+  <text class="h" x="875" y="113" text-anchor="middle">Cloudflare</text>
+  <text class="sub" x="875" y="131" text-anchor="middle">only for the AI chat</text>
+
+  <!-- My computer -->
+  <path class="box" d="M50,165 a82,14 0 0 1 164,0 v74 a82,14 0 0 1 -164,0 z"/>
+  <path class="box" d="M50,165 a82,14 0 0 0 164,0" fill="none"/>
+  <text class="bt" x="132" y="205" text-anchor="middle">PostgreSQL</text>
+  <text class="b" x="132" y="224" text-anchor="middle">5.9 million contacts,</text>
+  <text class="b" x="132" y="240" text-anchor="middle">34 months</text>
+
+  <rect class="box" x="42" y="330" width="180" height="90" rx="8"/>
+  <text class="bt" x="132" y="356" text-anchor="middle">JSON files</text>
+  <text class="b" x="132" y="376" text-anchor="middle">An export script saves</text>
+  <text class="b" x="132" y="392" text-anchor="middle">summary totals, ready</text>
+  <text class="b" x="132" y="408" text-anchor="middle">for the web</text>
+
+  <!-- GitHub -->
+  <rect class="box" x="292" y="160" width="180" height="90" rx="8"/>
+  <text class="bt" x="382" y="186" text-anchor="middle">Repository</text>
+  <text class="b" x="382" y="206" text-anchor="middle">Pages, scripts and</text>
+  <text class="b" x="382" y="222" text-anchor="middle">JSON files, with every</text>
+  <text class="b" x="382" y="238" text-anchor="middle">change recorded</text>
+
+  <rect class="box" x="292" y="330" width="180" height="90" rx="8"/>
+  <text class="bt" x="382" y="356" text-anchor="middle">GitHub Pages</text>
+  <text class="b" x="382" y="376" text-anchor="middle">Hosts the dashboards</text>
+  <text class="b" x="382" y="392" text-anchor="middle">as plain files. No</text>
+  <text class="b" x="382" y="408" text-anchor="middle">server, no database</text>
+
+  <!-- Browser -->
+  <rect class="boxalt" x="542" y="160" width="180" height="90" rx="8"/>
+  <text class="bt" x="632" y="186" text-anchor="middle">Ask the data</text>
+  <text class="b" x="632" y="206" text-anchor="middle">Type a question; the</text>
+  <text class="b" x="632" y="222" text-anchor="middle">page finds the figures</text>
+  <text class="b" x="632" y="238" text-anchor="middle">with dashboard code</text>
+
+  <rect class="box" x="542" y="330" width="180" height="90" rx="8"/>
+  <text class="bt" x="632" y="356" text-anchor="middle">Dashboard</text>
+  <text class="b" x="632" y="376" text-anchor="middle">Reads the JSON, works</text>
+  <text class="b" x="632" y="392" text-anchor="middle">out each ratio and</text>
+  <text class="b" x="632" y="408" text-anchor="middle">draws the charts</text>
+
+  <!-- Cloudflare -->
+  <rect class="boxalt" x="785" y="160" width="180" height="90" rx="8"/>
+  <text class="bt" x="875" y="186" text-anchor="middle">Chat server</text>
+  <text class="b" x="875" y="206" text-anchor="middle">Keeps the AI key secret,</text>
+  <text class="b" x="875" y="222" text-anchor="middle">sets limits, blocks bots</text>
+  <text class="b" x="875" y="238" text-anchor="middle">and logs each question</text>
+
+  <rect class="boxalt" x="785" y="330" width="180" height="90" rx="8"/>
+  <text class="bt" x="875" y="356" text-anchor="middle">Claude</text>
+  <text class="b" x="875" y="376" text-anchor="middle">Writes the answer,</text>
+  <text class="b" x="875" y="392" text-anchor="middle">using only figures</text>
+  <text class="b" x="875" y="408" text-anchor="middle">the page sends back</text>
+
+  <!-- 1 export -->
+  <path class="ln" d="M132,256 V326" marker-end="url(#a)"/>
+  <circle class="num" cx="132" cy="291" r="11"/><text class="nt" x="132" y="295" text-anchor="middle">1</text>
+  <text class="lbl" x="150" y="295">export</text>
+
+  <!-- 2 push -->
+  <path class="ln" d="M222,375 H257 V205 H288" marker-end="url(#a)"/>
+  <circle class="num" cx="257" cy="290" r="11"/><text class="nt" x="257" y="294" text-anchor="middle">2</text>
+  <text class="lbl" x="264" y="198" text-anchor="end">push</text>
+
+  <!-- publish -->
+  <path class="ln" d="M382,250 V326" marker-end="url(#a)"/>
+  <text class="lbl" x="392" y="295">publishes</text>
+
+  <!-- 3 download -->
+  <path class="ln" d="M472,375 H538" marker-end="url(#a)"/>
+  <circle class="num" cx="505" cy="375" r="11"/><text class="nt" x="505" y="379" text-anchor="middle">3</text>
+  <text class="lbl" x="505" y="400" text-anchor="middle">page</text>
+  <text class="lbl" x="505" y="415" text-anchor="middle">+ JSON</text>
+
+  <!-- same code -->
+  <path class="lnalt" d="M632,326 V254" marker-end="url(#p)"/>
+  <text class="lbl" x="642" y="286">same</text>
+  <text class="lbl" x="642" y="301">calculations</text>
+
+  <!-- 4 chat -->
+  <path class="lnalt" d="M726,195 H781" marker-end="url(#p)"/>
+  <path class="lnalt" d="M781,218 H726" marker-end="url(#p)"/>
+  <circle class="numalt" cx="754" cy="175" r="11"/><text class="nt" x="754" y="179" text-anchor="middle">4</text>
+  <path class="lnalt" d="M865,254 V326" marker-end="url(#p)"/>
+  <path class="lnalt" d="M885,326 V254" marker-end="url(#p)"/>
+
+  <!-- 5 log back -->
+  <path class="dash" d="M965,205 H990 V482 H32 V202 H46" marker-end="url(#g)"/>
+  <circle class="numgrey" cx="500" cy="482" r="11"/><text class="nt" x="500" y="486" text-anchor="middle">5</text>
+  <text class="b" x="500" y="510" text-anchor="middle">Questions and answers are copied back, so the chat's figures can be checked against the database</text>
+
+  <!-- key message -->
+  <rect class="tip" x="20" y="525" width="960" height="75" rx="10"/>
+  <text class="bt" x="40" y="555">The live site never connects to the database.</text>
+  <text class="b" x="40" y="577">Everything a reader sees is exported to JSON files in advance, so the dashboards are fast, cost nothing to host,</text>
+  <text class="b" x="40" y="593">and the AI chat gets its numbers from the same calculations as the charts.</text>
+</svg>

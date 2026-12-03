@@ -8,6 +8,8 @@ This wiki documents, step by step, how I built a contact center analytics projec
 
 Contact center leaders need to see, in one place, whether customers are being served on time. They also need to see *why* performance moves: staffing gaps, product launches, seasonality, or the needs of different customer groups. I generated 34 months of realistic contact center data in PostgreSQL (5.9 million contacts plus agents, schedules, surveys, complaints, customers and product launches). I explored it to find the stories it tells, and built a suite of dashboards on GitHub Pages that answers the key business questions. When the charts don't show what someone needs, they can ask an AI chat that answers from the dashboards' own calculations.
 
+![How the pieces fit together: PostgreSQL on my computer exports JSON files, GitHub hosts the dashboards, the reader's browser works out every figure, and a Cloudflare server connects the AI chat to Claude](images/how-it-fits-together.svg)
+
 ## Where to start
 
 | If you want to… | Go to |
