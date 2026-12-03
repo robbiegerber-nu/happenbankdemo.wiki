@@ -43,10 +43,10 @@
 | [**Forecasting & Staffing**](#user-content-area-forecast) | **19** | 46 | A first version that walks through the forecast, handle time, Erlang C and shrinkage, with every input linked to the answer |
 | [**Process Stability Monitor**](#user-content-area-stability) | **5** | 12 | Explaining the σ limits, why they step in and out, how long the baseline is, which points each count counts, and which way each signal points |
 | [**Customer Experience**](#user-content-area-cx) | **12** | 31 | Making each card tell its story in business language: what each gap means, what each group or problem is worth to the overall result, which changes are clear, who isn't satisfied, and why |
-| [**Customer & Persona Insights**](#user-content-area-personas) | **12** | 33 | Explaining what each column, persona and segment means, and what each group and chart line is compared with, without adding clutter |
+| [**Customer & Persona Insights**](#user-content-area-personas) | **13** | 39 | Explaining what each column, persona and segment means, and what each group and chart line is compared with, without adding clutter |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **27** | 74 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **176** | **408** | |
+| **Total** | **177** | **414** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -2498,7 +2498,7 @@ The CSV columns are now `effect_on_overall`, `clearly_different` and `surveys` o
 
 ### Customer & Persona Insights
 
-**12 iterations · 33 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/personas.html)
+**13 iterations · 39 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/personas.html)
 
 Who contacts us most, how, and who has the worst experience: eight measures by persona, segment, age band and digital enrollment, each group against the rest, with the reasons behind each gap.
 
@@ -2516,10 +2516,33 @@ Who contacts us most, how, and who has the worst experience: eight measures by p
 | [**v1.16**](#user-content-personas-v1-16) | On "How each group contacts", I didn't know how Phone and Callback differed, and the preferred-channel line under the chart was hard to read | Hover notes on each channel in the key; each persona's preferred channel beside its bar ("Prefers chat"); a note that the preference is a definition and the bars show what they actually used | 4 |
 | [**v1.17**](#user-content-personas-v1-17) | The "Prefers" labels disappeared when the chart was shown by segment | Every grouping gets a "Prefers" label: for segments, age bands and digital groups, it's the channel most of their customers' personas are defined as preferring | 2 |
 | [**v1.18**](#user-content-personas-v1-18) | The labels beside the bars didn't match the bars: 35–44 said "Prefers phone" though chat was its biggest share, and Mass said phone though half its contacts were chat | The label is now "Most used: chat", taken from the bar itself, so it always matches and changes with every filter and quarter; a persona's defined preference moved to its hover notes | 3 |
+| [**v1.19**](#user-content-personas-v1-19) | "What customers contact about" was a plain grid of numbers that didn't tell a story, and its rate column wasn't called contact rate | Ranked bars of the top 10 reasons by contact rate, a one-sentence headline, "Fix first" tags, red CSAT and FCR cells below the all-customer average, and an all-customers bar with "× usual" when a group is picked; chosen from three mockups (Option A, with Option C's red cells) | 6 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 to 1.6 came from the shared rounds under [Operational dashboards](#user-content-area-ops): Sort by, Zoomed trends, Persona line, Dates on axes, Status ranges, Low volume and Picked from a list, so this dashboard's own changes start at v1.7.
 
 #### Details
+
+<a name="personas-v1-19"></a>
+
+<details>
+<summary><b>v1.19 &middot; What customers contact about, told as a story</b> &nbsp;(6 changes)</summary>
+
+**What I noticed:** the card was a grid of the top 15 reasons with contacts, share, a rate, CSAT and FCR. It answered "why do customers contact us, and how well do we handle each reason?", but left the reader to find the answer in the numbers. The comparison with all customers only appeared after filtering. The rate column was called "Per 100 customers a month" rather than contact rate. I asked for a more compelling way to tell the story and was shown three mockups: ranked bars with "Fix first" flags (A), a "where to act" chart (B) and a table with highlights (C). I chose A with C's red cells, and asked for bold, easier-to-see column headings.
+
+| Change | Why | Type |
+|---|---|---|
+| **The card is now ranked bars of the top 10 reasons by contact rate,** biggest first, with CSAT and FCR beside each bar under bold column headings. Point to a reason for its contacts, share, CSAT, FCR and the meaning of contact rate | The biggest drivers stand out at a glance, and each reason's results sit on the same line | Storytelling |
+| **A one-sentence headline above the bars says what matters,** written from the figures. For all customers in Q3 2026: "Balance & Transaction Inquiry drives the most contacts (1 in 11). Password Reset / Locked Out, Mobile App Error and Online Banking Navigation are common and go worst: below average on both satisfaction and first-contact resolution." | The reader gets the story before reading any numbers | Storytelling |
+| **"Fix first" tags** mark reasons in the top 10 that are below the all-customer average on both CSAT and FCR | Shows where improvement would help the most customers | Storytelling |
+| **CSAT and FCR cells are shaded red when below the all-customer average** for the quarter (83.7% and 77.0% in Q3 2026), in the chart and the table. Low-volume figures say "low volume" and aren't shaded | Weak results are easy to spot without comparing numbers | Clarity |
+| **When a group is picked, each reason gets a second, lighter bar for all customers, and "× usual"** (bold at 1.5× or more). The small line under CSAT and FCR is the difference from all customers for the same reason. The headline names the reasons the group contacts about much more than usual, for example Credit Builders: fraud alert verification (1.73×), disputes (1.72×) and overdraft and fees (1.62×). The title names the group ("What Private customers contact about") | The comparison with all customers is the most useful part, and it now shows in the picture and the headline, not only in a table column | Storytelling |
+| **"View as table" lists all 38 reasons,** with Sort by, contacts and share. The column is now **Contact rate**, with its meaning on hover, and the red cells are there too | Every reason is still available, and the column name matches the card above | Consistency |
+
+**How it was checked:** in the browser for all customers, Credit Builder, Private, ages 18–24, not enrolled in digital banking, two filters at once, and a selection with no contacts (the headline says so, and the key and note are hidden). Also the table view and its sorting, hover notes, low-volume figures, and light and dark mode. No console errors. The figures match the mockup.
+
+The footer version is now v1.19. The landing page picture doesn't show this card, so it didn't change.
+
+</details>
 
 <a name="personas-v1-18"></a>
 
