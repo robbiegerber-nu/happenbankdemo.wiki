@@ -43,10 +43,10 @@
 | [**Forecasting & Staffing**](#user-content-area-forecast) | **19** | 46 | A first version that walks through the forecast, handle time, Erlang C and shrinkage, with every input linked to the answer |
 | [**Process Stability Monitor**](#user-content-area-stability) | **5** | 12 | Explaining the σ limits, why they step in and out, how long the baseline is, which points each count counts, and which way each signal points |
 | [**Customer Experience**](#user-content-area-cx) | **12** | 31 | Making each card tell its story in business language: what each gap means, what each group or problem is worth to the overall result, which changes are clear, who isn't satisfied, and why |
-| [**Customer & Persona Insights**](#user-content-area-personas) | **5** | 17 | Explaining what each column, persona and segment means, and what each group and chart line is compared with, without adding clutter |
+| [**Customer & Persona Insights**](#user-content-area-personas) | **6** | 19 | Explaining what each column, persona and segment means, and what each group and chart line is compared with, without adding clutter |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **27** | 74 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **169** | **392** | |
+| **Total** | **170** | **394** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -2498,7 +2498,7 @@ The CSV columns are now `effect_on_overall`, `clearly_different` and `surveys` o
 
 ### Customer & Persona Insights
 
-**5 iterations · 17 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/personas.html)
+**6 iterations · 19 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/personas.html)
 
 Who contacts us most, how, and who has the worst experience: eight measures by persona, segment, age band and digital enrollment, each group against the rest, with the reasons behind each gap.
 
@@ -2509,10 +2509,29 @@ Who contacts us most, how, and who has the worst experience: eight measures by p
 | [**v1.9**](#user-content-personas-v1-9) | I didn't think it was clear what the group table compared each value with | One comparison in plain words: "compared with all customers" in the title, a short description, the All customers row moved to the top and shaded, and a hover note on each small number | 4 |
 | [**v1.10**](#user-content-personas-v1-10) | On the small trend charts, a segment sat above the "All shown" line. I couldn't see how a group could be higher than all of them | The gray line is "All customers together", the subtitle says it's the same line in every chart and that groups above it raise the overall figure, and "All shown" is "All customers" everywhere on the page | 3 |
 | [**v1.11**](#user-content-personas-v1-11) | I still didn't think the two sentences above and below the group table told an everyday business user how to read it. I asked for options and chose a short key | A "How to read this table" key in four bullets; the gap columns renamed "due to what they contact us about" and "due to how it went"; the note below explains both in plain words | 4 |
+| [**v1.12**](#user-content-personas-v1-12) | After I clicked Reset, the Customer satisfaction tile was still outlined as selected. I wanted the default view clear of all selections | No tile is selected at first or after Reset; the cards below show customer satisfaction until a tile is clicked, and clicking the selected tile again clears it | 2 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 to 1.6 came from the shared rounds under [Operational dashboards](#user-content-area-ops): Sort by, Zoomed trends, Persona line, Dates on axes, Status ranges, Low volume and Picked from a list, so this dashboard's own changes start at v1.7.
 
 #### Details
+
+<a name="personas-v1-12"></a>
+
+<details>
+<summary><b>v1.12 &middot; A clear default view</b> &nbsp;(2 changes)</summary>
+
+**What I noticed:** after Reset, the Customer satisfaction tile still had a blue outline, so the page looked as if something was still picked. It was the default measure for the cards below, shown as a selection.
+
+| Change | Why | Type |
+|---|---|---|
+| **No tile is selected when the page opens or after Reset.** The cards below still show customer satisfaction, and their titles and column names say so | The default view looks clear, so Reset visibly clears everything | Usability |
+| **Clicking the selected tile again clears it,** returning to the default. A link with a picked measure keeps it | One click undoes a tile choice, as it does for a picked row | Usability |
+
+**How it was checked:** in the browser: page open, click NPS, click NPS again, click FCR, Reset, click Customer satisfaction. Each time the outline, the trend title, the gap column names and the link matched. No console errors.
+
+The footer version is now v1.12. The landing page picture doesn't show the tiles, so it didn't change.
+
+</details>
 
 <a name="personas-v1-11"></a>
 
