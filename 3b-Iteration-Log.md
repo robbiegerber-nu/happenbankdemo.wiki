@@ -43,10 +43,10 @@
 | [**Forecasting & Staffing**](#user-content-area-forecast) | **19** | 46 | A first version that walks through the forecast, handle time, Erlang C and shrinkage, with every input linked to the answer |
 | [**Process Stability Monitor**](#user-content-area-stability) | **5** | 12 | Explaining the σ limits, why they step in and out, how long the baseline is, which points each count counts, and which way each signal points |
 | [**Customer Experience**](#user-content-area-cx) | **12** | 31 | Making each card tell its story in business language: what each gap means, what each group or problem is worth to the overall result, which changes are clear, who isn't satisfied, and why |
-| [**Customer & Persona Insights**](#user-content-area-personas) | **11** | 30 | Explaining what each column, persona and segment means, and what each group and chart line is compared with, without adding clutter |
+| [**Customer & Persona Insights**](#user-content-area-personas) | **12** | 33 | Explaining what each column, persona and segment means, and what each group and chart line is compared with, without adding clutter |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **27** | 74 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **175** | **405** | |
+| **Total** | **176** | **408** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -2498,7 +2498,7 @@ The CSV columns are now `effect_on_overall`, `clearly_different` and `surveys` o
 
 ### Customer & Persona Insights
 
-**11 iterations · 30 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/personas.html)
+**12 iterations · 33 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/personas.html)
 
 Who contacts us most, how, and who has the worst experience: eight measures by persona, segment, age band and digital enrollment, each group against the rest, with the reasons behind each gap.
 
@@ -2515,10 +2515,30 @@ Who contacts us most, how, and who has the worst experience: eight measures by p
 | [**v1.15**](#user-content-personas-v1-15) | Two cards were named differently from their table columns: "Customers who contacted" (Reach) and "Contacts per 100 customers a month" (Contact rate) | "Customers who contacted (reach)" and "Contact rate", with the full meaning of contact rate in its ⓘ popover and column note | 2 |
 | [**v1.16**](#user-content-personas-v1-16) | On "How each group contacts", I didn't know how Phone and Callback differed, and the preferred-channel line under the chart was hard to read | Hover notes on each channel in the key; each persona's preferred channel beside its bar ("Prefers chat"); a note that the preference is a definition and the bars show what they actually used | 4 |
 | [**v1.17**](#user-content-personas-v1-17) | The "Prefers" labels disappeared when the chart was shown by segment | Every grouping gets a "Prefers" label: for segments, age bands and digital groups, it's the channel most of their customers' personas are defined as preferring | 2 |
+| [**v1.18**](#user-content-personas-v1-18) | The labels beside the bars didn't match the bars: 35–44 said "Prefers phone" though chat was its biggest share, and Mass said phone though half its contacts were chat | The label is now "Most used: chat", taken from the bar itself, so it always matches and changes with every filter and quarter; a persona's defined preference moved to its hover notes | 3 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 to 1.6 came from the shared rounds under [Operational dashboards](#user-content-area-ops): Sort by, Zoomed trends, Persona line, Dates on axes, Status ranges, Low volume and Picked from a list, so this dashboard's own changes start at v1.7.
 
 #### Details
+
+<a name="personas-v1-18"></a>
+
+<details>
+<summary><b>v1.18 &middot; The label beside each bar matches the bar</b> &nbsp;(3 changes)</summary>
+
+**What I noticed:** the "Prefers" labels from v1.16 and v1.17 didn't match the bars. By age band, 35–44 said "Prefers phone" though chat was its biggest share (48% against 40%). By segment, Mass said phone though half its contacts were chat. The labels came from how each group's personas are defined, not from what the group did. They also ignored the other filters. What I wanted was the channel each group uses most.
+
+| Change | Why | Type |
+|---|---|---|
+| **The label beside each bar is now "Most used: chat" (or phone, email…),** the longest part of that bar. It comes from the same numbers as the bar, so it changes with the quarter, the grouping and every filter | The label and the bar always agree | Accuracy |
+| **A persona's defined preference is in its hover notes,** not beside the bar. Its name and its bar both say "Defined as preferring phone". The table view has a "Most used" column for every grouping, plus "Defined as preferring" for personas | The definition is still there for anyone who wants it, but isn't mistaken for what the persona did. The v1.17 estimate for segments and other groups is removed | Clarity |
+| **The note under the chart says what the label means:** "'Most used' is the channel each age band contacted us through most in Q3 2026, the longest part of its bar." By persona it adds that pointing to a name shows its defined preference. On narrow screens it says to point to or tap a bar | People know where the label comes from | Clarity |
+
+**How it was checked:** in the browser, by checking each label against its bar's figures for 9 views: every grouping, with segment, age, digital and persona filters, and an earlier quarter (Q1 2025). Every label matched (48 bars). No console errors.
+
+The footer version is now v1.18. The landing page picture doesn't show this card, so it didn't change.
+
+</details>
 
 <a name="personas-v1-17"></a>
 
