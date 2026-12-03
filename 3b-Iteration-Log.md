@@ -42,10 +42,10 @@
 | [**Performance Driver Explorer**](#user-content-area-drivers) | **5** | 5 | Making the drill-down trail appear only when there's somewhere to go back to, making the waterfall chart read as a walk of a named metric, and showing the change on the small panels in time order |
 | [**Forecasting & Staffing**](#user-content-area-forecast) | **19** | 46 | A first version that walks through the forecast, handle time, Erlang C and shrinkage, with every input linked to the answer |
 | [**Process Stability Monitor**](#user-content-area-stability) | **5** | 12 | Explaining the σ limits, why they step in and out, how long the baseline is, which points each count counts, and which way each signal points |
-| [**Customer Experience**](#user-content-area-cx) | **5** | 13 | Making the tables readable for business users: what each gap means, what each group or problem is worth to the overall result, what the counts count, and which changes are clear |
+| [**Customer Experience**](#user-content-area-cx) | **6** | 17 | Making each card tell its story in business language: what each gap means, what each group or problem is worth to the overall result, which changes are clear, and who isn't satisfied |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **27** | 74 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **157** | **357** | |
+| **Total** | **158** | **361** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -2226,7 +2226,7 @@ The σ symbol stays in the title, the limit labels and the key, which are short 
 
 ### Customer Experience
 
-**5 iterations · 13 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/cx.html)
+**6 iterations · 17 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/cx.html)
 
 How customers feel, and what drives it: satisfaction, NPS, first contact resolution and four more measures over 13 months, each group's pull on the overall result, what goes with higher scores, comment themes, and complaints by category, cause and severity.
 
@@ -2237,10 +2237,33 @@ How customers feel, and what drives it: satisfaction, NPS, first contact resolut
 | [**v1.12**](#user-content-cx-v1-12) | I found the note's sentence on "No clear difference" confusing: "…that it could be" left the reader to work out what "it" was | The sentence says it outright: the gap could just be everyday ups and downs, because it is small or based on few surveys | 1 |
 | [**v1.13**](#user-content-cx-v1-13) | I liked the story in "What goes with higher scores", but "Share that did not" and "Overall if all matched" were hard to follow, and I asked for a clarity check of the whole table | Rows name the problem; columns read how often → score when it happened and when it didn't → gap → effect on overall, as in the table above; a takeaway line; a note that the effects overlap; a full CSV | 5 |
 | [**v1.14**](#user-content-cx-v1-14) | I found the new note under "What goes with lower scores" confusing and asked for plain business language | Four short sentences: where problems are counted, what the effect means, don't add the rows up, and problems that go with lower scores don't always cause them | 1 |
+| [**v1.15**](#user-content-cx-v1-15) | The "mix of answers" chart looked the same every month, and the table under it was hard to follow. I asked what story the card should tell | "Who isn't satisfied?": a takeaway line, a chart of only the customers who weren't satisfied on a scale that shows change, and a Sep → Oct → change table | 4 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 to 1.9 came from the shared rounds under [Operational dashboards](#user-content-area-ops), among them Month clicks, Temporary month clicks, Picked dates, No statistics terms and Picked from a list, so this dashboard's own changes start at v1.10.
 
 #### Details
+
+<a name="cx-v1-15"></a>
+
+<details>
+<summary><b>v1.15 &middot; Who isn't satisfied?</b> &nbsp;(4 changes)</summary>
+
+**What I noticed:** "Customer satisfaction: mix of answers" looked the same every month, and the "What changed" table under it led with the change, then split two share columns and two survey columns. I asked what story the card was meant to tell.
+
+**What I found:** the blue "Satisfied (4–5)" part of each bar is the CSAT score, so most of the chart repeated the trend above it and squeezed the rest into a sliver on a 0–100% scale. The story was in the sliver: about 1 in 6 customers isn't satisfied, and almost all of them are neutral (15.3% answered 3 in Oct 2026; 1.3% answered 1 or 2). That share rose from 16.5% in Jan to 21.8% in Feb 2026, the month of the mobile app re-platform, and took until May to settle. I mocked it up (docs/_mockup-cx-mix.html) and chose it.
+
+| Change | Why | Type |
+|---|---|---|
+| **The card asks a question:** "Customer satisfaction: who isn't satisfied?" ("who isn't a promoter?" for NPS, "who didn't find it easy?" for effort). The subtitle says the rest were satisfied, which is the CSAT score | The card says what it's for, and how it relates to the score above | Clarity |
+| **A takeaway line:** "In Oct 2026, 16.6% of customers weren't satisfied, about 1 in 6. Almost all were neutral (15.3%); only 1.3% were dissatisfied. That's about the same as Sep 2026 (no clear change)." In Feb 2026 it reads "That's up 5.3 pts from Jan 2026, a clear change." | The story in one sentence, with the month's numbers | Clarity |
+| **The chart shows only the customers who weren't satisfied** (neutral and dissatisfied stacked), each month's total on top, on a scale from zero to a little above the highest month (0–30% for CSAT). The hover adds the satisfied share and the survey count | The Feb–Mar rise is easy to see; bars still start at zero | Accuracy |
+| **The table is "Compared with Sep 2026":** Not satisfied (1–3), Neutral, Dissatisfied, and Satisfied: the CSAT score, each Sep → Oct → Change, in time order. Changes that aren't clear are gray; clear ones say Improved or Slipped. Survey counts moved to the hover and the CSV. A note explains neutral answers ("usually the easiest to win over") and gray changes | Reads left to right like the rest of the page, and only real changes stand out | Clarity |
+
+"View as table" lists the not-satisfied share first, then each answer. The footer version is now v1.15. The landing page picture shows only the tiles, so it didn't need regenerating.
+
+**How it was checked:** in the browser, CSAT for Oct and Feb 2026, NPS and effort score, at desktop and phone widths, in light and dark mode; no console errors.
+
+</details>
 
 <a name="cx-v1-14"></a>
 
