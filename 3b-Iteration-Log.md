@@ -43,10 +43,10 @@
 | [**Forecasting & Staffing**](#user-content-area-forecast) | **19** | 46 | A first version that walks through the forecast, handle time, Erlang C and shrinkage, with every input linked to the answer |
 | [**Process Stability Monitor**](#user-content-area-stability) | **5** | 12 | Explaining the σ limits, why they step in and out, how long the baseline is, which points each count counts, and which way each signal points |
 | [**Customer Experience**](#user-content-area-cx) | **12** | 31 | Making each card tell its story in business language: what each gap means, what each group or problem is worth to the overall result, which changes are clear, who isn't satisfied, and why |
-| [**Customer & Persona Insights**](#user-content-area-personas) | **4** | 13 | Explaining what each column, persona and segment means, and what each group and chart line is compared with, without adding clutter |
+| [**Customer & Persona Insights**](#user-content-area-personas) | **5** | 17 | Explaining what each column, persona and segment means, and what each group and chart line is compared with, without adding clutter |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **27** | 74 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **168** | **388** | |
+| **Total** | **169** | **392** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -2498,7 +2498,7 @@ The CSV columns are now `effect_on_overall`, `clearly_different` and `surveys` o
 
 ### Customer & Persona Insights
 
-**4 iterations · 13 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/personas.html)
+**5 iterations · 17 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/personas.html)
 
 Who contacts us most, how, and who has the worst experience: eight measures by persona, segment, age band and digital enrollment, each group against the rest, with the reasons behind each gap.
 
@@ -2508,10 +2508,31 @@ Who contacts us most, how, and who has the worst experience: eight measures by p
 | [**v1.8**](#user-content-personas-v1-8) | I found the last sentence of the segment notes, "Happen Bank's data doesn't record its own definition", unnecessary | The sentence is gone; "In banking, … usually means" already says it's the usual meaning | 1 |
 | [**v1.9**](#user-content-personas-v1-9) | I didn't think it was clear what the group table compared each value with | One comparison in plain words: "compared with all customers" in the title, a short description, the All customers row moved to the top and shaded, and a hover note on each small number | 4 |
 | [**v1.10**](#user-content-personas-v1-10) | On the small trend charts, a segment sat above the "All shown" line. I couldn't see how a group could be higher than all of them | The gray line is "All customers together", the subtitle says it's the same line in every chart and that groups above it raise the overall figure, and "All shown" is "All customers" everywhere on the page | 3 |
+| [**v1.11**](#user-content-personas-v1-11) | I still didn't think the two sentences above and below the group table told an everyday business user how to read it. I asked for options and chose a short key | A "How to read this table" key in four bullets; the gap columns renamed "due to what they contact us about" and "due to how it went"; the note below explains both in plain words | 4 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 to 1.6 came from the shared rounds under [Operational dashboards](#user-content-area-ops): Sort by, Zoomed trends, Persona line, Dates on axes, Status ranges, Low volume and Picked from a list, so this dashboard's own changes start at v1.7.
 
 #### Details
+
+<a name="personas-v1-11"></a>
+
+<details>
+<summary><b>v1.11 &middot; How to read the group table</b> &nbsp;(4 changes)</summary>
+
+**What I noticed:** after v1.9, the group table's description was still one dense sentence about the comparison, and the note under it ("From what they ask is the gap you would expect from the group's channels and contact reasons alone, at everyone's results") explained the method, not how to read the table. I asked for options in everyday business language. Option A was a short key; option B a worked example using one row. I chose A.
+
+| Change | Why | Type |
+|---|---|---|
+| **A "How to read this table" key in four bullets:** the top row is all customers and every persona is compared with it; the big number is the result and the small number how far above or below all customers it is; ▲ clearly better, ◆ clearly worse, no mark too small to call; click a persona to see the whole page for just those customers | A list can be scanned, and each bullet answers one question a reader has. The marks are shown in their table colors | Clarity |
+| **The gap columns are renamed** "CSAT gap due to what they contact us about" and "CSAT gap due to how it went" (for whichever measure is picked), with wider columns so each name fits on two lines. Their hover notes say the same in a sentence | "From what they ask" and "The rest of the gap" didn't say what either part was | Clarity |
+| **The note below explains the split in plain words:** "The last two columns split each persona's CSAT gap in two. What they contact us about: some reasons and channels have lower CSAT for every customer, so a group that uses them more has lower CSAT too. How it went: how this group's contacts turned out compared with other customers who contacted us about the same things. The two parts add up to the gap." For repeat contacts it says "higher" | The old note described the calculation | Clarity |
+| **Measures with no split say how to see one:** "To see why each group is above or below all customers, pick CSAT, NPS, FCR or repeat contacts in the tiles at the top." | Replaces "have no mix split", an analyst term | Clarity |
+
+**How it was checked:** in the browser, CSAT, repeat contacts and contact rate, by persona and by segment, on desktop and at phone width in dark mode. No console errors.
+
+The footer version is now v1.11. The landing page picture doesn't show this card, so it didn't change.
+
+</details>
 
 <a name="personas-v1-10"></a>
 
