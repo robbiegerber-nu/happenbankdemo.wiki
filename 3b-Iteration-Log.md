@@ -43,10 +43,10 @@
 | [**Forecasting & Staffing**](#user-content-area-forecast) | **19** | 46 | A first version that walks through the forecast, handle time, Erlang C and shrinkage, with every input linked to the answer |
 | [**Process Stability Monitor**](#user-content-area-stability) | **5** | 12 | Explaining the σ limits, why they step in and out, how long the baseline is, which points each count counts, and which way each signal points |
 | [**Customer Experience**](#user-content-area-cx) | **12** | 31 | Making each card tell its story in business language: what each gap means, what each group or problem is worth to the overall result, which changes are clear, who isn't satisfied, and why |
-| [**Customer & Persona Insights**](#user-content-area-personas) | **13** | 39 | Explaining what each column, persona and segment means, and what each group and chart line is compared with, without adding clutter |
+| [**Customer & Persona Insights**](#user-content-area-personas) | **14** | 44 | Explaining what each column, persona and segment means, and what each group and chart line is compared with, without adding clutter |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **27** | 74 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **177** | **414** | |
+| **Total** | **178** | **419** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -2498,7 +2498,7 @@ The CSV columns are now `effect_on_overall`, `clearly_different` and `surveys` o
 
 ### Customer & Persona Insights
 
-**13 iterations · 39 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/personas.html)
+**14 iterations · 44 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/personas.html)
 
 Who contacts us most, how, and who has the worst experience: eight measures by persona, segment, age band and digital enrollment, each group against the rest, with the reasons behind each gap.
 
@@ -2517,10 +2517,32 @@ Who contacts us most, how, and who has the worst experience: eight measures by p
 | [**v1.17**](#user-content-personas-v1-17) | The "Prefers" labels disappeared when the chart was shown by segment | Every grouping gets a "Prefers" label: for segments, age bands and digital groups, it's the channel most of their customers' personas are defined as preferring | 2 |
 | [**v1.18**](#user-content-personas-v1-18) | The labels beside the bars didn't match the bars: 35–44 said "Prefers phone" though chat was its biggest share, and Mass said phone though half its contacts were chat | The label is now "Most used: chat", taken from the bar itself, so it always matches and changes with every filter and quarter; a persona's defined preference moved to its hover notes | 3 |
 | [**v1.19**](#user-content-personas-v1-19) | "What customers contact about" was a plain grid of numbers that didn't tell a story, and its rate column wasn't called contact rate | Ranked bars of the top 10 reasons by contact rate, a one-sentence headline, "Fix first" tags, red CSAT and FCR cells below the all-customer average, and an all-customers bar with "× usual" when a group is picked; chosen from three mockups (Option A, with Option C's red cells) | 6 |
+| [**v1.20**](#user-content-personas-v1-20) | "How often customers contact" was another plain grid that didn't tell its story | Stacked bars of each group's customers by number of contacts, ranked by the share contacting 4 or more times, with all customers on top and a plain-sentence headline; chosen from three mockups (Option A) and five headline wordings (4) | 5 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 to 1.6 came from the shared rounds under [Operational dashboards](#user-content-area-ops): Sort by, Zoomed trends, Persona line, Dates on axes, Status ranges, Low volume and Picked from a list, so this dashboard's own changes start at v1.7.
 
 #### Details
+
+<a name="personas-v1-20"></a>
+
+<details>
+<summary><b>v1.20 &middot; How often customers contact, told as a story</b> &nbsp;(5 changes)</summary>
+
+**What I noticed:** like the contact reasons card before v1.19, this card was a grid: customers, then the share with no contacts, 1, 2–3 and 4 or more, and the share of contacts from the 4 or more. Its story is that a small group of frequent contacters makes a big share of contacts, and some groups have far more of them than others. You had to work that out from the numbers. I asked for mockups and chose Option A, stacked bars (the others were "few customers, many contacts" bars and a highlighted table). Its first headline was hard to read, so I chose from five wordings: "one plain sentence, story first".
+
+| Change | Why | Type |
+|---|---|---|
+| **The card is now stacked bars:** each bar is 100% of a group's customers, split into no contacts, 1, 2–3 and 4 or more. The 4-or-more part is purple, at the right end. Its figure sits inside the bar, or just after it when the part is too thin. All customers (or "All shown") is the first row, shaded | Each group's split can be compared at a glance, and the frequent contacters stand out | Storytelling |
+| **Groups are ranked by the share contacting 4 or more times,** largest first, and the subtitle says so | The ranking is the story: which groups have the most frequent contacters. This is an exception to the usual "largest count first" order, and the subtitle names it | Storytelling |
+| **"Contacts made by the 4 or more" is at the right of each row,** in bold when above all customers | Shows how much of each group's contacts the frequent contacters make | Clarity |
+| **A one-sentence headline, story first,** written from the figures for each grouping and filter. For all customers in Q3 2026: "A few customers make many of our contacts: the 5% who contacted us 4 or more times made 19% of all contacts. Credit Builders and Small Business Owners have the most of these customers." Each grouping has its own whole sentence (segments, age bands, digital enrollment), ready for translation | The reader gets the point before the numbers. I chose this wording over percentages only, bullets, big numbers and a title with one line | Storytelling |
+| **"View as table" shows the full figures** in the same order, with all customers first. Group names keep their hover notes, and pointing to a bar shows its figures | Every number is still one click away | Consistency |
+
+**How it was checked:** in the browser by persona, segment, age band and digital enrollment, with persona, segment and age filters, an earlier quarter (Q1 2025), and a selection with no customers. Also the table view, hover notes, and light and dark mode. No console errors. The figures match the mockup.
+
+The footer version is now v1.20. The landing page picture doesn't show this card, so it didn't change.
+
+</details>
 
 <a name="personas-v1-19"></a>
 
