@@ -2,7 +2,7 @@
 
 [Home](Home) › 3 — Dashboards › **3b — Iteration Log**
 
-**On this page:** [1. How I iterate](#user-content-how-i-iterate) · [2. What I've iterated on](#user-content-at-a-glance) · [3. Lessons that became rules](#user-content-rules) · [4. The iterations, area by area](#user-content-areas): [Data Quality Dashboard](#user-content-area-dq) · [Landing page](#user-content-area-landing) · [Executive Scorecard](#user-content-area-exec) · [Self-Service & Channel Shift](#user-content-area-self) · [Service & Access Operations](#user-content-area-service) · [Workforce Management](#user-content-area-workforce) · [Agent & Team Coaching](#user-content-area-coaching) · [Performance Driver Explorer](#user-content-area-drivers) · [Forecasting & Staffing](#user-content-area-forecast) · [Process Stability Monitor](#user-content-area-stability) · [Customer Experience](#user-content-area-cx) · [Operational dashboards](#user-content-area-ops) · [AI chat](#user-content-area-chat)
+**On this page:** [1. How I iterate](#user-content-how-i-iterate) · [2. What I've iterated on](#user-content-at-a-glance) · [3. Lessons that became rules](#user-content-rules) · [4. The iterations, area by area](#user-content-areas): [Data Quality Dashboard](#user-content-area-dq) · [Landing page](#user-content-area-landing) · [Executive Scorecard](#user-content-area-exec) · [Self-Service & Channel Shift](#user-content-area-self) · [Service & Access Operations](#user-content-area-service) · [Workforce Management](#user-content-area-workforce) · [Agent & Team Coaching](#user-content-area-coaching) · [Performance Driver Explorer](#user-content-area-drivers) · [Forecasting & Staffing](#user-content-area-forecast) · [Process Stability Monitor](#user-content-area-stability) · [Customer Experience](#user-content-area-cx) · [Customer & Persona Insights](#user-content-area-personas) · [Operational dashboards](#user-content-area-ops) · [AI chat](#user-content-area-chat)
 
 <a name="how-i-iterate"></a>
 
@@ -43,9 +43,10 @@
 | [**Forecasting & Staffing**](#user-content-area-forecast) | **19** | 46 | A first version that walks through the forecast, handle time, Erlang C and shrinkage, with every input linked to the answer |
 | [**Process Stability Monitor**](#user-content-area-stability) | **5** | 12 | Explaining the σ limits, why they step in and out, how long the baseline is, which points each count counts, and which way each signal points |
 | [**Customer Experience**](#user-content-area-cx) | **12** | 31 | Making each card tell its story in business language: what each gap means, what each group or problem is worth to the overall result, which changes are clear, who isn't satisfied, and why |
+| [**Customer & Persona Insights**](#user-content-area-personas) | **1** | 5 | Explaining what each column, persona and segment means, without adding clutter |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **27** | 74 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **164** | **375** | |
+| **Total** | **165** | **380** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -2493,13 +2494,52 @@ The CSV columns are now `effect_on_overall`, `clearly_different` and `surveys` o
 
 ---
 
+<a name="area-personas"></a>
+
+### Customer & Persona Insights
+
+**1 iteration · 5 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/personas.html)
+
+Who contacts us most, how, and who has the worst experience: eight measures by persona, segment, age band and digital enrollment, each group against the rest, with the reasons behind each gap.
+
+| Version | What prompted it | What I changed | Changes |
+|---|---|---|:---:|
+| [**v1.7**](#user-content-personas-v1-7) | Many column names were familiar, but a newer reader might not know what Reach or FCR meant, what each persona stood for, or what the segments were | Hover or tap notes on every column heading and on each persona, segment and digital-enrollment name: what it means, who is in it, and for segments what the name usually means at a bank | 5 |
+
+The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 to 1.6 came from the shared rounds under [Operational dashboards](#user-content-area-ops): Sort by, Zoomed trends, Persona line, Dates on axes, Status ranges, Low volume and Picked from a list, so this dashboard's own changes start at v1.7.
+
+#### Details
+
+<a name="personas-v1-7"></a>
+
+<details>
+<summary><b>v1.7 &middot; What each column, persona and segment means</b> &nbsp;(5 changes)</summary>
+
+**What I noticed:** in "Each group against the rest", most column names are familiar, but a newer reader might not know what Reach, FCR or "The rest of the gap" meant. Persona names hint at who they are, but the description only appeared after filtering to one persona. When the table is switched from Persona to Segment, nothing said what Mass, Mass Affluent, Private or Small Business meant. I asked for hover notes with the context a business user would want, without making the page harder to use.
+
+| Change | Why | Type |
+|---|---|---|
+| **Every column heading has a note.** The dotted underline used for "Low volume" marks it; hover, tap or tab to it. CSAT, NPS and FCR give the full name first, and each note says whether higher or lower is better, or that there is no target. The two gap columns repeat the note under the table in short | The definitions were only in the tile ⓘ buttons, away from the table. There are no new icons, and nothing in the table moves or wraps | Clarity |
+| **Each persona name has a note:** its description, preferred channel and typical ages, and that this is how the persona is defined, not a measured result | Readers can see who each persona is without filtering the page to it | Clarity |
+| **Each segment name has a note:** its share of customers in the quarter, which personas it is made of, and what the name usually means at a bank. For example: "Mass Affluent: 15% of customers in Q3 2026. Who's in it: Established Professional 41%, Affluent Investor 31%, Pre-Retiree Planner 28%. In banking, Mass Affluent usually means customers with roughly $100K to $1M to invest. Happen Bank's data doesn't record its own definition." | The data records only the segment names. The share and the personas come from the data. The usual meaning is labelled as such, at my request, so readers don't take it for Happen Bank's own rule | Clarity |
+| **Enrolled and Not enrolled have a note:** signed up for online or mobile banking or not, with the share of customers. Age bands have none, as they need no explanation | The data dictionary's meaning, in plain words | Clarity |
+| **The same notes are on the group names elsewhere:** the small trend charts, the channel chart labels and "How often customers contact" | A name means the same thing on every card | Consistency |
+
+**How it was checked:** in the browser, all four "By" choices (persona, segment, age band, digital enrollment): every note's text, hover with the mouse, keyboard focus on a heading and on a row name, and a tap on a phone-width screen in dark mode. Clicking a row still filters the page and shows the "… picked" chip. No console errors.
+
+The footer version is now v1.7. The landing page picture shows the small trend charts, whose names now have the dotted underline, so it was regenerated.
+
+</details>
+
+---
+
 <a name="area-ops"></a>
 
 ### Operational dashboards
 
 **19 iterations · 50 changes** · [See all ten](https://robbiegerber-nu.github.io/happenbankdemo/)
 
-Ten dashboards. The [Executive Scorecard](#user-content-area-exec), [Self-Service & Channel Shift](#user-content-area-self), [Service & Access Operations](#user-content-area-service), [Workforce Management](#user-content-area-workforce), [Agent & Team Coaching](#user-content-area-coaching) the [Performance Driver Explorer](#user-content-area-drivers), the [Process Stability Monitor](#user-content-area-stability) and [Customer Experience](#user-content-area-cx) have since had their own updates; the rest have had only the rounds below, all shared except the last. They share one design, so each round below improved several of them at once.
+Ten dashboards. The [Executive Scorecard](#user-content-area-exec), [Self-Service & Channel Shift](#user-content-area-self), [Service & Access Operations](#user-content-area-service), [Workforce Management](#user-content-area-workforce), [Agent & Team Coaching](#user-content-area-coaching) the [Performance Driver Explorer](#user-content-area-drivers), the [Process Stability Monitor](#user-content-area-stability) [Customer Experience](#user-content-area-cx) and [Customer & Persona Insights](#user-content-area-personas) have since had their own updates; the rest have had only the rounds below, all shared except the last. They share one design, so each round below improved several of them at once.
 
 | Round | What prompted it | What I changed | Changes |
 |---|---|---|:---:|
