@@ -44,10 +44,10 @@
 | [**Process Stability Monitor**](#user-content-area-stability) | **5** | 12 | Explaining the σ limits, why they step in and out, how long the baseline is, which points each count counts, and which way each signal points |
 | [**Customer Experience**](#user-content-area-cx) | **12** | 31 | Making each card tell its story in business language: what each gap means, what each group or problem is worth to the overall result, which changes are clear, who isn't satisfied, and why |
 | [**Customer & Persona Insights**](#user-content-area-personas) | **15** | 45 | Explaining what each column, persona and segment means, and what each group and chart line is compared with, without adding clutter |
-| [**Product Launch Impact**](#user-content-area-launch) | **3** | 13 | Making it clear which launch is shown and that you can open another, and telling who each launch reached and how it compared with its plan as stories |
+| [**Product Launch Impact**](#user-content-area-launch) | **4** | 16 | Making it clear what you can click (which launch, which card) and what it changes, and telling who each launch reached and how it compared with its plan as stories |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **27** | 74 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **182** | **433** | |
+| **Total** | **183** | **436** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -2816,7 +2816,7 @@ The footer version is now v1.7. The landing page picture shows the small trend c
 
 ### Product Launch Impact
 
-**3 iterations · 13 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/launch.html)
+**4 iterations · 16 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/launch.html)
 
 What happens after a launch, and for how long: 16 launches, weekly from 8 weeks before to week 12, with volume against expected (seasons removed), handle time, resolution, satisfaction, repeats and service level, mix effects and overlapping launches, and planned impact against what happened.
 
@@ -2825,10 +2825,30 @@ What happens after a launch, and for how long: 16 launches, weekly from 8 weeks 
 | [**v1.6**](#user-content-launch-v1-6) | It wasn't clear which launch was shown (AI Chat Assistant), or that you could pick another: the name was only in a gray line under a general title, and the menu was a small "Launch" box | The launch name is in the page title, in blue; a timeline of all 16 launches with the shown one filled and named, a click on any other opens it, and Earlier and Later buttons; the menu is labelled "Launch shown". Chosen from four mockups (Option C) | 4 |
 | [**v1.7**](#user-content-launch-v1-7) | "Who contacted about it, and how" was three plain tables you had to read cell by cell to see whether the launch reached the customers it was aimed at | A three-line headline (who, how, complaints); for each persona and channel, an arrow from its usual share to its share of the launch's contacts, blue for more and teal for less; target personas tagged; the tables one click away. Chosen from four mockups (Option A, with arrows) | 5 |
 | [**v1.8**](#user-content-launch-v1-8) | "Planned impact against what happened" was a chart of unnamed dots: you had to hover each one to know which launch it was, and nothing said whether the plan had been right | A two-line headline (how many launches peaked in line with their plan, and the surprises); one card per planned level with its typical peak, range, a strip of dots and its launches named and clickable; surprises in purple. Chosen from four mockups (Option D) and four headline wordings (1) | 4 |
+| [**v1.9**](#user-content-launch-v1-9) | It wasn't clear that clicking a card charts it below: the only hint was the end of a gray note, and the blue outline didn't say what it meant | A line above the cards ("Click a card to chart it below. Charting … now."); the charted card is tinted, with an arrow pointing down at the chart, which has a matching blue top edge and a "Charted" label; other cards lift when you point at them. Chosen from four mockups (Option C, with Option A's line) | 3 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 to 1.5 came from the shared rounds under [Operational dashboards](#user-content-area-ops): Sort by, Zoomed trends, Status ranges, Low volume and No statistics terms, so this dashboard's own changes start at v1.6.
 
 #### Details
+
+<a name="launch-v1-9"></a>
+
+<details>
+<summary><b>v1.9 &middot; Cards that say they chart the measure below</b> &nbsp;(3 changes)</summary>
+
+**What I noticed:** the six cards under the summary each chart their measure in the card below when clicked, but the only hint was the last sentence of the gray note under them ("Select a tile to chart it"), and the blue outline on the picked card didn't say what it meant. I asked for mockups and chose Option C, the picked card joined to the chart like a tab, with Option A's line above the cards (the others were a "Chart it" button in each card and a "Charted" chip in the sticky bar).
+
+| Change | Why | Type |
+|---|---|---|
+| **A line above the cards:** "**Click a card to chart it below.** Charting contacts against expected now." It names the charted measure and changes with each click. The note on which weeks the cards cover moved up under it, without "Select a tile to chart it" | Says what clicking does before anyone has to guess, and the chart's measure is named where the reader is looking | Discoverability |
+| **The charted card joins the chart like a tab:** it's tinted blue with a small blue arrow pointing down; the chart card below has a matching blue top edge, a "Charted" label above its title, and a subtitle that starts "Click another card above to chart it instead". On phones, where the cards are in two columns, the arrow is left out | Ties the card to the chart it drives, so the outline has an obvious meaning | Clarity |
+| **Other cards lift slightly when you point at them** (not for people who've asked their system for less motion) | Behaves like a button, so it looks clickable | Discoverability |
+
+**How it was checked:** in the browser: clicking each card updates the line, the tint, the arrow and the chart title; light and dark mode; phone width (no arrow, two columns); no console errors. The Home page picture starts at the cards, so it was regenerated and shows the tinted card, arrow and blue chart edge.
+
+The footer version is now v1.9.
+
+</details>
 
 <a name="launch-v1-8"></a>
 
