@@ -2,7 +2,7 @@
 
 [Home](Home) › 3 — Dashboards › **3b — Iteration Log**
 
-**On this page:** [1. How I iterate](#user-content-how-i-iterate) · [2. What I've iterated on](#user-content-at-a-glance) · [3. Lessons that became rules](#user-content-rules) · [4. The iterations, area by area](#user-content-areas): [Data Quality Dashboard](#user-content-area-dq) · [Landing page](#user-content-area-landing) · [Executive Scorecard](#user-content-area-exec) · [Self-Service & Channel Shift](#user-content-area-self) · [Service & Access Operations](#user-content-area-service) · [Workforce Management](#user-content-area-workforce) · [Agent & Team Coaching](#user-content-area-coaching) · [Performance Driver Explorer](#user-content-area-drivers) · [Forecasting & Staffing](#user-content-area-forecast) · [Process Stability Monitor](#user-content-area-stability) · [Operational dashboards](#user-content-area-ops) · [AI chat](#user-content-area-chat)
+**On this page:** [1. How I iterate](#user-content-how-i-iterate) · [2. What I've iterated on](#user-content-at-a-glance) · [3. Lessons that became rules](#user-content-rules) · [4. The iterations, area by area](#user-content-areas): [Data Quality Dashboard](#user-content-area-dq) · [Landing page](#user-content-area-landing) · [Executive Scorecard](#user-content-area-exec) · [Self-Service & Channel Shift](#user-content-area-self) · [Service & Access Operations](#user-content-area-service) · [Workforce Management](#user-content-area-workforce) · [Agent & Team Coaching](#user-content-area-coaching) · [Performance Driver Explorer](#user-content-area-drivers) · [Forecasting & Staffing](#user-content-area-forecast) · [Process Stability Monitor](#user-content-area-stability) · [Customer Experience](#user-content-area-cx) · [Operational dashboards](#user-content-area-ops) · [AI chat](#user-content-area-chat)
 
 <a name="how-i-iterate"></a>
 
@@ -42,9 +42,10 @@
 | [**Performance Driver Explorer**](#user-content-area-drivers) | **5** | 5 | Making the drill-down trail appear only when there's somewhere to go back to, making the waterfall chart read as a walk of a named metric, and showing the change on the small panels in time order |
 | [**Forecasting & Staffing**](#user-content-area-forecast) | **19** | 46 | A first version that walks through the forecast, handle time, Erlang C and shrinkage, with every input linked to the answer |
 | [**Process Stability Monitor**](#user-content-area-stability) | **5** | 12 | Explaining the σ limits, why they step in and out, how long the baseline is, which points each count counts, and which way each signal points |
+| [**Customer Experience**](#user-content-area-cx) | **1** | 4 | Making the results-by-group table readable for business users: what each gap means, what each group is worth to the overall result, and what the counts count |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **27** | 74 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **152** | **344** | |
+| **Total** | **153** | **348** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -2221,13 +2222,53 @@ The σ symbol stays in the title, the limit labels and the key, which are short 
 
 ---
 
+<a name="area-cx"></a>
+
+### Customer Experience
+
+**1 iteration · 4 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/cx.html)
+
+How customers feel, and what drives it: satisfaction, NPS, first contact resolution and four more measures over 13 months, each group's pull on the overall result, what goes with higher scores, comment themes, and complaints by category, cause and severity.
+
+| Version | What prompted it | What I changed | Changes |
+|---|---|---|:---:|
+| [**v1.10**](#user-content-cx-v1-10) | I found three columns of the "by contact reason" table hard to read for business users: "Reading", "Pull on overall" and "n" | The gap and whether it's clear share one column; "Effect on overall CSAT" is in points, with a hover sentence and a key; a takeaway line names the biggest drag; "n" is "Surveys" or "Contacts" | 4 |
+
+The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 to 1.9 came from the shared rounds under [Operational dashboards](#user-content-area-ops), among them Month clicks, Temporary month clicks, Picked dates, No statistics terms and Picked from a list, so this dashboard's own changes start at v1.10.
+
+#### Details
+
+<a name="cx-v1-10"></a>
+
+<details>
+<summary><b>v1.10 &middot; A results table business users can read</b> &nbsp;(4 changes)</summary>
+
+**What I noticed:** on "Customer satisfaction by contact reason", three columns only made sense after reading the footnote. "Reading" said "less favorable than the rest" or "within chance", which repeated the gap beside it in statistics language. "Pull on overall" was a number with no unit (−0.24 of what?) and no plain meaning. "n" was shorthand.
+
+**What I weighed:** I mocked up two options. Both merge the gap and its reading, and rename "n". They differ in the pull column. Option A shows the effect in points ("−0.24 pts"). Option B shows what overall CSAT would be if the group matched the average ("83.6%"). B is easier to grasp on its own, but for groups above average it shows a lower overall, which can look like bad news, and its bar is harder to place. I chose A, with B's sentence in the hover.
+
+| Change | Why | Type |
+|---|---|---|
+| **"vs all" and "Reading" are one column, "vs average"** (the overall result under the heading). The gap is the number; under it, **Clearly lower** or **Clearly higher** (green when favorable, red when not, bold and uncolored for response rate, which has no better direction) or *No clear difference*. Low volume shows there too | One column less, and the chance test sits under the number it tests, in plain words. I first wrote "could be chance", but it still sounded technical; "No clear difference" is the plain opposite of "Clearly lower" | Clarity |
+| **"Pull on overall" is "Effect on overall CSAT"**, with its unit ("−0.24 pts"; per 1,000 contacts for complaints) and a line under the heading, "points it adds or takes". Hovering or tabbing to a value says it in a sentence: "If Dispute a Charge matched the average, overall CSAT would be 0.24 pts higher (83.7% instead of 83.4%)." A key names the bar colors: "Holds overall back" and "Helps overall". The footnote explains why a large group a little off the average can matter more than a small one far off, and that "No clear difference" means the gap is small enough, or based on few enough surveys, that it could be everyday ups and downs. The sort is now "Effect on overall, largest downside first" | The number says what it is and what it means for the result a manager reports | Clarity |
+| **A takeaway line above the table** names the group that holds the overall back the most, and what matching the average is worth: "Fee Complaint takes the most off overall CSAT: 0.71 pts. If it matched the 83.4% average, overall would be 84.1%." It's hidden for response rate, and whenever no group holds the result back | A reader gets the point without reading the columns | Clarity |
+| **"n" is "Surveys"** for satisfaction, NPS and effort, **"Contacts"** for resolution, repeats, complaints and response rate, in the column, the "most first" sort and the CSV | Says what's counted | Clarity |
+
+The CSV columns are now `effect_on_overall`, `clearly_different` and `surveys` or `contacts`. "Within chance" under the "vs prior month" changes, and elsewhere on the site, is unchanged for now; the footnote ties the two together. The footer version is now v1.10. The landing page picture shows only the tiles, so it didn't need regenerating.
+
+**How it was checked:** in the browser, all seven measures by contact reason: CSAT, NPS (whole points), effort (three decimals, no unit), FCR, repeat contacts and complaints (lower is better, so "adds the most to"), and response rate (no takeaway, no key). Hover by mouse; desktop and phone widths; light and dark mode; no console errors. A name clash with an existing variable stopped the page on the first load and was fixed before release.
+
+</details>
+
+---
+
 <a name="area-ops"></a>
 
 ### Operational dashboards
 
 **19 iterations · 50 changes** · [See all ten](https://robbiegerber-nu.github.io/happenbankdemo/)
 
-Ten dashboards. The [Executive Scorecard](#user-content-area-exec), [Self-Service & Channel Shift](#user-content-area-self), [Service & Access Operations](#user-content-area-service), [Workforce Management](#user-content-area-workforce), [Agent & Team Coaching](#user-content-area-coaching) the [Performance Driver Explorer](#user-content-area-drivers) and the [Process Stability Monitor](#user-content-area-stability) have since had their own updates; the rest have had only the rounds below, all shared except the last. They share one design, so each round below improved several of them at once.
+Ten dashboards. The [Executive Scorecard](#user-content-area-exec), [Self-Service & Channel Shift](#user-content-area-self), [Service & Access Operations](#user-content-area-service), [Workforce Management](#user-content-area-workforce), [Agent & Team Coaching](#user-content-area-coaching) the [Performance Driver Explorer](#user-content-area-drivers), the [Process Stability Monitor](#user-content-area-stability) and [Customer Experience](#user-content-area-cx) have since had their own updates; the rest have had only the rounds below, all shared except the last. They share one design, so each round below improved several of them at once.
 
 | Round | What prompted it | What I changed | Changes |
 |---|---|---|:---:|
