@@ -43,10 +43,10 @@
 | [**Forecasting & Staffing**](#user-content-area-forecast) | **19** | 46 | A first version that walks through the forecast, handle time, Erlang C and shrinkage, with every input linked to the answer |
 | [**Process Stability Monitor**](#user-content-area-stability) | **5** | 12 | Explaining the σ limits, why they step in and out, how long the baseline is, which points each count counts, and which way each signal points |
 | [**Customer Experience**](#user-content-area-cx) | **12** | 31 | Making each card tell its story in business language: what each gap means, what each group or problem is worth to the overall result, which changes are clear, who isn't satisfied, and why |
-| [**Customer & Persona Insights**](#user-content-area-personas) | **1** | 5 | Explaining what each column, persona and segment means, without adding clutter |
+| [**Customer & Persona Insights**](#user-content-area-personas) | **2** | 6 | Explaining what each column, persona and segment means, without adding clutter |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **27** | 74 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **165** | **380** | |
+| **Total** | **166** | **381** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -2498,17 +2498,35 @@ The CSV columns are now `effect_on_overall`, `clearly_different` and `surveys` o
 
 ### Customer & Persona Insights
 
-**1 iteration · 5 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/personas.html)
+**2 iterations · 6 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/personas.html)
 
 Who contacts us most, how, and who has the worst experience: eight measures by persona, segment, age band and digital enrollment, each group against the rest, with the reasons behind each gap.
 
 | Version | What prompted it | What I changed | Changes |
 |---|---|---|:---:|
 | [**v1.7**](#user-content-personas-v1-7) | Many column names were familiar, but a newer reader might not know what Reach or FCR meant, what each persona stood for, or what the segments were | Hover or tap notes on every column heading and on each persona, segment and digital-enrollment name: what it means, who is in it, and for segments what the name usually means at a bank | 5 |
+| [**v1.8**](#user-content-personas-v1-8) | I found the last sentence of the segment notes, "Happen Bank's data doesn't record its own definition", unnecessary | The sentence is gone; "In banking, … usually means" already says it's the usual meaning | 1 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 to 1.6 came from the shared rounds under [Operational dashboards](#user-content-area-ops): Sort by, Zoomed trends, Persona line, Dates on axes, Status ranges, Low volume and Picked from a list, so this dashboard's own changes start at v1.7.
 
 #### Details
+
+<a name="personas-v1-8"></a>
+
+<details>
+<summary><b>v1.8 &middot; Shorter segment notes</b> &nbsp;(1 change)</summary>
+
+**What I noticed:** each segment note in v1.7 ended with "Happen Bank's data doesn't record its own definition." I didn't think readers needed it.
+
+| Change | Why | Type |
+|---|---|---|
+| **The sentence is removed from the Mass, Mass Affluent, Private and Small Business notes.** They now end with the usual meaning, for example "In banking, Mass Affluent usually means customers with roughly $100K to $1M to invest." | "In banking, … usually means" already says it's the usual meaning, so the note is shorter with nothing lost | Clarity |
+
+**How it was checked:** in the browser, all four segment notes, and nowhere else on the page uses the sentence.
+
+The footer version is now v1.8. The landing page picture doesn't show the notes, so it didn't change.
+
+</details>
 
 <a name="personas-v1-7"></a>
 
