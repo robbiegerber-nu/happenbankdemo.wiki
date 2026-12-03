@@ -35,7 +35,7 @@
 | [**Data Quality Dashboard**](#user-content-area-dq) | **10** | 62 | Making results easy to find and understand, then making every warning worth acting on |
 | [**Landing page**](#user-content-area-landing) | **4** | 8 | Putting content first, making every click do what its name says, and keeping the pictures current |
 | [**Executive Scorecard**](#user-content-area-exec) | **9** | 21 | Comparing quarters as well as months, clearer change labels and fairer, labelled charts |
-| [**Self-Service & Channel Shift**](#user-content-area-self) | **13** | 24 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
+| [**Self-Service & Channel Shift**](#user-content-area-self) | **14** | 31 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
 | [**Service & Access Operations**](#user-content-area-service) | **13** | 16 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
 | [**Workforce Management**](#user-content-area-workforce) | **17** | 17 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
 | [**Agent & Team Coaching**](#user-content-area-coaching) | **12** | 12 | Making the guide to the page easy to find and understand, showing that agents can be clicked, and plainer column names |
@@ -47,7 +47,7 @@
 | [**Product Launch Impact**](#user-content-area-launch) | **4** | 16 | Making it clear what you can click (which launch, which card) and what it changes, and telling who each launch reached and how it compared with its plan as stories |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **27** | 74 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **184** | **439** | |
+| **Total** | **185** | **446** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -638,7 +638,7 @@ Part of a [change to every dashboard](#user-content-ops-viz).
 
 ### Self-Service & Channel Shift
 
-**13 iterations · 24 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/selfservice.html)
+**14 iterations · 31 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/selfservice.html)
 
 Follows requests from phone calls to phone menus and digital channels.
 
@@ -657,10 +657,34 @@ Follows requests from phone calls to phone menus and digital channels.
 | [**v1.11**](#user-content-self-v1-11) | "Too few" next to a value didn't say what was missing | "Low volume", with a hover note giving the count against the minimum ([details](#user-content-ops-lowvol)) | 1 |
 | [**v1.12**](#user-content-self-v1-12) | I asked that anything picked from a list behave the same on every dashboard | A persona clicked in the persona table gets a "Persona picked" chip in the sticky bar, and the whole row is clickable ([details](#user-content-ops-listpick)) | 1 |
 | [**v1.13**](#user-content-self-v1-13) | I asked for the same "click a card to chart it" callout as Product Launch Impact | A line above the cards, the charted card joined to the chart like a tab, and cards that lift when pointed at | 3 |
+| [**v1.14**](#user-content-self-v1-14) | I asked for the five lower panes to tell a story, like the changes on Product Launch Impact | Two chapters, and each pane leads with a headline written from the figures, then arrows, bars or cards; the tables are under "View as table" | 7 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). It was also part of the rounds under [Operational dashboards](#user-content-area-ops).
 
 #### Details
+
+<a name="self-v1-14"></a>
+
+<details>
+<summary><b>v1.14 &middot; Five panes told as a story, in two chapters</b> &nbsp;(7 changes)</summary>
+
+**Request:** look at the dashboard as a whole and improve the story in every pane below "How requests are handled", using the changes on Product Launch Impact ([v1.7](#user-content-launch-v1-7), [v1.8](#user-content-launch-v1-8)) as the example. The five panes were plain tables. I mocked up two or three options for each with the real figures, and built the recommended option for all five.
+
+| Change | Why | Type |
+|---|---|---|
+| **Two chapters, each with a heading and one line on what it covers.** "Channel shift": How each channel turns out, Where phone's share of contacts moved, Who is moving to digital. "The phone menu": What customers finish in the phone menu, What the menu could take next. Before, channel panes and menu panes were mixed | Each chapter goes from the summary to the detail, so the page reads as one story | Clarity |
+| **How each channel turns out: a headline and a card for each channel.** The headline says which channel is largest and whether that changed ("**Chat is now the largest channel:** 47.3% of contacts, up from 41.9%. Phone went from 46.5% to 42.1%."), how the growing channel held up on satisfaction and handle time, and which channel has the highest satisfaction. Each card shows the share of contacts as the big number with last year beside it (blue for more, teal for less), then contacts, CSAT, FCR and AHT with their changes | The largest fact, chat passing phone, was never stated; 60 numbers had equal weight | Clarity |
+| **Where phone's share of contacts moved: a headline and an arrow for each contact reason,** from a gray dot at the earlier share to the later share, teal for less and blue for more, with the change in bold when it's beyond chance. The headline says where the share went, why ("customers chose phone less for the same needs (−3.9 pts). A different mix of needs explains only −0.5 pts.") and in which reasons it moved most. It works for every channel in the Channel list. The "By persona" choice is gone, because "Who is moving to digital" now follows this pane | Replaces eight columns, two of them small decimals, with one picture and three sentences | Clarity |
+| **Who is moving to digital: a headline and an arrow for each persona,** showing the digital share of contacts only. The headline says how many personas moved beyond chance and which moved most, and names the least and most digital. Clicking a persona still filters the whole page; the picked persona is bold and the others fade | Digital share is where personas differ; menu containment is nearly the same for all of them, so it moved to the table view | Clarity |
+| **What customers finish in the phone menu: a headline and one bar for each task.** The blue part is the share finished in the menu, the gray part is customers who called an agent for the same need, and a mark shows the earlier share. The headline says where the menu works, where there is room to grow ("Report Lost Card, where more customers called an agent (2,678) than finished it in the menu (2,277)"), and compares contacts in the 7 days after with the 7 days before. Pointing at a bar shows the counts and the before and after figures | The point that the menu isn't failing customers was in the last two columns and a long note | Clarity |
+| **"Phone reasons with no menu task" is now "What the menu could take next",** with the 12 largest reasons sorted into three cards: Good candidates, Maybe, and Needs a person, each with its agent hours and its reasons listed. The rule is written under the cards: a good candidate is handled in under 7m 30s and resolved on the first call at least 80% of the time; needs a person takes 10 minutes or more. The CSV has a new column with each reason's group | The reader had to compare handle time and first contact resolution on every row to find the answer | Clarity |
+| **"View as table" on all five panes shows the previous tables** with every column and the Sort by lists; the headline stays above both views | Every number is still one click away, and each picture has a text alternative | Consistency |
+
+**How it was checked:** in the browser for October 2026 against October 2025 (the figures match the tables), with a persona picked against the prior month, and for chat in March 2025 sorted by change; the table view and back on all five panes, clicking a persona in the arrows, the Sort by lists; light and dark mode and a narrow window; nothing runs off the page and no errors. The scale of the two arrow charts is zoomed, and a note says so. The Home page picture shows "How requests are handled", so it didn't change.
+
+The footer version is now v1.14.
+
+</details>
 
 <a name="self-v1-13"></a>
 
