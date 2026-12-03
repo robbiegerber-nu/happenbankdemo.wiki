@@ -43,10 +43,10 @@
 | [**Forecasting & Staffing**](#user-content-area-forecast) | **19** | 46 | A first version that walks through the forecast, handle time, Erlang C and shrinkage, with every input linked to the answer |
 | [**Process Stability Monitor**](#user-content-area-stability) | **5** | 12 | Explaining the σ limits, why they step in and out, how long the baseline is, which points each count counts, and which way each signal points |
 | [**Customer Experience**](#user-content-area-cx) | **12** | 31 | Making each card tell its story in business language: what each gap means, what each group or problem is worth to the overall result, which changes are clear, who isn't satisfied, and why |
-| [**Customer & Persona Insights**](#user-content-area-personas) | **14** | 44 | Explaining what each column, persona and segment means, and what each group and chart line is compared with, without adding clutter |
+| [**Customer & Persona Insights**](#user-content-area-personas) | **15** | 45 | Explaining what each column, persona and segment means, and what each group and chart line is compared with, without adding clutter |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **27** | 74 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **178** | **419** | |
+| **Total** | **179** | **420** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -2498,7 +2498,7 @@ The CSV columns are now `effect_on_overall`, `clearly_different` and `surveys` o
 
 ### Customer & Persona Insights
 
-**14 iterations · 44 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/personas.html)
+**15 iterations · 45 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/personas.html)
 
 Who contacts us most, how, and who has the worst experience: eight measures by persona, segment, age band and digital enrollment, each group against the rest, with the reasons behind each gap.
 
@@ -2518,10 +2518,28 @@ Who contacts us most, how, and who has the worst experience: eight measures by p
 | [**v1.18**](#user-content-personas-v1-18) | The labels beside the bars didn't match the bars: 35–44 said "Prefers phone" though chat was its biggest share, and Mass said phone though half its contacts were chat | The label is now "Most used: chat", taken from the bar itself, so it always matches and changes with every filter and quarter; a persona's defined preference moved to its hover notes | 3 |
 | [**v1.19**](#user-content-personas-v1-19) | "What customers contact about" was a plain grid of numbers that didn't tell a story, and its rate column wasn't called contact rate | Ranked bars of the top 10 reasons by contact rate, a one-sentence headline, "Fix first" tags, red CSAT and FCR cells below the all-customer average, and an all-customers bar with "× usual" when a group is picked; chosen from three mockups (Option A, with Option C's red cells) | 6 |
 | [**v1.20**](#user-content-personas-v1-20) | "How often customers contact" was another plain grid that didn't tell its story | Stacked bars of each group's customers by number of contacts, ranked by the share contacting 4 or more times, with all customers on top and a plain-sentence headline; chosen from three mockups (Option A) and five headline wordings (4) | 5 |
+| [**v1.21**](#user-content-personas-v1-21) | The headline on "What customers contact about" read awkwardly: long reason names in two bold runs | Labelled bullets, one fact per line ("Most common:", "More than usual:" when filtered, "Fix first:"), with the most common reason's share as a percentage too; chosen from five wordings (2) | 1 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 to 1.6 came from the shared rounds under [Operational dashboards](#user-content-area-ops): Sort by, Zoomed trends, Persona line, Dates on axes, Status ranges, Low volume and Picked from a list, so this dashboard's own changes start at v1.7.
 
 #### Details
+
+<a name="personas-v1-21"></a>
+
+<details>
+<summary><b>v1.21 &middot; A clearer headline for contact reasons</b> &nbsp;(1 change)</summary>
+
+**What I noticed:** the v1.19 headline ran the long reason names together in two bold phrases ("Balance & Transaction Inquiry drives the most contacts (1 in 11). Password Reset / Locked Out, Mobile App Error and Online Banking Navigation are common and go worst: …"), which read awkwardly. I chose from five wordings: two labelled bullets. I also asked for the most common reason's share as a percentage, as well as "1 in 11".
+
+| Change | Why | Type |
+|---|---|---|
+| **The headline is now labelled bullets, one fact per line.** For all customers in Q3 2026: "**Most common:** Balance & Transaction Inquiry, 1 in 11 contacts (9.1%)." and "**Fix first:** Password Reset / Locked Out, Mobile App Error and Online Banking Navigation. They're common and below average on both satisfaction and first-contact resolution." With a group picked, a middle line says "**More than usual:**" with the reasons it contacts about much more than all customers, for example Credit Builder: Fraud Alert Verification (1.73×), Dispute a Charge (1.72×) and Overdraft & Fee Question (1.62×). When nothing qualifies, the line says "none" and why | The labels make the long names easy to pick out, "Fix first" matches the tags on the bars, and the percentage gives the exact share beside "1 in 11". Each line is a whole sentence, ready for translation | Clarity |
+
+**How it was checked:** in the browser for all customers, Credit Builder, Private (no "more than usual" and no "fix first" reasons), and a selection with no contacts. No console errors.
+
+The footer version is now v1.21.
+
+</details>
 
 <a name="personas-v1-20"></a>
 
