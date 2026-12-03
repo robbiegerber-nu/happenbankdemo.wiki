@@ -43,10 +43,10 @@
 | [**Forecasting & Staffing**](#user-content-area-forecast) | **19** | 46 | A first version that walks through the forecast, handle time, Erlang C and shrinkage, with every input linked to the answer |
 | [**Process Stability Monitor**](#user-content-area-stability) | **5** | 12 | Explaining the σ limits, why they step in and out, how long the baseline is, which points each count counts, and which way each signal points |
 | [**Customer Experience**](#user-content-area-cx) | **12** | 31 | Making each card tell its story in business language: what each gap means, what each group or problem is worth to the overall result, which changes are clear, who isn't satisfied, and why |
-| [**Customer & Persona Insights**](#user-content-area-personas) | **6** | 19 | Explaining what each column, persona and segment means, and what each group and chart line is compared with, without adding clutter |
+| [**Customer & Persona Insights**](#user-content-area-personas) | **7** | 21 | Explaining what each column, persona and segment means, and what each group and chart line is compared with, without adding clutter |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **27** | 74 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **170** | **394** | |
+| **Total** | **171** | **396** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -2498,7 +2498,7 @@ The CSV columns are now `effect_on_overall`, `clearly_different` and `surveys` o
 
 ### Customer & Persona Insights
 
-**6 iterations · 19 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/personas.html)
+**7 iterations · 21 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/personas.html)
 
 Who contacts us most, how, and who has the worst experience: eight measures by persona, segment, age band and digital enrollment, each group against the rest, with the reasons behind each gap.
 
@@ -2510,10 +2510,29 @@ Who contacts us most, how, and who has the worst experience: eight measures by p
 | [**v1.10**](#user-content-personas-v1-10) | On the small trend charts, a segment sat above the "All shown" line. I couldn't see how a group could be higher than all of them | The gray line is "All customers together", the subtitle says it's the same line in every chart and that groups above it raise the overall figure, and "All shown" is "All customers" everywhere on the page | 3 |
 | [**v1.11**](#user-content-personas-v1-11) | I still didn't think the two sentences above and below the group table told an everyday business user how to read it. I asked for options and chose a short key | A "How to read this table" key in four bullets; the gap columns renamed "due to what they contact us about" and "due to how it went"; the note below explains both in plain words | 4 |
 | [**v1.12**](#user-content-personas-v1-12) | After I clicked Reset, the Customer satisfaction tile was still outlined as selected. I wanted the default view clear of all selections | No tile is selected at first or after Reset; the cards below show customer satisfaction until a tile is clicked, and clicking the selected tile again clears it | 2 |
+| [**v1.13**](#user-content-personas-v1-13) | Nothing said the cards at the top could be clicked to change the tables and charts below, and nothing in the sticky bar showed when a measure was picked | A line above the cards says what clicking one does; a picked measure gets a "Measure picked" chip in the sticky bar, beside any picked persona or segment | 2 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 to 1.6 came from the shared rounds under [Operational dashboards](#user-content-area-ops): Sort by, Zoomed trends, Persona line, Dates on axes, Status ranges, Low volume and Picked from a list, so this dashboard's own changes start at v1.7.
 
 #### Details
+
+<a name="personas-v1-13"></a>
+
+<details>
+<summary><b>v1.13 &middot; Picking a measure, made visible</b> &nbsp;(2 changes)</summary>
+
+**What I noticed:** the eight cards at the top change the group table and the trend charts, but nothing said so. Once a card was picked, only its outline showed it, and the outline scrolls out of view. Other dashboards show anything picked as a chip in the sticky bar.
+
+| Change | Why | Type |
+|---|---|---|
+| **A line above the cards says what clicking one does:** "Click a card to show that measure in the group table and trend charts below. Until you do, they show customer satisfaction." Once one is picked: "Showing net promoter score in the group table and trend charts below. Click another card to change it." | Readers learn the cards are controls, and which parts of the page they change. Channels, contact reasons and "How often" don't change, so the line names only the two that do | Usability |
+| **A picked measure gets a chip in the sticky bar:** "Measure picked: Net promoter score ×", with "Click × to go back to customer satisfaction" (or "Click × to clear it" for customer satisfaction). It sits beside any persona, segment, age band or digital enrollment picked, so with two picks both chips show | It stays in view while scrolling, and works like the other "… picked" chips on every dashboard | Consistency |
+
+**How it was checked:** in the browser: page open, click NPS, pick Credit Builder from the table (two chips), × on the measure chip, click Customer satisfaction, Reset; and a link with a persona, a segment and a measure (three chips). The line, chips and link matched each time; the spoken label says only the table and trend charts change. No console errors.
+
+The footer version is now v1.13. The landing page picture doesn't show the cards, so it didn't change.
+
+</details>
 
 <a name="personas-v1-12"></a>
 
