@@ -42,10 +42,10 @@
 | [**Performance Driver Explorer**](#user-content-area-drivers) | **5** | 5 | Making the drill-down trail appear only when there's somewhere to go back to, making the waterfall chart read as a walk of a named metric, and showing the change on the small panels in time order |
 | [**Forecasting & Staffing**](#user-content-area-forecast) | **19** | 46 | A first version that walks through the forecast, handle time, Erlang C and shrinkage, with every input linked to the answer |
 | [**Process Stability Monitor**](#user-content-area-stability) | **5** | 12 | Explaining the σ limits, why they step in and out, how long the baseline is, which points each count counts, and which way each signal points |
-| [**Customer Experience**](#user-content-area-cx) | **7** | 18 | Making each card tell its story in business language: what each gap means, what each group or problem is worth to the overall result, which changes are clear, and who isn't satisfied |
+| [**Customer Experience**](#user-content-area-cx) | **8** | 22 | Making each card tell its story in business language: what each gap means, what each group or problem is worth to the overall result, which changes are clear, who isn't satisfied, and why |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **27** | 74 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **159** | **362** | |
+| **Total** | **160** | **366** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -2226,7 +2226,7 @@ The σ symbol stays in the title, the limit labels and the key, which are short 
 
 ### Customer Experience
 
-**7 iterations · 18 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/cx.html)
+**8 iterations · 22 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/cx.html)
 
 How customers feel, and what drives it: satisfaction, NPS, first contact resolution and four more measures over 13 months, each group's pull on the overall result, what goes with higher scores, comment themes, and complaints by category, cause and severity.
 
@@ -2239,10 +2239,33 @@ How customers feel, and what drives it: satisfaction, NPS, first contact resolut
 | [**v1.14**](#user-content-cx-v1-14) | I found the new note under "What goes with lower scores" confusing and asked for plain business language | Four short sentences: where problems are counted, what the effect means, don't add the rows up, and problems that go with lower scores don't always cause them | 1 |
 | [**v1.15**](#user-content-cx-v1-15) | The "mix of answers" chart looked the same every month, and the table under it was hard to follow. I asked what story the card should tell | "Who isn't satisfied?": a takeaway line, a chart of only the customers who weren't satisfied on a scale that shows change, and a Sep → Oct → change table | 4 |
 | [**v1.16**](#user-content-cx-v1-16) | I found the new takeaway line on "Who isn't satisfied?" confusing | It leads with "About 1 in 6 customers", says "most of them" and "of all customers" so the numbers are clear, and drops the repeated "(no clear change)" | 1 |
+| [**v1.17**](#user-content-cx-v1-17) | "What customers said" had no headline or story, its CSAT column was always 100% or 0%, and I didn't know what CES stood for | Themes grouped under satisfied, neutral and dissatisfied, with a takeaway line; the CSAT column removed; "Effort score (CES)" explained; unclear changes gray | 4 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). Versions 1.1 to 1.9 came from the shared rounds under [Operational dashboards](#user-content-area-ops), among them Month clicks, Temporary month clicks, Picked dates, No statistics terms and Picked from a list, so this dashboard's own changes start at v1.10.
 
 #### Details
+
+<a name="cx-v1-17"></a>
+
+<details>
+<summary><b>v1.17 &middot; What customers said, and why</b> &nbsp;(4 changes)</summary>
+
+**What I noticed:** "What customers said" listed 12 comment themes with Surveys, Share, vs prior month, CSAT and CES. It had no headline, the CSAT column read 100.0% or 0.0% on every row, and I didn't know what CES stood for (I guessed Customer Experience Score).
+
+**What I found:** CES is the Customer Effort Score: how easy it was to get help, from 1 to 7, higher is easier. Each theme comes from one answer group: the four praise themes only from satisfied customers (4–5), "Took longer than expected" and "Okay experience" only from neutral ones (3), and the six complaints only from dissatisfied ones (1–2). That's why CSAT was always 100% or 0%. Grouped that way, the card tells the story behind the one above it: satisfied customers praise four things about equally, neutral customers, the ones easiest to win over, mostly say it took longer than expected (52%), and the few dissatisfied mostly say their issue wasn't resolved (48%). I mocked it up (docs/_mockup-cx-themes.html) and chose it.
+
+| Change | Why | Type |
+|---|---|---|
+| **Themes are grouped under their answer:** "Satisfied (4–5) · 13,325 surveys, 83.4% of all", then Neutral (3) and Dissatisfied (1–2). A theme goes under the group most of its surveys answered in. "Share" is the share of that group (52% of neutral customers). The sort menu (Surveys, Effort score, Change in share) works inside each group | Shows why customers answered as they did, group by group | Clarity |
+| **The title is "What customers said, in their own words", with a takeaway line:** "Satisfied customers spread their praise evenly across 4 themes. Neutral customers most often said 'Took longer than expected' (52% of them). The few dissatisfied customers most often said 'Issue not resolved' (48% of them)." It's worked out from the data each month | The story without reading the rows | Clarity |
+| **The CSAT column is gone, and "CES" is "Effort score (CES)", "1–7, higher is easier".** A note under the table spells out Customer Effort Score | The group heading already says whether customers were satisfied; the effort score says what it measures and which way is better | Clarity |
+| **Changes in share that aren't clear are gray**, using the same test as the other tables. In Feb 2026, six stand out, such as "Took longer than expected" +2.4 pts. The CSV adds the answer group, the share of the group and whether each change is clear | Consistent with the rest of the page; only real changes catch the eye | Consistency |
+
+The footer version is now v1.17. The landing page picture shows only the tiles, so it didn't need regenerating.
+
+**How it was checked:** in the browser, Oct and Feb 2026, at desktop and phone widths, in light and dark mode; no console errors. The group headings first showed in plain type and were fixed before release.
+
+</details>
 
 <a name="cx-v1-16"></a>
 
