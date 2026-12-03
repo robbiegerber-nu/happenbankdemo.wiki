@@ -35,7 +35,7 @@
 | [**Data Quality Dashboard**](#user-content-area-dq) | **10** | 62 | Making results easy to find and understand, then making every warning worth acting on |
 | [**Landing page**](#user-content-area-landing) | **4** | 8 | Putting content first, making every click do what its name says, and keeping the pictures current |
 | [**Executive Scorecard**](#user-content-area-exec) | **9** | 21 | Comparing quarters as well as months, clearer change labels and fairer, labelled charts |
-| [**Self-Service & Channel Shift**](#user-content-area-self) | **12** | 21 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
+| [**Self-Service & Channel Shift**](#user-content-area-self) | **13** | 24 | Showing how containment and the request mix fit together, a trend that shows small changes, month clicks that behave as expected, and lists sorted the way the reader needs |
 | [**Service & Access Operations**](#user-content-area-service) | **13** | 16 | Explaining the gaps and spikes on the daily chart, showing the trend beneath them, and making heatmap clicks visible in the table |
 | [**Workforce Management**](#user-content-area-workforce) | **17** | 17 | Making it clear how far each day was from target, keeping the picked day in view on every pane, and giving tiles only to metrics that move |
 | [**Agent & Team Coaching**](#user-content-area-coaching) | **12** | 12 | Making the guide to the page easy to find and understand, showing that agents can be clicked, and plainer column names |
@@ -47,7 +47,7 @@
 | [**Product Launch Impact**](#user-content-area-launch) | **4** | 16 | Making it clear what you can click (which launch, which card) and what it changes, and telling who each launch reached and how it compared with its plan as stories |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
 | [**AI chat**](#user-content-area-chat) | **27** | 74 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **183** | **436** | |
+| **Total** | **184** | **439** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -638,7 +638,7 @@ Part of a [change to every dashboard](#user-content-ops-viz).
 
 ### Self-Service & Channel Shift
 
-**12 iterations · 21 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/selfservice.html)
+**13 iterations · 24 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/selfservice.html)
 
 Follows requests from phone calls to phone menus and digital channels.
 
@@ -656,10 +656,30 @@ Follows requests from phone calls to phone menus and digital channels.
 | [**v1.10**](#user-content-self-v1-10) | The Watch line in the ⓘ popovers read oddly ("just over 30 s to 40 s") | Exact Watch ranges and a new Off target line ([details](#user-content-ops-bands)) | 1 |
 | [**v1.11**](#user-content-self-v1-11) | "Too few" next to a value didn't say what was missing | "Low volume", with a hover note giving the count against the minimum ([details](#user-content-ops-lowvol)) | 1 |
 | [**v1.12**](#user-content-self-v1-12) | I asked that anything picked from a list behave the same on every dashboard | A persona clicked in the persona table gets a "Persona picked" chip in the sticky bar, and the whole row is clickable ([details](#user-content-ops-listpick)) | 1 |
+| [**v1.13**](#user-content-self-v1-13) | I asked for the same "click a card to chart it" callout as Product Launch Impact | A line above the cards, the charted card joined to the chart like a tab, and cards that lift when pointed at | 3 |
 
 The first version is described with the [other dashboards](#user-content-ops-0). It was also part of the rounds under [Operational dashboards](#user-content-area-ops).
 
 #### Details
+
+<a name="self-v1-13"></a>
+
+<details>
+<summary><b>v1.13 &middot; Cards that say they chart the measure below</b> &nbsp;(3 changes)</summary>
+
+**Request:** add the callout from [Product Launch Impact v1.9](#user-content-launch-v1-9), so it's clear that clicking a card charts it below.
+
+| Change | Why | Type |
+|---|---|---|
+| **A line above the cards:** "**Click a card to chart it below.** Charting IVR containment now." It names the charted measure and changes with each click. The note on which months are left out moved up under it | Says what clicking does before anyone has to guess | Discoverability |
+| **The charted card joins the chart like a tab:** tinted blue with a small arrow pointing down; the chart below has a blue top edge, a "Charted" label, and a subtitle that starts "Click another card above to chart it instead". The arrow shows only when the six cards are in one row, so it never points at another card | Ties the card to the chart it drives | Clarity |
+| **Other cards lift slightly when you point at them** (not for people who've asked their system for less motion) | Looks clickable | Discoverability |
+
+**How it was checked:** in the browser: each of the six cards updates the line, the tint and the chart title; three cards in a row (no arrow); phone width in dark mode (two columns, no arrow, nothing off the page); no errors. The Home page picture shows a different part of this page, so it didn't change.
+
+The footer version is now v1.13.
+
+</details>
 
 <a name="self-v1-12"></a>
 
