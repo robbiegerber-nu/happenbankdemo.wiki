@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 706" width="900" height="706" role="img" aria-labelledby="t d" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">What happens when a reader reports a problem</title><desc id="d">Seven steps. 1: the reader clicks Report a problem under an answer, picks a reason and adds a comment. 2: Ask the data gives the reader a report number, such as QA-0003. 3: the daily check, at 9 a.m., checks every figure in the answer against the database and opens a private ticket. 4: the person handling it reads the ticket and writes a response on it. 5: on its next run, the daily check posts the response on GitHub, showing only what the reader agreed to. 6: the reader finds the response on GitHub by the report number. 7: the person handling it writes a closing note, and the next daily check posts it and closes the ticket. Every report gets a public response within 5 business days.</desc><style>
+.bg{fill:#FFFFFF}.row{fill:#F6F4F2;stroke:rgba(35,34,34,.12)}
+.h{fill:#232222;font-size:21px;font-weight:600}.sub{fill:#636363;font-size:13px}
+.t{fill:#232222;font-size:14.5px}.t2{fill:#333333;font-size:13px}
+.rail{stroke:#B9B5B2;stroke-width:2}
+.num{fill:#232222}.nt{fill:#FFFFFF;font-size:13px;font-weight:700}
+.pa{fill:#2626FF}.pb{fill:#AD11E3}.pc{fill:#232222}.pd{fill:#FFFFFF;stroke:#232222;stroke-width:1.5}
+.pt{fill:#FFFFFF;font-size:12.5px;font-weight:600}.ptd{fill:#232222;font-size:12.5px;font-weight:600}
+.tag{fill:none;stroke:#636363;stroke-dasharray:4 3}.tagt{fill:#636363;font-size:12.5px;font-weight:600}
+.pub{fill:#EEEEFF;stroke:#2626FF}.pubt{fill:#1E1FCA;font-size:12.5px;font-weight:600}
+.loop{fill:none;stroke:#AD11E3;stroke-width:2}.loopt{fill:#AD11E3;font-size:13px;font-weight:600}
+.tip{fill:#EEEEFF;stroke:#2626FF}.tipt{fill:#232222;font-size:15px;font-weight:600}
+@media (prefers-color-scheme: dark){
+.bg{fill:#1B1A1A}.row{fill:#242323;stroke:rgba(247,241,237,.12)}
+.h,.t,.tipt{fill:#F7F1ED}.t2{fill:#D6D0CC}.sub{fill:#9E9A97}.rail{stroke:#5A5755}
+.num{fill:#F7F1ED}.nt{fill:#1B1A1A}
+.pa{fill:#8080FF}.pb{fill:#C95BF0}.pc{fill:#D6D0CC}.pd{fill:#1B1A1A;stroke:#D6D0CC}
+.pt{fill:#1B1A1A}.ptd{fill:#F7F1ED}
+.tag{stroke:#9E9A97}.tagt{fill:#9E9A97}.pub{fill:#25254A;stroke:#8080FF}.pubt{fill:#B3B3FF}
+.loop{stroke:#C95BF0}.loopt{fill:#C95BF0}.tip{fill:#25254A;stroke:#8080FF}
+}</style>
+<rect class="bg" width="900" height="706" rx="12"/>
+<text class="h" x="30" y="42">What happens when a reader reports a problem</text><text class="sub" x="30" y="64">From the report button to a public response, in seven steps</text>
+<text class="sub" x="30" y="94">Who does it:</text>
+<rect class="pa" x="114" y="78" width="67" height="24" rx="12"/><text class="pt" x="148" y="94.5" text-anchor="middle">Reader</text>
+<rect class="pb" x="191.2" y="78" width="110" height="24" rx="12"/><text class="pt" x="246" y="94.5" text-anchor="middle">Ask the data</text>
+<rect class="pc" x="311.6" y="78" width="103" height="24" rx="12"/><text class="pt" x="363" y="94.5" text-anchor="middle">Daily check</text>
+<rect class="pd" x="424.8" y="78" width="154" height="24" rx="12"/><text class="ptd" x="502" y="94.5" text-anchor="middle">Person handling it</text>
+<line class="rail" x1="52" y1="149.0" x2="52" y2="581.0"/>
+<rect class="row" x="30" y="118" width="840" height="62" rx="10"/>
+<circle class="num" cx="52" cy="149.0" r="13"/><text class="nt" x="52" y="153.5" text-anchor="middle">1</text>
+<rect class="pa" x="78" y="136.0" width="138" height="26" rx="13"/><text class="pt" x="147" y="153.5" text-anchor="middle">Reader</text>
+<text class="t" x="232" y="144">Clicks "Report a problem" under an answer.</text><text class="t2" x="232" y="164">Picks a reason and adds a comment. No name or email is asked for.</text>
+<rect class="row" x="30" y="190" width="840" height="62" rx="10"/>
+<circle class="num" cx="52" cy="221.0" r="13"/><text class="nt" x="52" y="225.5" text-anchor="middle">2</text>
+<rect class="pb" x="78" y="208.0" width="138" height="26" rx="13"/><text class="pt" x="147" y="225.5" text-anchor="middle">Ask the data</text>
+<text class="t" x="232" y="226.0">Gives the reader a report number, such as QA-0003.</text>
+<rect class="row" x="30" y="262" width="840" height="62" rx="10"/>
+<circle class="num" cx="52" cy="293.0" r="13"/><text class="nt" x="52" y="297.5" text-anchor="middle">3</text>
+<rect class="pc" x="78" y="280.0" width="138" height="26" rx="13"/><text class="pt" x="147" y="297.5" text-anchor="middle">Daily check</text>
+<text class="t" x="232" y="288">At 9 a.m., checks every figure in the answer against the database.</text><text class="t2" x="232" y="308">Opens a ticket with the conversation, the comment and the check results.</text>
+<rect class="tag" x="732" y="280.0" width="124" height="26" rx="6"/><text class="tagt" x="794" y="297.5" text-anchor="middle">Private ticket</text>
+<rect class="row" x="30" y="334" width="840" height="62" rx="10"/>
+<circle class="num" cx="52" cy="365.0" r="13"/><text class="nt" x="52" y="369.5" text-anchor="middle">4</text>
+<rect class="pd" x="78" y="352.0" width="138" height="26" rx="13"/><text class="ptd" x="147" y="369.5" text-anchor="middle">Person handling it</text>
+<text class="t" x="232" y="370.0">Reads the ticket and writes a response on it.</text>
+<rect class="tag" x="732" y="352.0" width="124" height="26" rx="6"/><text class="tagt" x="794" y="369.5" text-anchor="middle">Private ticket</text>
+<rect class="row" x="30" y="406" width="840" height="62" rx="10"/>
+<circle class="num" cx="52" cy="437.0" r="13"/><text class="nt" x="52" y="441.5" text-anchor="middle">5</text>
+<rect class="pc" x="78" y="424.0" width="138" height="26" rx="13"/><text class="pt" x="147" y="441.5" text-anchor="middle">Daily check</text>
+<text class="t" x="232" y="432">On its next run, posts the response on GitHub.</text><text class="t2" x="232" y="452">It shows only what the reader agreed to make public.</text>
+<rect class="pub" x="718" y="424.0" width="138" height="26" rx="6"/><text class="pubt" x="787" y="441.5" text-anchor="middle">Public on GitHub</text>
+<rect class="row" x="30" y="478" width="840" height="62" rx="10"/>
+<circle class="num" cx="52" cy="509.0" r="13"/><text class="nt" x="52" y="513.5" text-anchor="middle">6</text>
+<rect class="pa" x="78" y="496.0" width="138" height="26" rx="13"/><text class="pt" x="147" y="513.5" text-anchor="middle">Reader</text>
+<text class="t" x="232" y="514.0">Finds the response on GitHub by the report number.</text>
+<rect class="pub" x="718" y="496.0" width="138" height="26" rx="6"/><text class="pubt" x="787" y="513.5" text-anchor="middle">Public on GitHub</text>
+<rect class="row" x="30" y="550" width="840" height="62" rx="10"/>
+<circle class="num" cx="52" cy="581.0" r="13"/><text class="nt" x="52" y="585.5" text-anchor="middle">7</text>
+<rect class="pd" x="78" y="568.0" width="138" height="26" rx="13"/><text class="ptd" x="147" y="585.5" text-anchor="middle">Person handling it</text>
+<text class="t" x="232" y="576">Writes a closing note on the ticket.</text><text class="t2" x="232" y="596">The next daily check posts it and closes the report.</text>
+<rect class="pub" x="718" y="568.0" width="138" height="26" rx="6"/><text class="pubt" x="787" y="585.5" text-anchor="middle">Public on GitHub</text>
+<rect class="tip" x="30" y="630" width="840" height="56" rx="10"/><text class="tipt" x="50" y="664">Every report gets a public response within 5 business days.</text>
+</svg>

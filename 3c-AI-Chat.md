@@ -45,27 +45,7 @@ Suggested questions are answered instantly and for free. Your own questions cost
 
 The AI doesn't see the database. It can only ask the page for figures, and the page works them out with **the same code the dashboards use**.
 
-```mermaid
-sequenceDiagram
-    participant B as Browser
-    participant S as Server
-    participant C as Claude
-    participant L as Log
-    B->>S: Question
-    S->>L: Saves it
-    S->>C: Question, rules,<br/>tools
-    loop Up to 6 times
-        C-->>S: Asks for a figure
-        S-->>B: Passes it on
-        B->>B: Works it out with<br/>the dashboards' code
-        B->>S: Result
-        S->>C: Result
-    end
-    C-->>S: Answer
-    S->>L: Saves the answer<br/>and what was used
-    S-->>B: Answer, reference,<br/>report key
-    B->>B: Checks the figures,<br/>adds sources
-```
+![How an answer is made, in seven steps: you ask a question, the chat server checks limits and logs it, Claude asks for the figures it needs up to six times, your browser works each one out with the dashboards' code, Claude writes the answer, and your browser checks every figure before showing it](images/chat-answer-steps.svg)
 
 - **In words:** the browser sends the question, with a pass it was given after the bot check. Claude asks for figures, such as phone [service level](Glossary#user-content-service-level) for October 2026, and the browser works them out with the dashboards' own code. The log is private.
 - **Every step is saved as it happens,** so a question the page never finished is still in the log.
@@ -205,25 +185,7 @@ A script works out every logged figure again and compares. **The SQL comes from 
 
 Every logged answer, including "can't answer" and failed ones, has a button to report a problem or ask for more information.
 
-```mermaid
-sequenceDiagram
-    participant R as Reader
-    participant A as Ask the data (page, server, log)
-    participant D as Daily check (my computer)
-    participant P as Private ticket
-    participant H as Person handling it
-    participant G as Public GitHub issue
-    R->>A: Reason, comment, which earlier questions to show
-    A-->>R: Report number, such as QA-0003
-    D->>A: 9 a.m.: copies the log, checks every figure
-    D->>P: Full ticket: conversation, comment, check, SQL
-    H->>P: Comments "RESPOND no problem: ..."
-    D->>G: Next run: the response, with what the reader agreed to show
-    D->>P: Link to the response, and a rocket
-    R->>G: Finds the response by its number
-    H->>P: Comments "CLOSE: ..."
-    D->>G: Next run: posts the note, closes both
-```
+![What happens when a reader reports a problem, in seven steps: the reader reports an answer and gets a report number, the daily check tests every figure and opens a private ticket, the person handling it writes a response, the next daily check posts it on GitHub, the reader finds it by number, and a closing note closes the report](images/chat-report-steps.svg)
 
 The daily check runs on my computer at 9 a.m., or when it's next switched on. A response written in the private ticket goes out on the next run, so it should be written at least a day before it's due.
 

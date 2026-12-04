@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 764" width="900" height="764" role="img" aria-labelledby="t d" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">How an answer is made</title><desc id="d">Seven steps. 1: you type a question in your browser. 2: the chat server checks the limits and saves the question in a private log. 3: Claude reads the question with its rules and the list of figures it may ask for. Steps 4 and 5 repeat up to 6 times: Claude asks for a figure, and your browser works it out with the same code the dashboards use and sends back the result. 6: Claude writes the answer from those figures only. 7: the chat server saves the answer and what was used, and your browser checks every figure and adds its sources before showing it. Claude never sees the database.</desc><style>
+.bg{fill:#FFFFFF}.row{fill:#F6F4F2;stroke:rgba(35,34,34,.12)}
+.h{fill:#232222;font-size:21px;font-weight:600}.sub{fill:#636363;font-size:13px}
+.t{fill:#232222;font-size:14.5px}.t2{fill:#333333;font-size:13px}
+.rail{stroke:#B9B5B2;stroke-width:2}
+.num{fill:#232222}.nt{fill:#FFFFFF;font-size:13px;font-weight:700}
+.pa{fill:#2626FF}.pb{fill:#AD11E3}.pc{fill:#232222}.pd{fill:#FFFFFF;stroke:#232222;stroke-width:1.5}
+.pt{fill:#FFFFFF;font-size:12.5px;font-weight:600}.ptd{fill:#232222;font-size:12.5px;font-weight:600}
+.tag{fill:none;stroke:#636363;stroke-dasharray:4 3}.tagt{fill:#636363;font-size:12.5px;font-weight:600}
+.pub{fill:#EEEEFF;stroke:#2626FF}.pubt{fill:#1E1FCA;font-size:12.5px;font-weight:600}
+.loop{fill:none;stroke:#AD11E3;stroke-width:2}.loopt{fill:#AD11E3;font-size:13px;font-weight:600}
+.tip{fill:#EEEEFF;stroke:#2626FF}.tipt{fill:#232222;font-size:15px;font-weight:600}
+@media (prefers-color-scheme: dark){
+.bg{fill:#1B1A1A}.row{fill:#242323;stroke:rgba(247,241,237,.12)}
+.h,.t,.tipt{fill:#F7F1ED}.t2{fill:#D6D0CC}.sub{fill:#9E9A97}.rail{stroke:#5A5755}
+.num{fill:#F7F1ED}.nt{fill:#1B1A1A}
+.pa{fill:#8080FF}.pb{fill:#C95BF0}.pc{fill:#D6D0CC}.pd{fill:#1B1A1A;stroke:#D6D0CC}
+.pt{fill:#1B1A1A}.ptd{fill:#F7F1ED}
+.tag{stroke:#9E9A97}.tagt{fill:#9E9A97}.pub{fill:#25254A;stroke:#8080FF}.pubt{fill:#B3B3FF}
+.loop{stroke:#C95BF0}.loopt{fill:#C95BF0}.tip{fill:#25254A;stroke:#8080FF}
+}</style>
+<rect class="bg" width="900" height="764" rx="12"/>
+<text class="h" x="30" y="42">How an answer is made</text><text class="sub" x="30" y="64">From your question to a checked answer, in seven steps</text>
+<text class="sub" x="30" y="94">Who does it:</text>
+<rect class="pa" x="114" y="78" width="110" height="24" rx="12"/><text class="pt" x="169" y="94.5" text-anchor="middle">Your browser</text>
+<rect class="pb" x="234.4" y="78" width="103" height="24" rx="12"/><text class="pt" x="286" y="94.5" text-anchor="middle">Chat server</text>
+<rect class="pc" x="347.6" y="78" width="132" height="24" rx="12"/><text class="pt" x="414" y="94.5" text-anchor="middle">Claude (the AI)</text>
+<line class="rail" x1="52" y1="149.0" x2="52" y2="621.0"/>
+<rect class="loop" x="22" y="338" width="856" height="172" rx="12" stroke-dasharray="7 5"/>
+<text class="loopt" x="84" y="357">↻ Repeats until Claude has the figures it needs, up to 6 times</text>
+<rect class="row" x="30" y="118" width="840" height="62" rx="10"/>
+<circle class="num" cx="52" cy="149.0" r="13"/><text class="nt" x="52" y="153.5" text-anchor="middle">1</text>
+<rect class="pa" x="78" y="136.0" width="138" height="26" rx="13"/><text class="pt" x="147" y="153.5" text-anchor="middle">Your browser</text>
+<text class="t" x="232" y="154.0">You type a question.</text>
+<rect class="row" x="30" y="190" width="840" height="62" rx="10"/>
+<circle class="num" cx="52" cy="221.0" r="13"/><text class="nt" x="52" y="225.5" text-anchor="middle">2</text>
+<rect class="pb" x="78" y="208.0" width="138" height="26" rx="13"/><text class="pt" x="147" y="225.5" text-anchor="middle">Chat server</text>
+<text class="t" x="232" y="226.0">Checks the limits and passes the question to Claude.</text>
+<rect class="tag" x="662" y="208.0" width="194" height="26" rx="6"/><text class="tagt" x="759" y="225.5" text-anchor="middle">Saved in the private log</text>
+<rect class="row" x="30" y="262" width="840" height="62" rx="10"/>
+<circle class="num" cx="52" cy="293.0" r="13"/><text class="nt" x="52" y="297.5" text-anchor="middle">3</text>
+<rect class="pc" x="78" y="280.0" width="138" height="26" rx="13"/><text class="pt" x="147" y="297.5" text-anchor="middle">Claude (the AI)</text>
+<text class="t" x="232" y="298.0">Reads the question, its rules and the list of figures it may ask for.</text>
+<rect class="row" x="30" y="368" width="840" height="62" rx="10"/>
+<circle class="num" cx="52" cy="399.0" r="13"/><text class="nt" x="52" y="403.5" text-anchor="middle">4</text>
+<rect class="pc" x="78" y="386.0" width="138" height="26" rx="13"/><text class="pt" x="147" y="403.5" text-anchor="middle">Claude (the AI)</text>
+<text class="t" x="232" y="394">Asks for a figure it needs.</text><text class="t2" x="232" y="414">For example, phone service level for October 2026.</text>
+<rect class="row" x="30" y="440" width="840" height="62" rx="10"/>
+<circle class="num" cx="52" cy="471.0" r="13"/><text class="nt" x="52" y="475.5" text-anchor="middle">5</text>
+<rect class="pa" x="78" y="458.0" width="138" height="26" rx="13"/><text class="pt" x="147" y="475.5" text-anchor="middle">Your browser</text>
+<text class="t" x="232" y="466">Works the figure out and sends back the result.</text><text class="t2" x="232" y="486">It uses the same code as the dashboards, so the numbers match.</text>
+<rect class="row" x="30" y="518" width="840" height="62" rx="10"/>
+<circle class="num" cx="52" cy="549.0" r="13"/><text class="nt" x="52" y="553.5" text-anchor="middle">6</text>
+<rect class="pc" x="78" y="536.0" width="138" height="26" rx="13"/><text class="pt" x="147" y="553.5" text-anchor="middle">Claude (the AI)</text>
+<text class="t" x="232" y="554.0">Writes the answer, using only the figures it was sent.</text>
+<rect class="tag" x="662" y="536.0" width="194" height="26" rx="6"/><text class="tagt" x="759" y="553.5" text-anchor="middle">Saved in the private log</text>
+<rect class="row" x="30" y="590" width="840" height="62" rx="10"/>
+<circle class="num" cx="52" cy="621.0" r="13"/><text class="nt" x="52" y="625.5" text-anchor="middle">7</text>
+<rect class="pa" x="78" y="608.0" width="138" height="26" rx="13"/><text class="pt" x="147" y="625.5" text-anchor="middle">Your browser</text>
+<text class="t" x="232" y="626.0">Checks every figure in the answer, adds its sources and shows it.</text>
+<rect class="tip" x="30" y="670" width="840" height="74" rx="10"/><text class="tipt" x="50" y="700">Claude never sees the database.</text>
+<text class="t2" x="50" y="722">It only gets the figures your browser works out, so the chat and the charts give the same numbers.</text>
+</svg>
