@@ -67,7 +67,7 @@ sequenceDiagram
     B->>B: Checks the figures,<br/>adds sources
 ```
 
-- **In words:** the browser sends the question, with a pass it was given after the bot check. Claude asks for figures, such as phone service level for October 2026, and the browser works them out with the dashboards' own code. The log is private.
+- **In words:** the browser sends the question, with a pass it was given after the bot check. Claude asks for figures, such as phone [service level](Glossary#user-content-service-level) for October 2026, and the browser works them out with the dashboards' own code. The log is private.
 - **Every step is saved as it happens,** so a question the page never finished is still in the log.
 - **Suggested questions never reach the server:** they're answered in the browser, and nothing is logged.
 - **The key** lets only the person who saw an answer report it. What happens next is under [Reporting a problem](#reporting-a-problem).
@@ -75,11 +75,11 @@ sequenceDiagram
 | Tool | What it answers |
 |---|---|
 | **Get a metric** | One KPI for a period, with its target and a comparison |
-| **Breakdown** | A KPI by channel, queue, reason, persona and so on, where the data allows |
+| **Breakdown** | A KPI by channel, queue, reason, [persona](Glossary#user-content-persona) and so on, where the data allows |
 | **Score by outcome** | What goes with higher or lower satisfaction |
 | **Launch impact** | What happened after a product launch, including service level |
 | **Trend** | A KPI month by month, drawn as a line chart |
-| **Time of day** | A phone or chat measure by hour of the day, drawn as a column chart: contacts, service level, speed of answer, abandon rate, or staffing against required |
+| **Time of day** | A phone or chat measure by hour of the day, drawn as a column chart: contacts, service level, speed of answer, [abandon rate](Glossary#user-content-abandon), or staffing against required |
 | **Describe the personas** | Who each persona is: description, preferred channel, digital comfort, price sensitivity and typical ages |
 | **Describe the data** | What exists, and how a KPI is defined |
 
@@ -100,7 +100,7 @@ Together they cover 24 KPIs.
 - Every chart has a table view and a CSV download.
 - **A trend tests one change for chance: the first month against the last,** where the KPI allows it. The AI may not call any other rise or fall real, or explain it.
 - Months or groups with too few records aren't drawn, and the chart says so.
-- **Not available:** charts of agents or teams, pie charts, scatter plots, and daily or weekly charts. By hour, only the five phone and chat measures above: occupancy, adherence, handle time and satisfaction aren't recorded by hour. Forecasts are declined, and a line is never extended past its last month.
+- **Not available:** charts of agents or teams, pie charts, scatter plots, and daily or weekly charts. By hour, only the five phone and chat measures above: [occupancy](Glossary#user-content-occupancy), [adherence](Glossary#user-content-adherence), [handle time](Glossary#user-content-aht) and satisfaction aren't recorded by hour. Forecasts are declined, and a line is never extended past its last month.
 - Service level, speed of answer, abandon rate, contacts, handle time and digital share show at most 13 months at a time, because their data files are large.
 
 ## Decisions
@@ -318,10 +318,10 @@ The test page now flags words such as "chance", "pts" and "baseline" in any answ
 | The same server on Cloudflare, with a pretend AI | 9 of 9 |
 | Live server with the real AI | 5 questions, all right |
 | Accessibility: contrast, names, keyboard, small screens, zoom | Passed after fixes, with checks written for this page |
-| Accessibility: axe-core 4.14, with the suggested questions open | No violations after one fix shared by every page (the disclaimer is now a named region) |
+| Accessibility: [axe-core](Glossary#user-content-axe-core) 4.14, with the suggested questions open | No violations after one fix shared by every page (the disclaimer is now a named region) |
 | The same, with the two chart questions open, light and dark, desktop and phone | No violations |
 | The same, with a persona answer and the report form open, desktop in light and phone in dark | No violations; some text contrast was left undecided |
-| Screen reader on the charts | Not yet done |
+| [Screen reader](Glossary#user-content-screen-reader) on the charts | Not yet done |
 | Screen reader (Narrator), suggested questions | All five steps worked |
 | Screen reader (Narrator), code form and one live answer, on the published page | Worked |
 
@@ -329,7 +329,7 @@ The test page now flags words such as "chance", "pts" and "baseline" in any answ
 
 | Problem | Fix |
 |---|---|
-| It said a change within chance was "not a real change" | Now: "can't be told apart from no change". The data can't show that nothing happened |
+| It said a change [within chance](Glossary#user-content-within-chance) was "not a real change" | Now: "can't be told apart from no change". The data can't show that nothing happened |
 | It said the data had no persona descriptions, when the database did | The chat had only been given the names. It now has the profiles, and may say something isn't in the data only when it's on the list of known gaps |
 | It offered breakdowns that don't exist | It may only offer what a tool has listed |
 | A repeated figure was labelled "No figures used" | The label and source now carry over |
@@ -384,7 +384,7 @@ On the calendar that is about 2 weeks working most days, or 3–4 weeks at a few
 | **Shared definitions** | Service level, satisfaction and the other KPIs are built in, so the AI can't redefine them |
 | **Show the working** | Each answer has a "How this was worked out" section with the query |
 | **Read-only, with limits** | Queries can only read, and are capped in time and size |
-| **Low volume rule** | Small groups are held back by the page, not left to the AI |
+| **[Low volume](Glossary#user-content-low-volume) rule** | Small groups are held back by the page, not left to the AI |
 | **No individuals** | No customer or agent IDs or names; agents only as teams |
 | **Checked afterward** | The [checker](#checking-logged-answers) reruns each logged query against Postgres |
 | **Same language rules** | Business words; "goes together with", never "caused" |

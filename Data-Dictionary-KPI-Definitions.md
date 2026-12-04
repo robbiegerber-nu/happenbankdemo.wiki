@@ -1,6 +1,6 @@
 # Data Dictionary — KPI Definitions
 
-How each contact center KPI is calculated from the tables, with the exact columns to use.
+How each contact center KPI is calculated from the tables, with the exact columns to use. For plain-language meanings, see the [Glossary](Glossary).
 
 > **Golden rule:** always calculate a ratio from its totals, e.g. `sum(answered_within_sl) / sum(answered + abandoned − short_abandoned)`. **Never average daily or interval percentages.** A quiet interval would count as much as a busy one.
 

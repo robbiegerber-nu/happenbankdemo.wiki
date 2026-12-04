@@ -23,7 +23,7 @@ I built this project with **Claude**, an AI assistant, working on my own compute
 
 Asking for the data discovery plan this way let me add to it before anything ran.
 
-**2. Ask to see the prompt or the plan.** For the dataset, I asked for a full prompt I could review. Reading it, I extended the period and added agent names, queue waits, adherence and wrap-up time, all before a row was generated ([the story](1a-Building-the-Dataset)).
+**2. Ask to see the prompt or the plan.** For the dataset, I asked for a full prompt I could review. Reading it, I extended the period and added agent names, queue waits, [adherence](Glossary#user-content-adherence) and [wrap-up](Glossary#user-content-wrap-up) time, all before a row was generated ([the story](1a-Building-the-Dataset)).
 
 **3. Say what not to change.** A small request can grow into a redesign.
 > "Don't make any other changes."
@@ -41,10 +41,10 @@ The most useful reviews weren't about code. They were questions a business user 
 
 | What I asked | What it led to |
 |---|---|
-| "How is this calculated?" (the health score) | Plain-language explanations on every score, warning and failure |
+| "How is this calculated?" (the [health score](Glossary#user-content-health-score)) | Plain-language explanations on every score, warning and failure |
 | "What specifically changed from the previous run?" | The "what changed" panel shows the records affected, before and after (v2.4) |
 | "Why are these rules warnings every day? That seems unhelpful." | A review of all 99 checks; 31 were refined, so a clean day now scores 100 (v3.2) |
-| Fifteen days of test files instead of five | Incidents that open, stay open, get partly fixed and close, not just single failures (v3.1) |
+| Fifteen days of test files instead of five | [Incidents](Glossary#user-content-incident) that open, stay open, get partly fixed and close, not just single failures (v3.1) |
 | Are you storing enough to explain what went wrong and how it was fixed? | Every incident stores its cause, its fix and the file that fixed it |
 | Why are runs 1 to 5 all dated the same day? | Every run is labelled by the date its data runs through |
 
@@ -56,8 +56,8 @@ Running without errors isn't the same as being right. These are the checks that 
 
 | Check | What it caught |
 |---|---|
-| **Compare with how real contact centers behave** | The first dataset had adherence near 98% for everyone and NPS near −5. Both were recalibrated |
-| **Reconcile totals** | Interval totals were off by one contact: a callback requested while the center was closed |
+| **Compare with how real contact centers behave** | The first dataset had adherence near 98% for everyone and [NPS](Glossary#user-content-nps) near −5. Both were recalibrated |
+| **[Reconcile](Glossary#user-content-reconcile) totals** | Interval totals were off by one contact: a callback requested while the center was closed |
 | **Profile the data, not just the rules** | A close-date field that was always empty, which no rule had caught |
 | **Rehearse on a copy of the database** | Three issues and a slow query in the refined checks, before any real alert was raised |
 | **Compare with a second source** | Scheduled staff counted in the wrong 15 minutes, up to 16.3 people off in one slot, while all 100 checks passed ([the fix](2a-Data-Discovery#user-content-r02)) |
@@ -81,7 +81,7 @@ The staffing error is the one I'd point to. It was an AI-written script, it pass
 - **Nothing was published without my yes.** Each dashboard, fix and wiki page was shown or described to me first.
 - **Nothing was deleted without being asked.** The rehearsal database was removed only after I was told exactly what would go and that it couldn't be undone. When two more temporary folders turned up, I was asked again.
 - **What wasn't tested is said.** Every report lists what was checked and what wasn't. A screen-reader test of the dashboards is still on that list.
-- **All data is synthetic,** and every dashboard says so.
+- **All data is [synthetic](Glossary#user-content-synthetic),** and every dashboard says so.
 - **No logo or brand assets** were used without permission.
 - **AI help is credited.** Commit messages credit the assistant from v3.2 of the Data Quality Dashboard on; earlier ones don't.
 

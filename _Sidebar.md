@@ -29,6 +29,7 @@
 - [Dashboard Views](Data-Dictionary-Views)
 
 **Reference**
+- [Glossary](Glossary)
 - [Dashboard Style Guide](Dashboard-Style-Guide)
 - [Repository](https://github.com/robbiegerber-nu/happenbankdemo)
 - [SQL scripts](https://github.com/robbiegerber-nu/happenbankdemo/tree/main/sql)

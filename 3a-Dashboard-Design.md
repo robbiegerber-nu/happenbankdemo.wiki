@@ -27,7 +27,7 @@ One page can't serve everyone: a leader needs one answer in ten seconds, an anal
 | [Forecasting & Staffing](https://robbiegerber-nu.github.io/happenbankdemo/forecast.html) | Workforce management | How many agents do we need, and why? | 6 |
 | [Data Quality](https://robbiegerber-nu.github.io/happenbankdemo/quality.html) | Everyone | Can we trust the data? | All |
 
-**Build order.** I asked the AI assistant for a prioritized suite, with a leadership scorecard, a discovery dashboard and a control chart in it. It recommended what to build next and why, and I decided at each step. The scorecard came first because it fixed the KPI definitions everything else reuses. Data Quality was then restyled to match before anything new was built, so the rules were tested on an old page as well as a new one.
+**Build order.** I asked the AI assistant for a prioritized suite, with a leadership scorecard, a discovery dashboard and a [control chart](Glossary#user-content-control-chart) in it. It recommended what to build next and why, and I decided at each step. The scorecard came first because it fixed the KPI definitions everything else reuses. Data Quality was then restyled to match before anything new was built, so the rules were tested on an old page as well as a new one.
 
 ## Agreeing the rules first
 
@@ -59,7 +59,7 @@ flowchart LR
 ```
 
 - **The site is only files.** GitHub Pages runs no server, so there's no database behind the live pages. Everything a page can show is exported in advance: 271 files, about 33 MB in total, of which a page loads only the months it needs.
-- **Cubes hold parts, not percentages.** A cube stores "answered" and "answered in time", never "service level". The browser adds the parts for whatever is selected and divides once, so any mix of filters gives the right ratio.
+- **[Cubes](Glossary#user-content-cube) hold parts, not percentages.** A cube stores "answered" and "answered in time", never "service level". The browser adds the parts for whatever is selected and divides once, so any mix of filters gives the right ratio.
 - **No charting library.** Charts are drawn as SVG by plain JavaScript. Every mark, label and keyboard step follows the style guide, and there's nothing to update or break.
 - **Calculations are separate from pages.** Control limits, driver splits and fairness rules sit in small scripts of their own, such as [`spc.js`](https://github.com/robbiegerber-nu/happenbankdemo/blob/main/docs/assets/spc.js) and [`coaching.js`](https://github.com/robbiegerber-nu/happenbankdemo/blob/main/docs/assets/coaching.js), so they can be checked on their own.
 - **Bad data stays off the dashboards.** They refresh after a [daily load](2b-Data-Quality-Pipeline) only when no check failed; otherwise they keep their last good data and say so.
@@ -74,7 +74,7 @@ Most dashboard mistakes are unfair comparisons, not wrong sums. These methods ar
 |---|---|
 | **Is it just noise?** | Agent, customer, launch and channel comparisons are called a difference only at 3 standard errors or more. Control charts use limits from the process itself |
 | **Harder work looks like worse work** | Agents are compared with what the same queues and contact reasons took their group |
-| **The mix changed, not the performance** | Changes and gaps are split exactly into mix and rate parts (explorer, personas, launches, channel shift) |
+| **The mix changed, not the performance** | Changes and gaps are split exactly into mix and rate parts (explorer, [personas](Glossary#user-content-persona), launches, channel shift) |
 | **Seasons look like launch effects** | Expected volume after a launch follows the contact reasons the launch didn't touch |
 | **A short gap isn't a pattern** | A coaching focus is listed only if it was also there in the 3 months before |
 | **Rankings shame people** | Agents and teams are listed by name, never ranked; new agents are marked as ramping up |
@@ -103,10 +103,10 @@ Some things the building process itself found:
 
 ## Known limits
 
-- An automated checker (axe-core) has been run on all 11 pages ([what it found](3b-Iteration-Log#user-content-axe)). A screen-reader test is still to be done.
+- An automated checker ([axe-core](Glossary#user-content-axe-core)) has been run on all 11 pages ([what it found](3b-Iteration-Log#user-content-axe)). A screen-reader test is still to be done.
 - Some history isn't recorded in the data: agents appear under their current team, and customers under their current persona and digital enrollment.
 - The data doesn't record where in the phone menu a customer gave up.
-- Shrinkage has no dashboard target: the usual 30–35% planning guide doesn't fit this data.
+- [Shrinkage](Glossary#user-content-shrinkage) has no dashboard target: the usual 30–35% planning guide doesn't fit this data.
 
 ---
 ← [2b — Data Quality Pipeline](2b-Data-Quality-Pipeline) · [Home](Home) · **Next:** [3b — Iteration Log](3b-Iteration-Log) →

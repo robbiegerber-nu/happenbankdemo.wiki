@@ -18,6 +18,7 @@ Contact center leaders need to see, in one place, whether customers are being se
 | Follow the project from the start | [0a — Goals & Business Questions](0a-Goals-and-Business-Questions), then **Next** at the bottom of each page |
 | See how AI was used, and checked | [4a — AI-Assisted Development](4a-AI-Assisted-Development) and [3c — AI Chat in the Dashboard](3c-AI-Chat) |
 | Know whether the data can be trusted | [2a — Data Discovery](2a-Data-Discovery) and [2b — Data Quality Pipeline](2b-Data-Quality-Pipeline) |
+| Check what a term means | [Glossary](Glossary) |
 | Look up a table, column or KPI | [Data Dictionary](Data-Dictionary) or [KPI Definitions](Data-Dictionary-KPI-Definitions) |
 
 ## Project phases
@@ -59,6 +60,7 @@ Each number is a phase, and each letter is a page within it.
 ## Reference
 
 - **[Data Dictionary](Data-Dictionary):** data model, ER diagram, every table and column, KPI formulas, dashboard views
+- **[Glossary](Glossary):** plain-language meanings for contact center, data and technology terms
 - **[Dashboard Style Guide](Dashboard-Style-Guide):** the design rules every dashboard follows
 - **Repository:** [robbiegerber-nu/happenbankdemo](https://github.com/robbiegerber-nu/happenbankdemo)
 - **Generation scripts:** [`sql/`](https://github.com/robbiegerber-nu/happenbankdemo/tree/main/sql)

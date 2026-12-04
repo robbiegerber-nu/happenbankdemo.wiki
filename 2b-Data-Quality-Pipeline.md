@@ -20,7 +20,7 @@ The rule I hold the pipeline to: **if a business user can ask it, the answer is 
 | What does that mean, in plain words? | `dq_rule.problem_plain` | v3.1 (35 checks) |
 | What caused it? | `dq_incident.cause`, taken from the sender's correction or late-file notice | v3.1 |
 | How was it fixed, when, and by which file? | `dq_incident.fix`, `fix_load_id`, `resolved_run_id` | v3.1 |
-| Did the fix actually work? | The incident resolves only when no affected records remain for its day; `dq_load` shows the rows the fix replaced, removed or added | v3.1 |
+| Did the fix actually work? | The [incident](Glossary#user-content-incident) resolves only when no affected records remain for its day; `dq_load` shows the rows the fix replaced, removed or added | v3.1 |
 | How did it look day by day while it was open? | `dq_incident_update`: one row per incident per run, with the records still affected and a plain note | v3.1 |
 | Who was told? | `dq_incident.github_issue`: the alert raised for it | v3.1 |
 | What happened in this run overall? | `dq_run.summary`, generated from the run's loads and incidents | v3.1 (written by hand before) |
@@ -88,7 +88,7 @@ flowchart TD
 - **Nothing is overwritten.** Every run, load and incident update is kept, so the dashboard can show any day as it looked at the time.
 - **One incident per bad day.** A single root cause usually trips several checks (duplicate contacts also break the 15-minute totals). The checks' evidence is dated, so everything wrong with one day's data is grouped into one incident and one alert, and the headline is the check that describes the data itself (duplicate, missing, invalid) rather than a symptom.
 - **Explained isn't the same as fixed.** An unusual-volume warning on a holiday or known event is recorded as *Explained*, with no alert.
-- **Rows wait for what they refer to.** A survey or IVR call whose contact hasn't arrived is held, and loads automatically when the contact does.
+- **Rows wait for what they refer to.** A survey or [IVR](Glossary#user-content-ivr) call whose contact hasn't arrived is held, and loads automatically when the contact does.
 
 **What each result means (v3.2).** After the 15 daily loads, every check was reviewed against this standard and 31 were refined. A rehearsal of all 15 days on a copy of the database confirmed it: the same 9 problems were caught, and every clean day scored 100 ([details](3b-Iteration-Log#user-content-v3-2)). Every result is a prompt to record something, or nothing:
 
@@ -325,7 +325,7 @@ erDiagram
 
 Incident and Issue numbers differ from #9 on, because the Veterans Day finding raised no Issue.
 
-**Health score by run:** 98.4 → **91.1** (duplicates) → 93.8 → 96.1 → **88.8** (two open) → 98.4 → 97.3 → 98.4 → **92.6** (missing contacts) → 95.3 → 98.4 → 97.3 → 98.4 → 93.0 → 98.4. Each dip is a bad file, and each recovery is its fix.
+**[Health score](Glossary#user-content-health-score) by run:** 98.4 → **91.1** (duplicates) → 93.8 → 96.1 → **88.8** (two open) → 98.4 → 97.3 → 98.4 → **92.6** (missing contacts) → 95.3 → 98.4 → 97.3 → 98.4 → 93.0 → 98.4. Each dip is a bad file, and each recovery is its fix.
 
 **What this showed**
 - **One root cause trips many checks.** Duplicated contacts failed 7 checks; grouping them by day gave one incident and one alert instead of seven.
