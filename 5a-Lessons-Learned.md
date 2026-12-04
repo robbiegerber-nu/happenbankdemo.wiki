@@ -41,7 +41,7 @@ What worked, what I'd do differently, what the project can't do yet, and what co
 
 ## What it can't do yet
 
-- **Accessibility isn't fully tested.** The 11 dashboards live in November 2026 and the chat page have been through an automated checker (axe-core), which finds only some kinds of problem. The chat page has been checked with one screen reader (Narrator); the dashboards have not.
+- **Accessibility isn't fully tested.** The 11 dashboards live in November 2026 and the chat page have been through an automated checker (axe-core), which finds only some kinds of problem. Forecasting & Staffing, added later, hasn't been checked yet. The chat page has been checked with one screen reader (Narrator); the dashboards have not.
 - **Nothing runs on a schedule.** Daily loads are started by hand and published after review, on purpose for a demo.
 - **November 2026 is a replay** of October, so anything that should fade over time can't be read from it.
 - **Some detail isn't in the data:** where in the phone menu a customer gave up, and earlier teams, personas and enrollment.
