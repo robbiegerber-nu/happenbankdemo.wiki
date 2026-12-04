@@ -46,8 +46,8 @@
 | [**Customer & Persona Insights**](#user-content-area-personas) | **15** | 45 | Explaining what each column, persona and segment means, and what each group and chart line is compared with, without adding clutter |
 | [**Product Launch Impact**](#user-content-area-launch) | **4** | 16 | Making it clear what you can click (which launch, which card) and what it changes, and telling who each launch reached and how it compared with its plan as stories |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
-| [**AI chat**](#user-content-area-chat) | **32** | 80 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **190** | **452** | |
+| [**AI chat**](#user-content-area-chat) | **32** | 86 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
+| **Total** | **190** | **458** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -3303,7 +3303,7 @@ Afterwards it reported no violations in the states tested, including with tables
 
 ### AI chat
 
-**32 iterations · 80 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/chat.html)
+**32 iterations · 86 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/chat.html)
 
 Lets people ask questions in plain English. I iterated by testing it against questions with known answers (45 at first, 52 with charts, 58 with personas, 61 with launches, 64 with charts by default, 65 with business language, 66 with service level for all channels, 70 with time of day), and by reviewing the published page.
 
