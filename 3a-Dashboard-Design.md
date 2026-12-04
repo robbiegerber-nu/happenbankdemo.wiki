@@ -24,6 +24,7 @@ One page can't serve everyone: a leader needs one answer in ten seconds, an anal
 | [Customer & Persona Insights](https://robbiegerber-nu.github.io/happenbankdemo/personas.html) | Product and marketing | Who contacts us most, how, and who has the worst experience? | 9 |
 | [Product Launch Impact](https://robbiegerber-nu.github.io/happenbankdemo/launch.html) | Product and marketing | What happens after a launch, and for how long? | 8 |
 | [Self-Service & Channel Shift](https://robbiegerber-nu.github.io/happenbankdemo/selfservice.html) | Executives, operations | Are phone menus and digital channels absorbing demand? | 10 |
+| [Forecasting & Staffing](https://robbiegerber-nu.github.io/happenbankdemo/forecast.html) | Workforce management | How many agents do we need, and why? | 6 |
 | [Data Quality](https://robbiegerber-nu.github.io/happenbankdemo/quality.html) | Everyone | Can we trust the data? | All |
 
 **Build order.** I asked the AI assistant for a prioritized suite, with a leadership scorecard, a discovery dashboard and a control chart in it. It recommended what to build next and why, and I decided at each step. The scorecard came first because it fixed the KPI definitions everything else reuses. Data Quality was then restyled to match before anything new was built, so the rules were tested on an old page as well as a new one.

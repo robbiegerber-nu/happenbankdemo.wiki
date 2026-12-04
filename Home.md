@@ -31,7 +31,7 @@ Each number is a phase, and each letter is a page within it.
 | **2 — Data quality** | [2a — Data Discovery](2a-Data-Discovery) | Profiling every column, 101 data quality rules, findings, root causes and fixes | ✅ Done |
 |  | [2b — Data Quality Pipeline](2b-Data-Quality-Pipeline) | How daily data is loaded and checked, how problems are tracked and alerted, workflow and ER diagrams, and 15 days of results | ✅ Done |
 | **3 — Dashboards** | [3a — Dashboard Design & First Version](3a-Dashboard-Design) | Who each dashboard is for, design rules, exporting data for the web, fair comparisons ([style guide](Dashboard-Style-Guide)) | ✅ Done |
-|  | [3b — Iteration Log](3b-Iteration-Log) | How each dashboard version was refined, with before/after screenshots | 🔄 Ongoing (Data Quality Dashboard v1 → v3.4, landing page v1 → v2, ten operational dashboards at v1) |
+|  | [3b — Iteration Log](3b-Iteration-Log) | How each dashboard version was refined, with before/after screenshots | 🔄 Ongoing |
 |  | [3c — AI Chat in the Dashboard](3c-AI-Chat) | Letting users ask questions in plain English, safely: decisions, limits, tests and what it can't do | ✅ Done |
 | **4 — How I worked** | [4a — AI-Assisted Development](4a-AI-Assisted-Development) | How I prompted, reviewed and verified AI output, and what it got wrong | ✅ Done |
 | **5 — Wrap-up** | [5a — Lessons Learned & Next Steps](5a-Lessons-Learned) | What worked, what I'd do differently and what comes next | ✅ Done |
@@ -53,7 +53,8 @@ Each number is a phase, and each letter is a page within it.
 |  | [Customer & Persona Insights](https://robbiegerber-nu.github.io/happenbankdemo/personas.html) | Who contacts us most, how, and who has the worst experience |
 |  | [Product Launch Impact](https://robbiegerber-nu.github.io/happenbankdemo/launch.html) | What happens after a launch, and for how long |
 |  | [Self-Service & Channel Shift](https://robbiegerber-nu.github.io/happenbankdemo/selfservice.html) | Are phone menus and digital channels absorbing demand |
-| **Data** | [Data Quality Dashboard](https://robbiegerber-nu.github.io/happenbankdemo/quality.html) | Automated data quality checks on the dataset |
+| **Data** | [Forecasting & Staffing](https://robbiegerber-nu.github.io/happenbankdemo/forecast.html) | How many agents are needed and why, one step at a time |
+|  | [Data Quality Dashboard](https://robbiegerber-nu.github.io/happenbankdemo/quality.html) | Automated data quality checks on the dataset |
 
 ## Reference
 

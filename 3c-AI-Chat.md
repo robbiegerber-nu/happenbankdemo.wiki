@@ -2,7 +2,27 @@
 
 [Home](Home) › 3 — Dashboards › **3c — AI Chat in the Dashboard**
 
-**On this page:** [Two ways to use it](#two-ways-to-use-it) · [How an answer is made](#how-an-answer-is-made) · [Charts](#charts) · [Decisions](#decisions) · [Business language](#business-language) · [When it can't answer](#when-it-cant-answer) · [Checking the AI's numbers](#checking-the-ais-numbers) · [Privacy, safety and cost](#privacy-safety-and-cost) · [Question log](#question-log) · [Checking logged answers](#checking-logged-answers) · [Reporting a problem](#reporting-a-problem) · [How it was tested](#how-it-was-tested) · [What went wrong](#what-went-wrong) · [What it can't do](#what-it-cant-do) · [Planned development: Beast mode](#planned-development-beast-mode) · [The code](#the-code)
+<details>
+<summary><b>On this page</b> (16 sections)</summary>
+
+- [Two ways to use it](#two-ways-to-use-it)
+- [How an answer is made](#how-an-answer-is-made)
+- [Charts](#charts)
+- [Decisions](#decisions)
+- [Business language](#business-language)
+- [When it can't answer](#when-it-cant-answer)
+- [Checking the AI's numbers](#checking-the-ais-numbers)
+- [Privacy, safety and cost](#privacy-safety-and-cost)
+- [Question log](#question-log)
+- [Checking logged answers](#checking-logged-answers)
+- [Reporting a problem](#reporting-a-problem)
+- [How it was tested](#how-it-was-tested)
+- [What went wrong](#what-went-wrong)
+- [What it can't do](#what-it-cant-do)
+- [Planned development: Beast mode](#planned-development-beast-mode)
+- [The code](#the-code)
+
+</details>
 
 [Ask the data](https://robbiegerber-nu.github.io/happenbankdemo/chat.html) lets people type a question and get a short answer, with a link to the dashboard behind each figure and a chart when it helps. This page covers what it does, how it's kept honest and safe, how it was tested, and what it can't do.
 

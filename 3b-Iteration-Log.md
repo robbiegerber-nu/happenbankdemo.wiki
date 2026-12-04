@@ -2,7 +2,30 @@
 
 [Home](Home) › 3 — Dashboards › **3b — Iteration Log**
 
-**On this page:** [1. How I iterate](#user-content-how-i-iterate) · [2. What I've iterated on](#user-content-at-a-glance) · [3. Lessons that became rules](#user-content-rules) · [4. The iterations, area by area](#user-content-areas): [Data Quality Dashboard](#user-content-area-dq) · [Landing page](#user-content-area-landing) · [Executive Scorecard](#user-content-area-exec) · [Self-Service & Channel Shift](#user-content-area-self) · [Service & Access Operations](#user-content-area-service) · [Workforce Management](#user-content-area-workforce) · [Agent & Team Coaching](#user-content-area-coaching) · [Performance Driver Explorer](#user-content-area-drivers) · [Forecasting & Staffing](#user-content-area-forecast) · [Process Stability Monitor](#user-content-area-stability) · [Customer Experience](#user-content-area-cx) · [Customer & Persona Insights](#user-content-area-personas) · [Product Launch Impact](#user-content-area-launch) · [Operational dashboards](#user-content-area-ops) · [AI chat](#user-content-area-chat)
+<details>
+<summary><b>On this page</b> (4 sections)</summary>
+
+- [1. How I iterate](#user-content-how-i-iterate)
+- [2. What I've iterated on](#user-content-at-a-glance)
+- [3. Lessons that became rules](#user-content-rules)
+- [4. The iterations, area by area](#user-content-areas)
+  - [Data Quality Dashboard](#user-content-area-dq)
+  - [Landing page](#user-content-area-landing)
+  - [Executive Scorecard](#user-content-area-exec)
+  - [Self-Service & Channel Shift](#user-content-area-self)
+  - [Service & Access Operations](#user-content-area-service)
+  - [Workforce Management](#user-content-area-workforce)
+  - [Agent & Team Coaching](#user-content-area-coaching)
+  - [Performance Driver Explorer](#user-content-area-drivers)
+  - [Forecasting & Staffing](#user-content-area-forecast)
+  - [Process Stability Monitor](#user-content-area-stability)
+  - [Customer Experience](#user-content-area-cx)
+  - [Customer & Persona Insights](#user-content-area-personas)
+  - [Product Launch Impact](#user-content-area-launch)
+  - [Operational dashboards](#user-content-area-ops)
+  - [AI chat](#user-content-area-chat)
+
+</details>
 
 <a name="how-i-iterate"></a>
 

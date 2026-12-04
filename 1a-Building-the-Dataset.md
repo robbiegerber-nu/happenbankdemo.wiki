@@ -2,7 +2,21 @@
 
 [Home](Home) › 1 — Data › **1a — Building the Dataset**
 
-**On this page:** [Why synthetic data?](#why-synthetic-data) · [The prompt (summary)](#the-prompt-summary) · [Design decisions](#design-decisions) · [What's in the database](#whats-in-the-database) · [How the data is generated](#how-the-data-is-generated) · [Calibration: checking the AI's work](#calibration-checking-the-ais-work) · [Validation](#validation) · [Stories built into the data](#stories-built-into-the-data) · [How to rebuild it](#how-to-rebuild-it) · [What I'd do differently](#what-id-do-differently)
+<details>
+<summary><b>On this page</b> (10 sections)</summary>
+
+- [Why synthetic data?](#why-synthetic-data)
+- [The prompt (summary)](#the-prompt-summary)
+- [Design decisions](#design-decisions)
+- [What's in the database](#whats-in-the-database)
+- [How the data is generated](#how-the-data-is-generated)
+- [Calibration: checking the AI's work](#calibration-checking-the-ais-work)
+- [Validation](#validation)
+- [Stories built into the data](#stories-built-into-the-data)
+- [How to rebuild it](#how-to-rebuild-it)
+- [What I'd do differently](#what-id-do-differently)
+
+</details>
 
 **Goal:** a realistic contact center database that can answer every question on the [Goals](0a-Goals-and-Business-Questions) page, big enough to feel real, with stories in it worth finding.
 

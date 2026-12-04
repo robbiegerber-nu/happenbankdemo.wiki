@@ -18,24 +18,8 @@
   - [5a — Lessons Learned & Next Steps](5a-Lessons-Learned)
 
 **Live dashboards** *(simulated data)*
-- **[Dashboards home page](https://robbiegerber-nu.github.io/happenbankdemo/)**
-- **Overview**
-  - [Executive Scorecard](https://robbiegerber-nu.github.io/happenbankdemo/executive.html)
-  - [Ask the Data (AI chat)](https://robbiegerber-nu.github.io/happenbankdemo/chat.html)
-- **Operations**
-  - [Service & Access Operations](https://robbiegerber-nu.github.io/happenbankdemo/service.html)
-  - [Workforce Management](https://robbiegerber-nu.github.io/happenbankdemo/workforce.html)
-  - [Agent & Team Coaching](https://robbiegerber-nu.github.io/happenbankdemo/coaching.html)
-- **Analysis**
-  - [Performance Driver Explorer](https://robbiegerber-nu.github.io/happenbankdemo/drivers.html)
-  - [Process Stability Monitor](https://robbiegerber-nu.github.io/happenbankdemo/stability.html)
-- **Customers**
-  - [Customer Experience](https://robbiegerber-nu.github.io/happenbankdemo/cx.html)
-  - [Customer & Persona Insights](https://robbiegerber-nu.github.io/happenbankdemo/personas.html)
-  - [Product Launch Impact](https://robbiegerber-nu.github.io/happenbankdemo/launch.html)
-  - [Self-Service & Channel Shift](https://robbiegerber-nu.github.io/happenbankdemo/selfservice.html)
-- **Data**
-  - [Data Quality Dashboard](https://robbiegerber-nu.github.io/happenbankdemo/quality.html)
+- [Dashboards home page](https://robbiegerber-nu.github.io/happenbankdemo/)
+- [Ask the Data (AI chat)](https://robbiegerber-nu.github.io/happenbankdemo/chat.html)
 
 **Data Dictionary**
 - [Overview & data model](Data-Dictionary)
