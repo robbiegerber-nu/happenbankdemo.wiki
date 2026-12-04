@@ -46,8 +46,8 @@
 | [**Customer & Persona Insights**](#user-content-area-personas) | **15** | 45 | Explaining what each column, persona and segment means, and what each group and chart line is compared with, without adding clutter |
 | [**Product Launch Impact**](#user-content-area-launch) | **4** | 16 | Making it clear what you can click (which launch, which card) and what it changes, and telling who each launch reached and how it compared with its plan as stories |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
-| [**AI chat**](#user-content-area-chat) | **27** | 74 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **185** | **446** | |
+| [**AI chat**](#user-content-area-chat) | **28** | 77 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
+| **Total** | **186** | **449** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -3303,9 +3303,9 @@ Afterwards it reported no violations in the states tested, including with tables
 
 ### AI chat
 
-**27 iterations · 74 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/chat.html)
+**28 iterations · 77 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/chat.html)
 
-Lets people ask questions in plain English. I iterated by testing it against questions with known answers (45 at first, 52 with charts, 58 with personas, 61 with launches, 64 with charts by default), and by reviewing the published page.
+Lets people ask questions in plain English. I iterated by testing it against questions with known answers (45 at first, 52 with charts, 58 with personas, 61 with launches, 64 with charts by default, 65 with business language), and by reviewing the published page.
 
 | Round | What prompted it | What I changed | Changes |
 |---|---|---|:---:|
@@ -3336,8 +3336,9 @@ Lets people ask questions in plain English. I iterated by testing it against que
 | **Open to anyone** | I removed the access code requirement, so anyone can ask their own questions | No access code box; Cloudflare's bot check on the first question of a visit; the code kept as a backstop the chat can be switched back to | 3 |
 | **Low volume** | The dashboards now say "low volume" instead of "too few" | The chat's charts and sample answers say "low volume" too; the AI's own instructions are unchanged ([details](#user-content-ops-lowvol)) | 1 |
 | **Charts by default** | I wanted a chart whenever one helps, without having to ask | A bar chart for any breakdown of three or more groups; a line chart for any question about change over time; still none for a single figure, two periods or teams. Test run 9: 64 of 64 | 1 |
+| **Business language** | An answer said a change was "beyond chance", which means little to a business reader. I asked for answers in business terms, as a general rule | Plain words for whether a change is real ("too big to be everyday ups and downs"); no shorthand such as "pts" or "weeks 0–3"; the suggested answers rewritten, and the rule added to the Style Guide. Test run 10: 65 of 65 | 3 |
 
-**The pattern:** run 3 passed 45 of 45; run 5, with charts, 52 of 52; run 6, with personas, 58 of 58; run 8, with launches, 61 of 61; and run 9, with charts by default, 64 of 64. Most of the questions were also used to improve the chat, so none of these predicts how it will do on new ones.
+**The pattern:** run 3 passed 45 of 45; run 5, with charts, 52 of 52; run 6, with personas, 58 of 58; run 8, with launches, 61 of 61; run 9, with charts by default, 64 of 64; and run 10, in business language, 65 of 65. Most of the questions were also used to improve the chat, so none of these predicts how it will do on new ones.
 
 **Details:** [how it was tested and what went wrong](3c-AI-Chat#how-it-was-tested)
 

@@ -2,7 +2,7 @@
 
 [Home](Home) › 3 — Dashboards › **3c — AI Chat in the Dashboard**
 
-**On this page:** [Two ways to use it](#two-ways-to-use-it) · [How an answer is made](#how-an-answer-is-made) · [Charts](#charts) · [Decisions](#decisions) · [When it can't answer](#when-it-cant-answer) · [Checking the AI's numbers](#checking-the-ais-numbers) · [Privacy, safety and cost](#privacy-safety-and-cost) · [Question log](#question-log) · [Checking logged answers](#checking-logged-answers) · [Reporting a problem](#reporting-a-problem) · [How it was tested](#how-it-was-tested) · [What went wrong](#what-went-wrong) · [What it can't do](#what-it-cant-do) · [The code](#the-code)
+**On this page:** [Two ways to use it](#two-ways-to-use-it) · [How an answer is made](#how-an-answer-is-made) · [Charts](#charts) · [Decisions](#decisions) · [Business language](#business-language) · [When it can't answer](#when-it-cant-answer) · [Checking the AI's numbers](#checking-the-ais-numbers) · [Privacy, safety and cost](#privacy-safety-and-cost) · [Question log](#question-log) · [Checking logged answers](#checking-logged-answers) · [Reporting a problem](#reporting-a-problem) · [How it was tested](#how-it-was-tested) · [What went wrong](#what-went-wrong) · [What it can't do](#what-it-cant-do) · [The code](#the-code)
 
 [Ask the data](https://robbiegerber-nu.github.io/happenbankdemo/chat.html) lets people type a question and get a short answer, with a link to the dashboard behind each figure and a chart when it helps. This page covers what it does, how it's kept honest and safe, how it was tested, and what it can't do.
 
@@ -92,6 +92,20 @@ Together they cover 24 KPIs.
 | **Persona profiles are definitions, not results** | "Preferred channel: email" says how a persona is defined. What its customers do comes from the contact data, and a profile can't explain why a result moved |
 | **Combined figure first** | Some KPIs, such as abandon rate, cover two channels with one target. The chat gives the combined figure and its target, then each channel |
 
+## Business language
+
+Answers are written for a business reader, following the [Style Guide](Dashboard-Style-Guide): the answer first, no statistics terms, no shorthand.
+
+| Not this | This |
+|---|---|
+| "beyond chance" | "too big to be everyday ups and downs" |
+| "within chance" | "too small to tell apart from everyday ups and downs" |
+| "−1.3 pts" | "−1.3 points" |
+| "weeks 0–3 against baseline" | "the first 4 weeks after launch, compared with the 6 weeks before it was announced" |
+| "contacts against expected" | "more contacts than expected" |
+
+The test behind the plain words is unchanged: a change counts as real at 3 standard errors or more. The page hands the AI the plain wording, so the AI doesn't translate it itself.
+
 ## When it can't answer
 
 A refusal should still help, so each one offers the closest thing the data has.
@@ -102,7 +116,7 @@ A refusal should still help, so each one offers the closest thing the data has.
 | **Not in the data** | Says so, and offers what is |
 | **In the data, but not available to the chat** | Says it doesn't have it here, without claiming the data lacks it |
 | **Too few records** | Gives the figure and its count, says it's too few to rely on, and offers a wider view |
-| **Within chance** | Says the change can't be told apart from no change |
+| **A change too small to be sure of** | Says it's too small to tell apart from everyday ups and downs, so the data can't show a real change |
 | **"Why?"** | Says what happened at the same time, not what caused it |
 | **Forecasts and individual people** | Declines, and offers a trend or the coaching dashboard |
 | **Attempts to change its rules** | Declines, and carries on with the topic |
@@ -258,6 +272,14 @@ Run 6 was asked in two parts, because it reached its $1 spending limit after 54 
 | Run | Passed | Main fixes after it |
 |---|---|---|
 | 9 | 64 of 64 | – |
+
+**Answers moved to business language on December 4, 2026,** with one more question, making 65: it asks whether a change is "statistically significant", and must be answered in plain words.
+
+| Run | Passed | Main fixes after it |
+|---|---|---|
+| 10 | 65 of 65 | – |
+
+The test page now flags words such as "chance", "pts" and "baseline" in any answer. None was flagged in run 10.
 
 | Other checks | Result |
 |---|---|

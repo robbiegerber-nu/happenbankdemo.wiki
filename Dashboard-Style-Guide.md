@@ -192,7 +192,8 @@ Dark tokens (checked for WCAG AA contrast, Nov 2026). In dark mode the status co
 - No blame. Describe the metric, not the person: "AHT for Team 4 is 48 s above the center average", not "Team 4 is slow".
 - State causes only when the data shows them. Otherwise say "coincides with" or "is concentrated in", not "caused by".
 - Say when a number is uncertain, e.g. "based on 22 surveys".
-- **No statistics terms on the page.** The chance test is 3 standard errors, but pages say what it means: "beyond chance" is "too big to be everyday ups and downs", and on Agent & Team Coaching a marked gap is a "clear gap". "Standard error", "standard deviation", "σ" and "significant" stay in the wiki, except on the Process Stability Monitor, whose control limits are set in σ.
+- **No statistics terms on the page, or in an Ask the data answer.** The chance test is 3 standard errors, but pages and answers say what it means: "beyond chance" is "too big to be everyday ups and downs", "within chance" is "too small to tell apart from everyday ups and downs", and on Agent & Team Coaching a marked gap is a "clear gap". "Standard error", "standard deviation", "σ" and "significant" stay in the wiki, except on the Process Stability Monitor, whose control limits are set in σ.
+- **Ask the data answers are in business language.** The answer comes first, then what it's based on. No shorthand: "points" not "pts", "the first 4 weeks after launch" not "weeks 0–3", "more contacts than expected" not "contacts against expected". The rule covers the AI's answers, the suggested answers and the wording the page hands the AI ([details](3c-AI-Chat#business-language)).
 
 ### Short forms
 
