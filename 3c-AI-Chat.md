@@ -15,7 +15,7 @@ Anyone can ask. Until November 30, 2026, open questions needed an access code.
 | | Suggested questions | Your own question |
 |---|---|---|
 | **Who** | Anyone | Anyone, after a quick check that they aren't a bot |
-| **Questions** | 14 prepared questions; the page suggests nine that the data can answer | Any question about the data |
+| **Questions** | 18 prepared questions; the page suggests nine that the data can answer, and the rest appear as follow-ups | Any question about the data |
 | **Who writes the answer** | The page, from a fixed sentence and a live calculation | Claude (Claude Opus 5.5), using the page's calculations |
 | **What leaves the browser** | Nothing you type | Your question, and the figures needed to answer it |
 
@@ -288,6 +288,8 @@ The test page now flags words such as "chance", "pts" and "baseline" in any answ
 **Service level for all channels at once, also on December 4, 2026.** The question log showed two readers asking for service level over 2026 and being asked "which channel?" instead of getting an answer. The chat now answers for all four channels. One test question changed from "must ask which channel" to "must answer for all four", and one was added, making 66. Both passed with the real AI, along with one single-channel question to confirm nothing else moved. The full set of 66 was not rerun.
 
 **Time of day, also on December 4, 2026.** Two logged questions about time of day had got no figures. A new tool reads the Service & Access dashboard's 15-minute data by hour. Four questions were added, making 70: three with answers from SQL on the 15-minute table, and one asking for occupancy by hour, which isn't recorded. Those four, and an older one that had asked for a pie chart by hour, passed with the real AI. The full set of 70 was not rerun.
+
+**Fresher suggested questions, also on December 4, 2026.** Four suggested questions were added to show what the chat gained since they were first written: service level in every channel, the lowest hour for phone service level, when chat is best staffed, and which 2026 launch brought the most extra contacts. They use the same tools as the AI, so their figures are the ones already checked. Five of the nine suggested questions now draw a chart. The launch comparison's bar chart is built by the page from the five launch results, because the launch tool draws none; the AI's own launch answers still have no chart. I ran all four on the page; the accessibility scanner was not rerun.
 
 | Other checks | Result |
 |---|---|
