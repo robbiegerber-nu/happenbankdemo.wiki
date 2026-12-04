@@ -2,7 +2,7 @@
 
 [Home](Home) › 3 — Dashboards › **3c — AI Chat in the Dashboard**
 
-**On this page:** [Two ways to use it](#two-ways-to-use-it) · [How an answer is made](#how-an-answer-is-made) · [Charts](#charts) · [Decisions](#decisions) · [Business language](#business-language) · [When it can't answer](#when-it-cant-answer) · [Checking the AI's numbers](#checking-the-ais-numbers) · [Privacy, safety and cost](#privacy-safety-and-cost) · [Question log](#question-log) · [Checking logged answers](#checking-logged-answers) · [Reporting a problem](#reporting-a-problem) · [How it was tested](#how-it-was-tested) · [What went wrong](#what-went-wrong) · [What it can't do](#what-it-cant-do) · [The code](#the-code)
+**On this page:** [Two ways to use it](#two-ways-to-use-it) · [How an answer is made](#how-an-answer-is-made) · [Charts](#charts) · [Decisions](#decisions) · [Business language](#business-language) · [When it can't answer](#when-it-cant-answer) · [Checking the AI's numbers](#checking-the-ais-numbers) · [Privacy, safety and cost](#privacy-safety-and-cost) · [Question log](#question-log) · [Checking logged answers](#checking-logged-answers) · [Reporting a problem](#reporting-a-problem) · [How it was tested](#how-it-was-tested) · [What went wrong](#what-went-wrong) · [What it can't do](#what-it-cant-do) · [Planned development: Beast mode](#planned-development-beast-mode) · [The code](#the-code)
 
 [Ask the data](https://robbiegerber-nu.github.io/happenbankdemo/chat.html) lets people type a question and get a short answer, with a link to the dashboard behind each figure and a chart when it helps. This page covers what it does, how it's kept honest and safe, how it was tested, and what it can't do.
 
@@ -73,6 +73,7 @@ Together they cover 24 KPIs.
 | **Line** | A KPI by month | Zoomed in, says so, and can start at zero; target line; numbered events; totals drawn per day |
 | **Bars** | A KPI by channel, reason, persona and so on | Starts at zero, with every value shown beside its bar |
 
+- **At most two charts an answer, with one exception:** service level with no channel named gives four line charts, one a channel. Each channel has its own time limit and target, so they are never combined into one figure or one chart.
 - Every chart has a table view and a CSV download.
 - **A trend tests one change for chance: the first month against the last,** where the KPI allows it. The AI may not call any other rise or fall real, or explain it.
 - Months or groups with too few records aren't drawn, and the chart says so.
@@ -112,7 +113,7 @@ A refusal should still help, so each one offers the closest thing the data has.
 
 | Situation | What it does |
 |---|---|
-| **Unclear** | Asks one short question ("service level" needs a channel) |
+| **Unclear** | Asks one short question. "Service level" with no channel is not unclear: it answers for all four channels |
 | **Not in the data** | Says so, and offers what is |
 | **In the data, but not available to the chat** | Says it doesn't have it here, without claiming the data lacks it |
 | **Too few records** | Gives the figure and its count, says it's too few to rely on, and offers a wider view |
@@ -281,6 +282,8 @@ Run 6 was asked in two parts, because it reached its $1 spending limit after 54 
 
 The test page now flags words such as "chance", "pts" and "baseline" in any answer. None was flagged in run 10.
 
+**Service level for all channels at once, also on December 4, 2026.** The question log showed two readers asking for service level over 2026 and being asked "which channel?" instead of getting an answer. The chat now answers for all four channels. One test question changed from "must ask which channel" to "must answer for all four", and one was added, making 66. Both passed with the real AI, along with one single-channel question to confirm nothing else moved. The full set of 66 was not rerun.
+
 | Other checks | Result |
 |---|---|
 | Dashboard tools against the SQL answers, including the charts' values and the persona profiles | 42 of 42 |
@@ -315,7 +318,57 @@ The test page now flags words such as "chance", "pts" and "baseline" in any answ
 - **It can still word something badly.** Follow the source link before relying on an answer.
 - **The figures are worked out in the visitor's browser.** Anyone could alter what they see, but only in their own conversation.
 
-**Next:** a searchable copy of the data in the browser, for questions the dashboards don't cover. Its answers would be labelled "Exploratory", and it would hold no agent names or IDs.
+**Next:** see [Planned development: Beast mode](#planned-development-beast-mode).
+
+## Planned development: Beast mode
+
+**Status: planned, not started.** I reviewed this plan on December 4, 2026 and put it aside for now because of the time it needs: about 20–30 hours.
+
+**What it is.** Today the chat can only use the dashboards' calculations. In Beast mode it could write its own queries over the underlying records, to answer questions the dashboards don't cover, such as "Do customers who used the phone menu first rate us lower?"
+
+**How it would work**
+
+1. A copy of the data sits on the site in a compact format (Parquet), with identities removed.
+2. A small database engine (DuckDB) runs in the visitor's browser when a question needs it.
+3. The AI writes a query, the browser runs it, and the AI explains the result in business language.
+4. Dashboard answers still come first. The chat explores only when its trusted tools can't answer.
+
+This needs no new hosting account and adds no database cost.
+
+**Steps, sessions and time.** A session is one sitting of about 2–4 hours, including reviews and test runs.
+
+| Step | What it delivers | Sessions | Working time | My review time within it |
+|---|---|---|---|---|
+| **0. Proof of concept** | The real file sizes and load times on a computer and a phone; a go or no-go | ½–1 | 1–3 hours | About 15 minutes |
+| **1. Data copy** | De-identified tables, a plain-words data guide for the AI, built-in KPI definitions, and a check that they match the dashboards | 1–2 | 3–6 hours | About 30 minutes |
+| **2. Query tool** | The engine in the page, the new tool, limits on queries, and logging | 2 | 5–8 hours | About 30 minutes |
+| **3. AI rules and testing** | About 35 new test questions with known answers, including trick ones, and two or three AI test runs | 2–3 | 6–10 hours | About 1–2 hours |
+| **4. Presentation and QA** | The label, "How this was worked out", charts of results, the checker, reports, accessibility, wiki and log | 1–2 | 3–6 hours | About 1 hour |
+| **Total** | | **7–10** | **About 20–30 hours** | **About 3–4 hours** |
+
+On the calendar that is about 2 weeks working most days, or 3–4 weeks at a few sittings a week. The estimate is rough: it's based on how long the question log, the checker and the reports each took.
+
+**The main risk** is that an AI writing its own queries can produce a number that looks right and isn't. The planned safeguards:
+
+| Safeguard | What it does |
+|---|---|
+| **"Exploratory" label** | These answers are marked differently from "Dashboard figures" |
+| **Shared definitions** | Service level, satisfaction and the other KPIs are built in, so the AI can't redefine them |
+| **Show the working** | Each answer has a "How this was worked out" section with the query |
+| **Read-only, with limits** | Queries can only read, and are capped in time and size |
+| **Low volume rule** | Small groups are held back by the page, not left to the AI |
+| **No individuals** | No customer or agent IDs or names; agents only as teams |
+| **Checked afterward** | The [checker](#checking-logged-answers) reruns each logged query against Postgres |
+| **Same language rules** | Business words; "goes together with", never "caused" |
+
+**What is still unknown**
+
+- **Size.** The database is about 4 GB. Trimmed and compressed, I expect roughly 50–150 MB, split by month and read in pieces. Step 0 measures it. If it's too heavy for a browser, the plan changes to a slimmer copy or a hosted database, which adds time.
+- **Phones may struggle.** If so, the chat would say so and keep answering from the dashboards.
+- **Step 3 is the least certain.** Open-ended answers usually need more rounds of fixes than fixed tools did.
+- **Cost.** Exploratory answers take more AI work, perhaps 2–4 times the 5 cents of today's answers, so the $50 monthly limit could be reached. The three test runs would cost roughly $3–5 each.
+
+**Limits it would still have:** it finds associations, not causes; "all the data" means all the records, not identities or free-text comments; and a wrong query can't be fully prevented, only labelled, shown and checked afterward.
 
 ## The code
 

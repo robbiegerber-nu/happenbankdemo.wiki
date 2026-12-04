@@ -46,8 +46,8 @@
 | [**Customer & Persona Insights**](#user-content-area-personas) | **15** | 45 | Explaining what each column, persona and segment means, and what each group and chart line is compared with, without adding clutter |
 | [**Product Launch Impact**](#user-content-area-launch) | **4** | 16 | Making it clear what you can click (which launch, which card) and what it changes, and telling who each launch reached and how it compared with its plan as stories |
 | [**Operational dashboards**](#user-content-area-ops) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
-| [**AI chat**](#user-content-area-chat) | **28** | 77 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **186** | **449** | |
+| [**AI chat**](#user-content-area-chat) | **30** | 80 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
+| **Total** | **188** | **452** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -3303,9 +3303,9 @@ Afterwards it reported no violations in the states tested, including with tables
 
 ### AI chat
 
-**28 iterations · 77 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/chat.html)
+**30 iterations · 80 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/chat.html)
 
-Lets people ask questions in plain English. I iterated by testing it against questions with known answers (45 at first, 52 with charts, 58 with personas, 61 with launches, 64 with charts by default, 65 with business language), and by reviewing the published page.
+Lets people ask questions in plain English. I iterated by testing it against questions with known answers (45 at first, 52 with charts, 58 with personas, 61 with launches, 64 with charts by default, 65 with business language, 66 with service level for all channels), and by reviewing the published page.
 
 | Round | What prompted it | What I changed | Changes |
 |---|---|---|:---:|
@@ -3337,6 +3337,8 @@ Lets people ask questions in plain English. I iterated by testing it against que
 | **Low volume** | The dashboards now say "low volume" instead of "too few" | The chat's charts and sample answers say "low volume" too; the AI's own instructions are unchanged ([details](#user-content-ops-lowvol)) | 1 |
 | **Charts by default** | I wanted a chart whenever one helps, without having to ask | A bar chart for any breakdown of three or more groups; a line chart for any question about change over time; still none for a single figure, two periods or teams. Test run 9: 64 of 64 | 1 |
 | **Business language** | An answer said a change was "beyond chance", which means little to a business reader. I asked for answers in business terms, as a general rule | Plain words for whether a change is real ("too big to be everyday ups and downs"); no shorthand such as "pts" or "weeks 0–3"; the suggested answers rewritten, and the rule added to the Style Guide. Test run 10: 65 of 65 | 3 |
+| **All channels at once** | The question log showed readers asking for "service level over 2026" and getting "which channel?" back instead of an answer. I chose this as the first quick improvement | A question about service level with no channel is answered for all four (phone, chat, email and secure message, callback), each against its own target and never combined into one figure; over time, four line charts, the one answer allowed more than two. Two test questions changed or added, making 66; both passed with the real AI | 2 |
+| **Beast mode, planned** | Open questions over all the data would take about 20–30 hours, too much for now. I asked for the plan to be kept in the wiki as planned development, under the name "Beast mode" | A [Planned development](3c-AI-Chat#planned-development-beast-mode) section: how it would work, the safeguards, and each step with its sessions and hours. Nothing built | 1 |
 
 **The pattern:** run 3 passed 45 of 45; run 5, with charts, 52 of 52; run 6, with personas, 58 of 58; run 8, with launches, 61 of 61; run 9, with charts by default, 64 of 64; and run 10, in business language, 65 of 65. Most of the questions were also used to improve the chat, so none of these predicts how it will do on new ones.
 
