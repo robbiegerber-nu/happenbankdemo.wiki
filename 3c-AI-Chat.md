@@ -59,6 +59,7 @@ sequenceDiagram
 | **Score by outcome** | What goes with higher or lower satisfaction |
 | **Launch impact** | What happened after a product launch, including service level |
 | **Trend** | A KPI month by month, drawn as a line chart |
+| **Time of day** | A phone or chat measure by hour of the day, drawn as a column chart: contacts, service level, speed of answer, abandon rate, or staffing against required |
 | **Describe the personas** | Who each persona is: description, preferred channel, digital comfort, price sensitivity and typical ages |
 | **Describe the data** | What exists, and how a KPI is defined |
 
@@ -72,12 +73,14 @@ Together they cover 24 KPIs.
 |---|---|---|
 | **Line** | A KPI by month | Zoomed in, says so, and can start at zero; target line; numbered events; totals drawn per day |
 | **Bars** | A KPI by channel, reason, persona and so on | Starts at zero, with every value shown beside its bar |
+| **Columns** | A phone or chat measure by hour of the day | Starts at zero; earliest hour on the left; target line |
 
 - **At most two charts an answer, with one exception:** service level with no channel named gives four line charts, one a channel. Each channel has its own time limit and target, so they are never combined into one figure or one chart.
+- **Hours are compared as recorded.** No hour is tested against another, so the AI says which are higher or lower, and never why.
 - Every chart has a table view and a CSV download.
 - **A trend tests one change for chance: the first month against the last,** where the KPI allows it. The AI may not call any other rise or fall real, or explain it.
 - Months or groups with too few records aren't drawn, and the chart says so.
-- **Not available:** charts of agents or teams, pie charts, scatter plots, and daily or hourly charts. Forecasts are declined, and a line is never extended past its last month.
+- **Not available:** charts of agents or teams, pie charts, scatter plots, and daily or weekly charts. By hour, only the five phone and chat measures above: occupancy, adherence, handle time and satisfaction aren't recorded by hour. Forecasts are declined, and a line is never extended past its last month.
 - Service level, speed of answer, abandon rate, contacts, handle time and digital share show at most 13 months at a time, because their data files are large.
 
 ## Decisions
@@ -169,12 +172,12 @@ A script works out every logged figure again and compares. **The SQL comes from 
 
 | | |
 |---|---|
-| **Covered** | Single figures, comparisons, breakdowns and trends, for all 24 KPIs and every filter; product launches; satisfaction by outcome; persona profiles |
+| **Covered** | Single figures, comparisons, breakdowns and trends, for all 24 KPIs and every filter; product launches; satisfaction by outcome; persona profiles; phone and chat by hour of day |
 | **Compared** | Values and how they're shown, record counts, "too few", targets, changes and chance readings, shares, the groups and their order, months, filters |
 | **Not compared** | Events listed beside a result, such as the summer 2025 staffing gap, and fixed notes |
 | **Result** | Match or mismatch for each question, what differs, and the SQL to run it yourself |
 
-**How the checker was tested:** 547 results from the page's own code, across every KPI, filter and launch, all matched the source tables. Then 4,730 results with one value changed were all caught. Earlier runs of that test missed 28 in all: wrong period labels, target labels and one definition. Checks for those were added.
+**How the checker was tested:** 580 results from the page's own code, across every KPI, filter, launch and hour-of-day measure, all matched the source tables. Then 5,333 results with one value changed were all caught. Earlier runs of that test missed 28 in all: wrong period labels, target labels and one definition. Checks for those were added.
 
 **Limit:** a match means the figures are right for what the AI *asked for*. A person still judges whether it asked for the right thing and worded the answer fairly. The checker uses the dashboards' own rounding and target rules, so it wouldn't find a mistake in those.
 
@@ -284,9 +287,11 @@ The test page now flags words such as "chance", "pts" and "baseline" in any answ
 
 **Service level for all channels at once, also on December 4, 2026.** The question log showed two readers asking for service level over 2026 and being asked "which channel?" instead of getting an answer. The chat now answers for all four channels. One test question changed from "must ask which channel" to "must answer for all four", and one was added, making 66. Both passed with the real AI, along with one single-channel question to confirm nothing else moved. The full set of 66 was not rerun.
 
+**Time of day, also on December 4, 2026.** Two logged questions about time of day had got no figures. A new tool reads the Service & Access dashboard's 15-minute data by hour. Four questions were added, making 70: three with answers from SQL on the 15-minute table, and one asking for occupancy by hour, which isn't recorded. Those four, and an older one that had asked for a pie chart by hour, passed with the real AI. The full set of 70 was not rerun.
+
 | Other checks | Result |
 |---|---|
-| Dashboard tools against the SQL answers, including the charts' values and the persona profiles | 42 of 42 |
+| Dashboard tools against the SQL answers, including the charts' values, the persona profiles and three by hour of day | 48 of 48 |
 | Server rules: codes, limits, spending, broken requests, the question log and reports | 78 of 78 |
 | The same server on Cloudflare, with a pretend AI | 9 of 9 |
 | Live server with the real AI | 5 questions, all right |
@@ -315,6 +320,7 @@ The test page now flags words such as "chance", "pts" and "baseline" in any answ
 ## What it can't do
 
 - **It only answers what the tools cover.** It can't run new analysis on the raw data.
+- **Time of day is phone and chat only, at most 3 months at a time.** Single days and weeks stay on the dashboards.
 - **It can still word something badly.** Follow the source link before relying on an answer.
 - **The figures are worked out in the visitor's browser.** Anyone could alter what they see, but only in their own conversation.
 
