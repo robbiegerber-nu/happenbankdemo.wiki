@@ -23,7 +23,7 @@ What worked, what I'd do differently, what the project can't do yet, and what co
 | **Write the questions before the data.** Every dashboard traces back to one | [Goals & business questions](0a-Goals-and-Business-Questions) |
 | **Agree the design rules once.** Later dashboards reused the header, formats, status rules and KPI list instead of deciding them again | [Style guide](Dashboard-Style-Guide) |
 | **Store totals, work out ratios last.** Any mix of filters gives the right answer | [Dashboard design](3a-Dashboard-Design) |
-| **Make a warning mean something new.** Five checks warned on every run until the rules were reviewed | [Iteration log, v3.2](3b-Iteration-Log#user-content-v3-2) |
+| **Make a warning mean something new.** Five checks warned on every run until the rules were reviewed | [Iteration log, v3.2](3b-Iteration-Log-Data-Quality-Dashboard#user-content-v3-2) |
 | **Rehearse on a copy.** Rule changes and daily loads were tested without touching live data or raising real alerts | [Pipeline](2b-Data-Quality-Pipeline) |
 | **Keep bad data off the dashboards.** After a failed load they keep their last good data and say so | [Pipeline](2b-Data-Quality-Pipeline) |
 | **Turn a fix into a rule.** If a problem could happen again, the fix becomes a rule or a check | [Iteration log](3b-Iteration-Log#user-content-rules) |

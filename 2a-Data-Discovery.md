@@ -124,7 +124,7 @@ Re-running the summary script on its own failed partway through, *after* it had 
 | 23 unusual complaint days | Small daily counts swing more; fee change and re-platform raise complaints |
 | 1 duplicate contact event | Same customer, channel and second on two contacts: coincidental, kept as a watch item |
 
-*This is how run 5 stood. Since v3.2, explained and reviewed findings no longer warn ([details](3b-Iteration-Log#user-content-v3-2)).*
+*This is how run 5 stood. Since v3.2, explained and reviewed findings no longer warn ([details](3b-Iteration-Log-Data-Quality-Dashboard#user-content-v3-2)).*
 
 <a name="r02"></a>
 

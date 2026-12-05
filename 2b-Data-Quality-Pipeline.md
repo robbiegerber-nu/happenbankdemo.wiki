@@ -90,7 +90,7 @@ flowchart TD
 - **Explained isn't the same as fixed.** An unusual-volume warning on a holiday or known event is recorded as *Explained*, with no alert.
 - **Rows wait for what they refer to.** A survey or [IVR](Glossary#user-content-ivr) call whose contact hasn't arrived is held, and loads automatically when the contact does.
 
-**What each result means (v3.2).** After the 15 daily loads, every check was reviewed against this standard and 31 were refined. A rehearsal of all 15 days on a copy of the database confirmed it: the same 9 problems were caught, and every clean day scored 100 ([details](3b-Iteration-Log#user-content-v3-2)). Every result is a prompt to record something, or nothing:
+**What each result means (v3.2).** After the 15 daily loads, every check was reviewed against this standard and 31 were refined. A rehearsal of all 15 days on a copy of the database confirmed it: the same 9 problems were caught, and every clean day scored 100 ([details](3b-Iteration-Log-Data-Quality-Dashboard#user-content-v3-2)). Every result is a prompt to record something, or nothing:
 
 | Result | Means | What gets recorded |
 |---|---|---|

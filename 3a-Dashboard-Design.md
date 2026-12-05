@@ -103,7 +103,7 @@ Some things the building process itself found:
 
 ## Known limits
 
-- An automated checker ([axe-core](Glossary#user-content-axe-core)) has been run on all 11 pages ([what it found](3b-Iteration-Log#user-content-axe)). A screen-reader test is still to be done.
+- An automated checker ([axe-core](Glossary#user-content-axe-core)) has been run on all 11 pages ([what it found](3b-Iteration-Log-Operational-Dashboards#user-content-axe)). A screen-reader test is still to be done.
 - Some history isn't recorded in the data: agents appear under their current team, and customers under their current persona and digital enrollment.
 - The data doesn't record where in the phone menu a customer gave up.
 - [Shrinkage](Glossary#user-content-shrinkage) has no dashboard target: the usual 30–35% planning guide doesn't fit this data.
