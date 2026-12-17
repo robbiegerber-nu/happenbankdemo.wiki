@@ -30,11 +30,11 @@
 
 ## Two ways to use it
 
-Anyone can ask. Until November 30, 2026, open questions needed an access code.
+Your own questions need an access code again, since December 17, 2026. From November 30 to December 17, 2026, anyone could ask after a bot check. The suggested questions never need a code.
 
 | | Suggested questions | Your own question |
 |---|---|---|
-| **Who** | Anyone | Anyone, after a quick check that they aren't a bot |
+| **Who** | Anyone | Anyone with the access code. When the chat is open to all, anyone, after a quick check that they aren't a bot |
 | **Questions** | 18 prepared questions; the page suggests nine that the data can answer, and the rest appear as follow-ups | Any question about the data |
 | **Who writes the answer** | The page, from a fixed sentence and a live calculation | Claude (Claude Opus 5.5), using the page's calculations |
 | **What leaves the browser** | Nothing you type | Your question, and the figures needed to answer it |
@@ -47,7 +47,7 @@ The AI doesn't see the database. It can only ask the page for figures, and the p
 
 ![How an answer is made, in seven steps: you ask a question, the chat server checks limits and logs it, Claude asks for the figures it needs up to six times, your browser works each one out with the dashboards' code, Claude writes the answer, and your browser checks every figure before showing it](images/chat-answer-steps.svg)
 
-- **In words:** the browser sends the question, with a pass it was given after the bot check. Claude asks for figures, such as phone [service level](Glossary#user-content-service-level) for October 2026, and the browser works them out with the dashboards' own code. The log is private.
+- **In words:** the browser sends the question, with a pass it was given for the access code (or after the bot check, when the chat is open to anyone). Claude asks for figures, such as phone [service level](Glossary#user-content-service-level) for October 2026, and the browser works them out with the dashboards' own code. The log is private.
 - **Every step is saved as it happens,** so a question the page never finished is still in the log.
 - **Suggested questions never reach the server:** they're answered in the browser, and nothing is logged.
 - **The key** lets only the person who saw an answer report it. What happens next is under [Reporting a problem](#reporting-a-problem).
@@ -89,7 +89,7 @@ Together they cover 24 KPIs.
 |---|---|
 | **Dashboard tools, not free queries** | The chat and the dashboards can't disagree, because they run the same calculation |
 | **A small server** | The API key can't be kept on a public web page |
-| **Open to anyone, with a bot check** | Anyone can try it. Cloudflare's free bot check (Turnstile) and the limits keep the cost predictable. The access code still works, and the chat can be switched back to needing it without rebuilding |
+| **An access code, or open to anyone with a bot check: one switch** | Open, anyone can try it, and Cloudflare's free bot check (Turnstile) and the limits keep the cost predictable. Closed, only people given the code can ask their own questions. One server setting switches between the two without rebuilding. It has been closed since December 17, 2026 |
 | **Nothing about individual agents** | Nothing in this project ranks people; the [coaching dashboard](https://robbiegerber-nu.github.io/happenbankdemo/coaching.html) compares them fairly |
 | **No forecasts** | The data shows what happened, not what will |
 | **The page draws the charts, not the AI** | A chart can't show a number the dashboards don't have |
@@ -146,7 +146,7 @@ The check shows that a number came from the dashboards. It can't show that the s
 - **Spending:** each call to the AI reserves its expected maximum before it runs and records the estimated cost after, with prices rounded up by a quarter. When the limit is reached, the prepared questions still work.
 - **Conversations:** the working copy is deleted after 30 minutes without use. Questions and answers are also [kept for quality checks](#question-log). Anthropic, which runs Claude, has its own retention rules for the requests it receives.
 - **Visitors:** counted by their internet address, turned into a code that changes every day; the address itself isn't kept. People sharing a network share a limit.
-- **Bot check:** the first question in a visit runs Cloudflare's Turnstile check. Most people see nothing; some are asked to tick a box. Cloudflare receives information about the browser for that check, under its own privacy policy.
+- **Bot check:** when the chat is open to anyone, the first question in a visit runs Cloudflare's Turnstile check. With an access code there is no bot check. Most people see nothing; some are asked to tick a box. Cloudflare receives information about the browser for that check, under its own privacy policy.
 - **Origin:** the server only accepts browser requests from this site.
 - **Text only:** the AI's answer is shown as text, so it can't add links or code to the page.
 

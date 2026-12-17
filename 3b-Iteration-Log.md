@@ -54,8 +54,8 @@
 | [**Customer & Persona Insights**](3b-Iteration-Log-Customer-and-Persona-Insights) | **15** | 45 | Explaining what each column, persona and segment means, and what each group and chart line is compared with, without adding clutter |
 | [**Product Launch Impact**](3b-Iteration-Log-Product-Launch-Impact) | **4** | 16 | Making it clear what you can click (which launch, which card) and what it changes, and telling who each launch reached and how it compared with its plan as stories |
 | [**Operational dashboards**](3b-Iteration-Log-Operational-Dashboards) (ten, improved together) | **19** | 50 | Accessibility, correct figures, clearer wording, honest axes and fuller persona descriptions |
-| [**AI chat**](3b-Iteration-Log-AI-Chat) | **32** | 86 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
-| **Total** | **190** | **458** | |
+| [**AI chat**](3b-Iteration-Log-AI-Chat) | **33** | 87 | More careful answers, better suggested questions, charts, persona profiles, checking answers against the database, and reader reports |
+| **Total** | **191** | **459** | |
 
 *An iteration is one round of review and change after the first version. First versions aren't counted. Changes are the rows in each area's lists; for the AI chat, the main fixes after each test run or review.*
 
@@ -105,7 +105,7 @@ Each area has its own page: a short summary table, then the full story of each i
 - <a name="area-personas"></a>[**Customer & Persona Insights**](3b-Iteration-Log-Customer-and-Persona-Insights): 15 iterations · 45 changes
 - <a name="area-launch"></a>[**Product Launch Impact**](3b-Iteration-Log-Product-Launch-Impact): 4 iterations · 16 changes
 - <a name="area-ops"></a>[**Operational dashboards**](3b-Iteration-Log-Operational-Dashboards): 19 iterations · 50 changes
-- <a name="area-chat"></a>[**AI chat**](3b-Iteration-Log-AI-Chat): 32 iterations · 86 changes
+- <a name="area-chat"></a>[**AI chat**](3b-Iteration-Log-AI-Chat): 33 iterations · 87 changes
 
 ---
 ← [3a — Dashboard Design & First Version](3a-Dashboard-Design) · [Home](Home) · **Next:** [3c — AI Chat in the Dashboard](3c-AI-Chat) →

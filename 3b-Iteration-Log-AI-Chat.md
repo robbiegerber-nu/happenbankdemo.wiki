@@ -2,7 +2,7 @@
 
 [Home](Home) › 3 — Dashboards › [3b — Iteration Log](3b-Iteration-Log) › **AI chat**
 
-**32 iterations · 86 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/chat.html)
+**33 iterations · 87 changes** · [Open it](https://robbiegerber-nu.github.io/happenbankdemo/chat.html)
 
 Lets people ask questions in plain English. I iterated by testing it against questions with known answers (45 at first, 52 with charts, 58 with personas, 61 with launches, 64 with charts by default, 65 with business language, 66 with service level for all channels, 70 with time of day), and by reviewing the published page.
 
@@ -40,6 +40,7 @@ Lets people ask questions in plain English. I iterated by testing it against que
 | **Beast mode, planned** | Open questions over all the data would take about 20–30 hours, too much for now. I asked for the plan to be kept in the wiki as planned development, under the name "Beast mode" | A [Planned development](3c-AI-Chat#planned-development-beast-mode) section: how it would work, the safeguards, and each step with its sessions and hours. Nothing built | 1 |
 | **Time of day** | The question log showed two questions about time of day ("What time of day are we best staffed for chat?") that got no figures, because the chat had only monthly data. I chose this as the second quick improvement | A new tool reads the Service & Access dashboard's 15-minute data by hour, for phone and chat: contacts, service level, speed of answer, abandon rate and staffing against required. A column chart in time order. The answer checker covers it (30 more results matched against the source table). Occupancy by hour isn't recorded, and the chat says so. Four test questions added, making 70; five passed with the real AI | 3 |
 | **Fresher suggested questions** | The suggested questions were written before charts by default, the launch comparison, service level for all channels and time of day, so they didn't show what the chat does best now. I chose this as the third quick improvement | Four new suggested questions: service level in every channel, the lowest hour for phone service level, when chat is best staffed, and which 2026 launch brought the most extra contacts. Four older ones moved to follow-up chips, so nine are still shown. I then asked for charts on the two new answers that had none: the every-channel answer shows four line charts over the past year, and the launch answer a bar chart of extra contacts by launch. Five of the nine now draw a chart. Landing-page picture retaken | 3 |
+| **Access code back on** | I asked for the access code requirement to be switched back on, using the existing code | One server setting changed (`OPEN` to 0); no page change, because the code form was kept when the chat was opened up. Suggested questions still work for everyone. The form appears when a visitor first types a question, not when the page loads | 1 |
 
 **The pattern:** run 3 passed 45 of 45; run 5, with charts, 52 of 52; run 6, with personas, 58 of 58; run 8, with launches, 61 of 61; run 9, with charts by default, 64 of 64; and run 10, in business language, 65 of 65. Most of the questions were also used to improve the chat, so none of these predicts how it will do on new ones.
 
